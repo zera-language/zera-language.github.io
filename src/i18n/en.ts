@@ -59,7 +59,7 @@ export const en: Translations = {
   packages: {
     badge: 'Zera Package Manager (zpm) — Included with Zera',
     headline: 'Zera Packages',
-    subtitle: 'Official packages synchronized from github.com/zera-language/packages via zpm.json manifests.',
+    subtitle: 'Official typed packages synchronized from github.com/zera-language/packages via zpm.json manifests.',
     searchPlaceholder: 'Search packages...',
     noResults: 'No matching packages found.',
     plannedInterfaces: 'zpm.json Manifest Schema',

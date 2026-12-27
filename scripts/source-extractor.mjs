@@ -92,6 +92,7 @@ export function extractRepositoryPackages(packagesRoot) {
       dir: dir.name,
       name: manifest.name || dir.name,
       version: manifest.version || '0.0.0',
+      type: manifest.type || (manifest.build ? 'native' : 'zera'),
       description: manifest.description || '',
       author:
         typeof manifest.author === 'string'

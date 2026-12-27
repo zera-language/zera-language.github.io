@@ -21,6 +21,7 @@ import { extractedPackages, packagesRepoUrl } from '../lib/apiData';
 export interface PackageManifest {
   name: string;
   version: string;
+  type?: 'zera' | 'native';
   description: string;
   author: string | { name: string; email?: string };
   license: string;
@@ -200,8 +201,10 @@ export function PackagesPage() {
   if (isLanding) {
     const latestPackages = extractedPackages.slice(0, LATEST_LIMIT);
     const cliQuickStart = [
-      'zpm init my-app        # Create zpm.json in the current project',
-      'zpm search             # Browse official packages from the index',
+      'zpm init my-app                  # Create zpm.json in the current project',
+      'zpm create my-utils --type zera    # Scaffold a pure Zera package',
+      'zpm create my-addon --type native  # Scaffold a native C package',
+      'zpm search                       # Browse official packages from the index',
       'zpm install raylib     # Install locally into ./zera_packages/',
       'zpm install -g raylib  # Install globally into ZERA_PACKAGES_PATH / packages/',
       'zpm list               # List local packages (use -g for global)',
@@ -225,8 +228,8 @@ export function PackagesPage() {
             </h1>
             <p className="hero-lead" style={{ maxWidth: '64ch' }}>
               {isAr
-                ? 'تتيح لك أداة zpm إنشاء ملفات المشاريع، وتثبيت الحزم مباشرة داخل مجلد zera_packages/، وبناء الإضافات الأصلية تلقائياً دون الحاجة لإعداد مسارات يدوية.'
-                : 'Manage dependencies with zpm.json, fetch individual packages selectively into ./zera_packages/, and build native C extensions automatically using your active Zera toolchain.'}
+                ? 'تتيح لك أداة zpm إنشاء المشاريع والحزم بنوعيها، وتثبيت الحزم داخل zera_packages/، وبناء إضافات C الأصلية تلقائياً.'
+                : 'Create projects and typed packages, fetch dependencies into ./zera_packages/, and build native C extensions automatically with your active Zera toolchain.'}
             </p>
             <div className="hero-cta" style={{ marginBottom: 0 }}>
               <Link to="/packages/all" className="btn btn-primary">
@@ -258,7 +261,7 @@ export function PackagesPage() {
               </p>
             </div>
 
-            <div className="card-grid-3" style={{ marginBottom: '24px' }}>
+            <div className="card-grid-2" style={{ marginBottom: '24px' }}>
               <div className="card">
                 <h3>1. {isAr ? 'تهيئة المشروع' : 'Initialize'}</h3>
                 <p>
@@ -268,7 +271,15 @@ export function PackagesPage() {
                 </p>
               </div>
               <div className="card">
-                <h3>2. {isAr ? 'التثبيت الانتقائي' : 'Install Selectively'}</h3>
+                <h3>2. {isAr ? 'إنشاء حزمة' : 'Create a Package'}</h3>
+                <p>
+                  {isAr
+                    ? 'استخدم --type zera لحزمة مكتوبة بلغة Zera أو --type native لحزمة تحتوي على إضافة C وMakefile.'
+                    : 'Use --type zera for a pure Zera package or --type native for a package with a C extension and Makefile.'}
+                </p>
+              </div>
+              <div className="card">
+                <h3>3. {isAr ? 'التثبيت الانتقائي' : 'Install Selectively'}</h3>
                 <p>
                   {isAr
                     ? 'يقوم zpm install بتنزيل الحزمة المطلوبة وحدها إلى zera_packages/ وتحديث zpm.lock.'
@@ -276,7 +287,7 @@ export function PackagesPage() {
                 </p>
               </div>
               <div className="card">
-                <h3>3. {isAr ? 'الاستيراد المباشر' : 'Import Directly'}</h3>
+                <h3>4. {isAr ? 'الاستيراد المباشر' : 'Import Directly'}</h3>
                 <p>
                   {isAr
                     ? 'تتعرف لغة Zera تلقائياً على مجلد zera_packages/ عند تنفيذ import <name>.'
@@ -370,6 +381,7 @@ export function PackagesPage() {
     : extractedPackages.find((p) => p.name === pkgName) || filteredPackages[0] || extractedPackages[0];
 
   const depEntries = activePkg ? Object.entries(activePkg.dependencies || {}) : [];
+  const packageKind = activePkg?.type || (activePkg?.build ? 'native' : 'zera');
 
   const installCmd = activePkg
     ? `# Local project install (./zera_packages/)\nzpm install ${activePkg.name}\n\n# Global install (ZERA_PACKAGES_PATH or <zera>/packages/)\nzpm install -g ${activePkg.name}`
@@ -464,6 +476,7 @@ export function PackagesPage() {
                 <Package size={26} color="var(--accent)" />
                 <h1 style={{ margin: 0 }}>{activePkg.name}</h1>
                 <span className="version-tag">v{activePkg.version}</span>
+                <span className="version-tag">{packageKind}</span>
                 <span className="version-tag">{activePkg.license}</span>
                 {activePkg.zera?.version && (
                   <span className="version-tag">zera {activePkg.zera.version}</span>
@@ -639,6 +652,7 @@ export function PackagesPage() {
                       {
                         name: activePkg.name,
                         version: activePkg.version,
+                        type: packageKind,
                         description: activePkg.description,
                         author: activePkg.author,
                         license: activePkg.license,

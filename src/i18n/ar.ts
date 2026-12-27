@@ -59,7 +59,7 @@ export const ar: Translations = {
   packages: {
     badge: 'مدير حزم Zera (zpm) — مدمج مع اللغة',
     headline: 'حزم Zera',
-    subtitle: 'الحزم الرسمية المتزامنة مباشرة مع مستودع github.com/zera-language/packages عبر ملفات zpm.json.',
+    subtitle: 'الحزم الرسمية المصنفة إلى Zera وNative والمتزامنة مباشرة مع مستودع github.com/zera-language/packages عبر ملفات zpm.json.',
     searchPlaceholder: 'ابحث في الحزم...',
     noResults: 'لم يتم العثور على حزم مطابقة.',
     plannedInterfaces: 'بنية ملف zpm.json',

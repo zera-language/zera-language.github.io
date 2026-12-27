@@ -6,6 +6,7 @@
       "dir": "raylib",
       "name": "raylib",
       "version": "1.0.0",
+      "type": "native",
       "description": "Comprehensive modular raylib 5.5 binding for Zera covering 2D/3D graphics, input, shapes, textures, text, models, and audio.",
       "author": {
         "name": "Harizi Riyadh",

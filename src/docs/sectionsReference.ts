@@ -241,18 +241,39 @@ export const tutorialPages: DocPage[] = [
     ],
     sections: [
       {
-        id: 'package-types-and-layout',
-        title: '1. Pure Zera vs Native C Packages',
+        id: 'scaffold-with-zpm',
+        title: '0. Scaffold a Typed Package with zpm',
         blocks: [
           {
             type: 'p',
-            text: 'Zera supports two package architectures: pure Zera packages written entirely in `.zera` files (requiring no compilation or `"build"` field), and native C packages that compile a platform dynamic library (`.dll`, `.so`, `.dylib`) wrapped by an idiomatic Zera API in `init.zera`.',
+            text: 'Start a new package with an explicit package type. Use `zera` for a package written entirely in Zera, or `native` for a package that builds a C dynamic library and exposes it through an `init.zera` wrapper.',
+          },
+          {
+            type: 'code',
+            title: 'terminal',
+            language: 'bash',
+            code: 'zpm create my-utils --type zera\nzpm create my-addon --type native\n\ncd my-addon\nzpm validate .\nzpm build .',
+          },
+          {
+            type: 'callout',
+            title: 'Generated structure',
+            text: '`zpm create` generates `zpm.json`, `init.zera`, README, examples, and tests. Native packages also receive `src/plugin.c` and a cross-platform Makefile.',
+          },
+        ],
+      },
+      {
+        id: 'package-types-and-layout',
+        title: '1. Typed Zera vs Native C Packages',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Zera supports two explicit package types. Set `"type": "zera"` for packages written entirely in `.zera` files; they do not compile and must not define `"build"`. Set `"type": "native"` for packages that compile a platform dynamic library (`.dll`, `.so`, `.dylib`) wrapped by an idiomatic Zera API in `init.zera`. Older manifests without `type` remain supported through build-field inference.',
           },
           {
             type: 'code',
             title: 'package layout',
             language: 'text',
-            code: 'my_pkg/\n  zpm.json          # Metadata, Zera compatibility, optional build & dependencies\n  init.zera         # Entrypoint loaded by `import my_pkg` or `from my_pkg import *`\n  helpers.zera      # Optional Zera submodules imported via `./helpers.zera`\n  Makefile          # Native packages only: builds dynamic library\n  src/\n    _my_pkg.c       # Native packages only: exports `zera_plugin_init(vm, mod)`',
+            code: 'my_pkg/\n  zpm.json          # Metadata, explicit type, compatibility & dependencies\n  init.zera         # Entrypoint loaded by `import my_pkg`\n  helpers.zera      # Optional Zera submodules\n  Makefile          # Native packages only\n  src/\n    _my_pkg.c       # Native packages only: exports `zera_plugin_init(vm, mod)`',
           },
           {
             type: 'p',
@@ -415,7 +436,13 @@ end`,
         blocks: [
           {
             type: 'p',
-            text: 'For pure Zera packages, omit `"build"` completely. For native packages, configure `"build"` with the command, clean command, and expected platform outputs. During `zpm build`, `zpm` verifies every entry in `"dependencies"` first—installing any missing dependencies automatically and aborting cleanly without running compilation if any dependency cannot be resolved or causes a version conflict.',
+            text: 'Use `"type": "zera"` for pure packages and omit `"build"` completely. Use `"type": "native"` for packages with a C extension and configure `"build"` with the command, clean command, and expected platform outputs. During `zpm build`, zpm verifies every entry in `"dependencies"` first and aborts cleanly if a dependency cannot be resolved or causes a version conflict.',
+          },
+          {
+            type: 'code',
+            title: 'package type',
+            language: 'text',
+            code: '"type": "zera"   # Pure Zera package\n"type": "native" # Native C package with a build section',
           },
           {
             type: 'code',
@@ -427,13 +454,34 @@ end`,
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: 'zpm validate .\nzpm build .        # Verifies dependencies, runs build.command, checks build.output\nzpm list           # Displays [pure] for Zera packages or [ready]/[needs build] for native',
+            code: 'zpm validate .\nzpm build .        # Verifies dependencies, runs build.command, checks build.output\nzpm list           # Displays [zera] or [ready]/[needs build] for native',
+          },
+        ],
+      },
+      {
+        id: 'versioning-and-constraints',
+        title: '5. Versioning & Dependency Constraints',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Package versions use strict Semantic Versioning in `MAJOR.MINOR.PATCH` form. Dependency constraints support exact versions, caret ranges, tilde ranges, comparisons, and OR groups.',
+          },
+          {
+            type: 'code',
+            title: 'zpm.json',
+            language: 'text',
+            code: '"version": "1.2.3"\n\n"dependencies": {\n  "utils": "^1.2.0",\n  "graphics": "~2.1.3",\n  "legacy": ">=1.0.0 <2.0.0",\n  "dual": "1.0.0 || >=2.0.0"\n}',
+          },
+          {
+            type: 'callout',
+            title: 'Reproducible installs',
+            text: '`zpm.lock` records resolved package versions. Keep it with the project when you need repeatable installations.',
           },
         ],
       },
       {
         id: 'testing-publishing',
-        title: '5. Testing Locally & Publishing',
+        title: '6. Testing Locally & Publishing',
         blocks: [
           {
             type: 'p',
