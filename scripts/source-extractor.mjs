@@ -77,6 +77,8 @@ export function extractRepositoryPackages(packagesRoot) {
 
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     const allFiles = collectFilesRecursive(pkgDir);
+    const readmePath = path.join(pkgDir, 'README.md');
+    const readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
     const modules = allFiles.filter(
       (f) => f.endsWith('.zera') && !f.startsWith('examples/') && !f.startsWith('test_')
     );
@@ -104,13 +106,14 @@ export function extractRepositoryPackages(packagesRoot) {
         manifestUrl: `${repoBase}/blob/main/${repoDir}/zpm.json`,
       },
       homepage: manifest.homepage || ORG_REPOS.siteUrl,
-      documentation: manifest.documentation || `${ORG_REPOS.siteUrl}/packages`,
+      documentation: manifest.documentation || `${ORG_REPOS.siteUrl}/packages/${manifest.name || dir.name}`,
       zera: manifest.zera || { version: '>=1.0.0' },
       build: manifest.build || null,
       dependencies: manifest.dependencies || {},
       modules,
       examples,
       tests,
+      readme,
     });
   }
 

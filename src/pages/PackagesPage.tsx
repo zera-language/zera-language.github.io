@@ -44,6 +44,138 @@ export interface PackageManifest {
 
 const LATEST_LIMIT = 6;
 
+function renderInlineText(text: string) {
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return <code key={idx} className="inline-code">{part.slice(1, -1)}</code>;
+    }
+    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function PackageReadme({ markdown }: { markdown: string }) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const elements: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed || trimmed === '---') {
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith('# ')) {
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith('```')) {
+      const lang = trimmed.slice(3).trim() || 'text';
+      const codeLines: string[] = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1;
+      const mappedLang = lang === 'zera' ? 'zera' : lang === 'bash' || lang === 'sh' ? 'bash' : 'text';
+      elements.push(
+        <ZeraCodeBlock
+          key={`code-${i}`}
+          code={codeLines.join('\n')}
+          language={mappedLang}
+          lineNumbers={codeLines.length > 1}
+        />
+      );
+      continue;
+    }
+
+    if (trimmed.startsWith('## ')) {
+      elements.push(<h2 key={`h2-${i}`}>{renderInlineText(trimmed.slice(3))}</h2>);
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith('### ')) {
+      elements.push(<h3 key={`h3-${i}`} style={{ marginTop: '20px', marginBottom: '10px' }}>{renderInlineText(trimmed.slice(4))}</h3>);
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|---')) {
+      const parseRow = (rowStr: string) =>
+        rowStr
+          .trim()
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map((c) => c.trim());
+      const headers = parseRow(trimmed);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(parseRow(lines[i]));
+        i += 1;
+      }
+      elements.push(
+        <div key={`tbl-${i}`} className="data-table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>{headers.map((h, idx) => <th key={idx}>{renderInlineText(h)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {rows.map((row, r) => (
+                <tr key={r}>{row.map((cell, c) => <td key={c}>{renderInlineText(cell)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    if (trimmed.startsWith('- ')) {
+      const items: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('- ')) {
+        items.push(lines[i].trim().slice(2));
+        i += 1;
+      }
+      elements.push(
+        <ul key={`ul-${i}`}>
+          {items.map((item, idx) => <li key={idx}>{renderInlineText(item)}</li>)}
+        </ul>
+      );
+      continue;
+    }
+
+    const paraLines: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !lines[i].trim().startsWith('#') &&
+      !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('- ') &&
+      !lines[i].trim().startsWith('|') &&
+      lines[i].trim() !== '---'
+    ) {
+      paraLines.push(lines[i].trim());
+      i += 1;
+    }
+    if (paraLines.length > 0) {
+      elements.push(<p key={`p-${i}`}>{renderInlineText(paraLines.join(' '))}</p>);
+    }
+  }
+
+  return <section className="pkg-readme-doc" dir="ltr">{elements}</section>;
+}
+
 export function PackagesPage() {
   const { pkgName } = useParams();
   const { t, locale } = useAppContext();
@@ -244,7 +376,9 @@ export function PackagesPage() {
     : '';
 
   const usageCode = activePkg
-    ? `import ${activePkg.name}\n\n# Installed in ./zera_packages/${activePkg.name} and resolved automatically by Zera`
+    ? activePkg.name === 'raylib'
+      ? `import raylib as rl\n\nrl.open(800, 450, "Game", 60)\nwhile rl.running():\n    rl.begin(rl.DARKBLUE)\n    rl.circle(400, 225, 30, rl.GOLD)\n    rl.endFrame()\nend\nrl.close()`
+      : `import ${activePkg.name}\n\n# Installed in ./zera_packages/${activePkg.name} and resolved automatically by Zera`
     : '';
 
   return (
@@ -488,6 +622,9 @@ export function PackagesPage() {
                   </div>
                 </>
               )}
+
+              {/* Package Documentation (from README.md) */}
+              {activePkg.readme && <PackageReadme markdown={activePkg.readme} />}
 
               {/* zpm.json Spec Reference */}
               <details style={{ marginTop: '28px' }}>
