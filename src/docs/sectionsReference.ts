@@ -256,7 +256,7 @@ export const tutorialPages: DocPage[] = [
           },
           {
             type: 'p',
-            text: 'When Zera executes `import my_pkg`, the module loader resolves `zera_packages/my_pkg/init.zera` upward from the calling script directory (or a single-file native plugin `zera_packages/my_pkg.dll|.so|.dylib`) before falling back to `ZERA_PACKAGES_PATH`.',
+            text: 'When Zera executes `import my_pkg`, the module loader searches in strict precedence: `stdlib/`, then project-local `zera_packages/` (walking upward from the calling script), and finally global/shared packages in `ZERA_PACKAGES_PATH` or `<zera>/packages/`. Local project packages always override global installs (`-g`).',
           },
         ],
       },

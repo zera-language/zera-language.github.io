@@ -70,10 +70,11 @@ export function PackagesPage() {
     const cliQuickStart = [
       'zpm init my-app        # Create zpm.json in the current project',
       'zpm search             # Browse official packages from the index',
-      'zpm install raylib     # Fetch only raylib into ./zera_packages/ and build',
-      'zpm list               # Show installed packages and build status',
-      'zpm build              # Rebuild native C packages using zpm.json',
-      'zpm remove raylib      # Remove package and update zpm.json / zpm.lock',
+      'zpm install raylib     # Install locally into ./zera_packages/',
+      'zpm install -g raylib  # Install globally into ZERA_PACKAGES_PATH / packages/',
+      'zpm list               # List local packages (use -g for global)',
+      'zpm build              # Verify dependencies and build native packages',
+      'zpm remove [-g] raylib # Remove package locally or globally',
     ].join('\n');
 
     return (
@@ -239,7 +240,7 @@ export function PackagesPage() {
   const depEntries = activePkg ? Object.entries(activePkg.dependencies || {}) : [];
 
   const installCmd = activePkg
-    ? `zpm init my-app\nzpm install ${activePkg.name}`
+    ? `# Local project install (./zera_packages/)\nzpm install ${activePkg.name}\n\n# Global install (ZERA_PACKAGES_PATH or <zera>/packages/)\nzpm install -g ${activePkg.name}`
     : '';
 
   const usageCode = activePkg
