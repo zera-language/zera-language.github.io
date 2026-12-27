@@ -29,6 +29,98 @@ export function resolveZeraRepoRoot(websiteRoot) {
   return null;
 }
 
+export function resolvePackagesRepoRoot(websiteRoot) {
+  const candidates = [
+    process.env.ZERA_PACKAGES_DIR ? path.resolve(process.env.ZERA_PACKAGES_DIR) : null,
+    path.resolve(websiteRoot, '..', 'zera-packages'),
+    path.resolve(websiteRoot, '..', 'packages'),
+    path.resolve(websiteRoot, 'packages-repo'),
+  ].filter(Boolean);
+
+  for (const dir of candidates) {
+    if (!fs.existsSync(dir)) continue;
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    if (entries.some((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'zpm.json')))) {
+      return dir;
+    }
+  }
+  return null;
+}
+
+function collectFilesRecursive(baseDir, relPrefix = '') {
+  const out = [];
+  if (!fs.existsSync(baseDir)) return out;
+  for (const entry of fs.readdirSync(baseDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+    const full = path.join(baseDir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'build' || entry.name === '.git') continue;
+      out.push(...collectFilesRecursive(full, rel));
+    } else {
+      out.push(rel.replace(/\\/g, '/'));
+    }
+  }
+  return out;
+}
+
+export function extractRepositoryPackages(packagesRoot) {
+  const entries = fs
+    .readdirSync(packagesRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const packages = [];
+  for (const dir of entries) {
+    const pkgDir = path.join(packagesRoot, dir.name);
+    const manifestPath = path.join(pkgDir, 'zpm.json');
+    if (!fs.existsSync(manifestPath)) continue;
+
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    const allFiles = collectFilesRecursive(pkgDir);
+    const modules = allFiles.filter(
+      (f) => f.endsWith('.zera') && !f.startsWith('examples/') && !f.startsWith('test_')
+    );
+    const examples = allFiles.filter((f) => f.startsWith('examples/') && f.endsWith('.zera'));
+    const tests = allFiles.filter((f) => path.basename(f).startsWith('test_') && f.endsWith('.zera'));
+
+    const repoDir = manifest.repository?.directory || dir.name;
+    const repoBase = (manifest.repository?.url || ORG_REPOS.packages).replace(/\.git$/, '');
+
+    packages.push({
+      dir: dir.name,
+      name: manifest.name || dir.name,
+      version: manifest.version || '0.0.0',
+      description: manifest.description || '',
+      author:
+        typeof manifest.author === 'string'
+          ? { name: manifest.author, email: '' }
+          : manifest.author || { name: 'Unknown', email: '' },
+      license: manifest.license || 'MIT',
+      repository: {
+        type: manifest.repository?.type || 'git',
+        url: manifest.repository?.url || `${ORG_REPOS.packages}.git`,
+        directory: repoDir,
+        webUrl: `${repoBase}/tree/main/${repoDir}`,
+        manifestUrl: `${repoBase}/blob/main/${repoDir}/zpm.json`,
+      },
+      homepage: manifest.homepage || ORG_REPOS.siteUrl,
+      documentation: manifest.documentation || `${ORG_REPOS.siteUrl}/packages`,
+      zera: manifest.zera || { version: '>=1.0.0' },
+      build: manifest.build || null,
+      dependencies: manifest.dependencies || {},
+      modules,
+      examples,
+      tests,
+    });
+  }
+
+  return {
+    repoUrl: ORG_REPOS.packages,
+    generatedAt: new Date().toISOString(),
+    packages,
+  };
+}
+
 function readRepoFile(repoRoot, relPath) {
   const abs = path.join(repoRoot, relPath);
   const text = fs.readFileSync(abs, 'utf8');

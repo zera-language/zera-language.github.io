@@ -60,6 +60,8 @@ export interface Translations {
     badge: string;
     headline: string;
     subtitle: string;
+    searchPlaceholder: string;
+    noResults: string;
     plannedInterfaces: string;
     noFakeNote: string;
   };

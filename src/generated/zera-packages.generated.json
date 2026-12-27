@@ -1,0 +1,65 @@
+{
+  "repoUrl": "https://github.com/zera-language/packages",
+  "generatedAt": "2026-12-27T12:58:06.568Z",
+  "packages": [
+    {
+      "dir": "raylib",
+      "name": "raylib",
+      "version": "1.0.0",
+      "description": "Comprehensive modular raylib 5.5 binding for Zera covering 2D/3D graphics, input, shapes, textures, text, models, and audio.",
+      "author": {
+        "name": "Harizi Riyadh",
+        "email": "hariziriyadh@gmail.com"
+      },
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/zera-language/packages.git",
+        "directory": "raylib",
+        "webUrl": "https://github.com/zera-language/packages/tree/main/raylib",
+        "manifestUrl": "https://github.com/zera-language/packages/blob/main/raylib/zpm.json"
+      },
+      "homepage": "https://zera-language.github.io",
+      "documentation": "https://zera-language.github.io/packages",
+      "zera": {
+        "version": ">=1.0.0"
+      },
+      "build": {
+        "command": "make",
+        "clean": "make clean",
+        "output": {
+          "windows": "_raylib.dll",
+          "linux": "_raylib.so",
+          "macos": "_raylib.dylib"
+        }
+      },
+      "dependencies": {},
+      "modules": [
+        "audio.zera",
+        "colors.zera",
+        "constants.zera",
+        "core.zera",
+        "init.zera",
+        "input.zera",
+        "math.zera",
+        "models.zera",
+        "native.zera",
+        "shapes.zera",
+        "text.zera",
+        "textures.zera"
+      ],
+      "examples": [
+        "examples/raylib_demo.zera",
+        "examples/raylib_games/arkanoid/arkanoid.zera",
+        "examples/raylib_games/floppy/floppy.zera",
+        "examples/raylib_games/game_of_life/game_of_life.zera",
+        "examples/raylib_games/minesweeper/minesweeper.zera",
+        "examples/raylib_games/snake/snake.zera",
+        "examples/raylib_games/tetris/tetris.zera"
+      ],
+      "tests": [
+        "test_raylib.zera"
+      ]
+    }
+  ]
+}

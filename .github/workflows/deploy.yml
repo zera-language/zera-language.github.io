@@ -31,6 +31,13 @@ jobs:
           repository: ${{ vars.ZERA_CORE_REPO || 'zera-language/zera' }}
           path: zera
 
+      - name: Checkout Zera packages repository (for live zpm.json sync)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: ${{ vars.ZERA_PACKAGES_REPO || 'zera-language/packages' }}
+          path: zera-packages
+
       - name: Setup Emscripten SDK
         if: steps.core_checkout.outcome == 'success'
         uses: mymindstorm/setup-emsdk@v14
@@ -59,6 +66,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           ZERA_REPO_URL: https://github.com/${{ vars.ZERA_CORE_REPO || 'zera-language/zera' }}
+          ZERA_PACKAGES_DIR: ${{ github.workspace }}/zera-packages
         run: |
           npm run sync:wasm
           npm run docs:generate
@@ -72,6 +80,7 @@ jobs:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           ZERA_REPO_URL: https://github.com/${{ vars.ZERA_CORE_REPO || 'zera-language/zera' }}
+          ZERA_PACKAGES_DIR: ${{ github.workspace }}/zera-packages
         run: npm run build
 
       - name: Upload GitHub Pages artifact

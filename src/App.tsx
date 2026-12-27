@@ -40,6 +40,7 @@ export function App() {
                 <Route path="/stdlib/:modName" element={<StdlibPage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
                 <Route path="/packages" element={<PackagesPage />} />
+                <Route path="/packages/:pkgName" element={<PackagesPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>

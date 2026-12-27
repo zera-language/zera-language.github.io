@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractRepositoryApi, resolveZeraRepoRoot } from './source-extractor.mjs';
+import { extractRepositoryApi, extractRepositoryPackages, resolvePackagesRepoRoot, resolveZeraRepoRoot } from './source-extractor.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(__dirname, '..');
@@ -21,6 +21,20 @@ if (repoRoot) {
 } else {
   console.error('[docs:generate] ERROR: Zera source repo not found. Set ZERA_REPO_DIR or place zera/ next to zera-website/.');
   process.exit(1);
+}
+
+const pkgOutPath = path.join(genDir, 'zera-packages.generated.json');
+const packagesRoot = resolvePackagesRepoRoot(websiteRoot);
+let pkgData;
+if (packagesRoot) {
+  pkgData = extractRepositoryPackages(packagesRoot);
+  fs.writeFileSync(pkgOutPath, JSON.stringify(pkgData, null, 2) + '\n');
+} else if (fs.existsSync(pkgOutPath)) {
+  pkgData = JSON.parse(fs.readFileSync(pkgOutPath, 'utf8'));
+  console.warn('[docs:generate] Zera packages repo not found; keeping existing src/generated/zera-packages.generated.json.');
+} else {
+  pkgData = { repoUrl: 'https://github.com/zera-language/packages', generatedAt: new Date().toISOString(), packages: [] };
+  fs.writeFileSync(pkgOutPath, JSON.stringify(pkgData, null, 2) + '\n');
 }
 
 // Also generate public/sitemap.xml & robots.txt aligned with site URL
@@ -82,6 +96,7 @@ const staticRoutes = [
   ...api.stdlib.map((m) => `/stdlib/${m.name}`),
   '/playground',
   '/packages',
+  ...(pkgData.packages || []).map((p) => `/packages/${p.name}`),
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

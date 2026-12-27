@@ -57,11 +57,13 @@ export const en: Translations = {
     persistentSession: 'Persistent VM session',
   },
   packages: {
-    badge: 'Coming Soon — Zera Package Manager is under development.',
-    headline: 'Zera Package Manager',
-    subtitle: 'Planned package registry, dependency resolution, and module publishing workflow for Zera.',
-    plannedInterfaces: 'Planned Registry Metadata & Package Schema',
-    noFakeNote: 'No registry API is connected yet. Zera currently loads local C/Zera packages via zera_packages/ and packages/.',
+    badge: 'Coming Soon — Zera Package Manager (zpm) CLI is under development.',
+    headline: 'Zera Packages',
+    subtitle: 'Official packages synchronized from github.com/zera-language/packages via zpm.json manifests.',
+    searchPlaceholder: 'Search packages...',
+    noResults: 'No matching packages found.',
+    plannedInterfaces: 'zpm.json Manifest Schema',
+    noFakeNote: 'Automatic registry downloads are not active yet. Install official packages manually or configure ZERA_PACKAGES_PATH.',
   },
   footer: {
     author: 'Designed and developed by Harizi Riyadh (Algeria) — hariziriyadh@gmail.com',
