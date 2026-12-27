@@ -57,13 +57,13 @@ export const ar: Translations = {
     persistentSession: 'جلسة VM مستمرة',
   },
   packages: {
-    badge: 'قريباً — أداة مدير حزم Zera (zpm) قيد التطوير.',
+    badge: 'مدير حزم Zera (zpm) — مدمج مع اللغة',
     headline: 'حزم Zera',
     subtitle: 'الحزم الرسمية المتزامنة مباشرة مع مستودع github.com/zera-language/packages عبر ملفات zpm.json.',
     searchPlaceholder: 'ابحث في الحزم...',
     noResults: 'لم يتم العثور على حزم مطابقة.',
     plannedInterfaces: 'بنية ملف zpm.json',
-    noFakeNote: 'التحميل التلقائي عبر أداة zpm قيد التطوير؛ يمكنك حالياً استنساخ الحزم يدوياً وتحديد مسار ZERA_PACKAGES_PATH.',
+    noFakeNote: 'ثبّت أي حزمة مباشرة داخل ./zera_packages/ عبر الأمر `zpm install <name>` حيث تُحمَّل الحزمة المطلوبة وحدها وتُبنى تلقائياً.',
   },
   footer: {
     author: 'تصميم وتطوير حريزي رياض (الجزائر) — hariziriyadh@gmail.com',

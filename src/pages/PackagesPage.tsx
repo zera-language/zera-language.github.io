@@ -63,14 +63,11 @@ export function PackagesPage() {
   const depEntries = activePkg ? Object.entries(activePkg.dependencies || {}) : [];
 
   const installCmd = activePkg
-    ? [
-        `git clone ${packagesRepoUrl}.git`,
-        ...(activePkg.build ? [`cd packages`, `${activePkg.build.command} -C ${activePkg.dir}`] : []),
-      ].join('\n')
+    ? `zpm init my-app\nzpm install ${activePkg.name}`
     : '';
 
-  const runCmd = activePkg
-    ? `# Unix / macOS\nZERA_PACKAGES_PATH=./packages zera -e "import ${activePkg.name}"\n\n# Windows PowerShell\n$env:ZERA_PACKAGES_PATH = "$PWD\\packages"\nzera.exe -e "import ${activePkg.name}"`
+  const usageCode = activePkg
+    ? `import ${activePkg.name}\n\n# Installed in ./zera_packages/${activePkg.name} and resolved automatically by Zera`
     : '';
 
   return (
@@ -195,15 +192,15 @@ export function PackagesPage() {
                 )}
               </div>
 
-              {/* Installation & Build */}
+              {/* Installation & Usage */}
               <h2>{isAr ? 'التثبيت والاستخدام' : 'Installation & Usage'}</h2>
               <p>
                 {isAr
-                  ? 'يمكنك تثبيت الحزمة يدوياً من مستودع الحزم الرسمي حتى إطلاق أداة zpm:'
-                  : 'Clone the official packages repository and build the native extension if required:'}
+                  ? `ثبّت حزمة ${activePkg.name} وحدها داخل مجلد المشروع عبر مدير الحزم zpm (مع بناء الإضافة الأصلية تلقائياً عند الحاجة):`
+                  : `Install ${activePkg.name} directly into ./zera_packages/ with zpm (fetches only this package and runs native builds automatically):`}
               </p>
               <ZeraCodeBlock code={installCmd} language="bash" fileName="terminal" />
-              <ZeraCodeBlock code={runCmd} language="bash" fileName="ZERA_PACKAGES_PATH" />
+              <ZeraCodeBlock code={usageCode} language="zera" fileName="main.zera" />
 
               {activePkg.build && (
                 <>
@@ -213,8 +210,8 @@ export function PackagesPage() {
                   </h2>
                   <p>
                     {isAr
-                      ? `أمر البناء المستقبلي المخطط: zpm build ${activePkg.name}`
-                      : `Planned CLI target: zpm build ${activePkg.name}`}
+                      ? `يُنفّذ تلقائياً عند التثبيت أو عبر الأمر: zpm build ${activePkg.name}`
+                      : `Executed automatically during install or manually via: zpm build ${activePkg.name}`}
                   </p>
                   <div className="data-table-wrap">
                     <table className="data-table">

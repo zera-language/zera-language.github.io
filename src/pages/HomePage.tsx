@@ -111,10 +111,10 @@ export function HomePage() {
         },
         {
           icon: <Package size={16} color="var(--accent)" />,
-          title: 'مدير الحزم (قريباً)',
-          desc: 'منظومة مستقبلية لنشر الحزم وإدارة الاعتماديات، قيد التطوير حالياً.',
+          title: 'مدير الحزم (zpm)',
+          desc: 'أداة zpm مدمجة لتنزيل الحزم داخل zera_packages/ وبناء الإضافات الأصلية تلقائياً.',
           to: '/packages',
-          linkLabel: 'عرض الحالة ←',
+          linkLabel: 'استعراض الحزم ←',
         },
       ]
     : [
@@ -141,10 +141,10 @@ export function HomePage() {
         },
         {
           icon: <Package size={16} color="var(--accent)" />,
-          title: 'Package Manager (Coming Soon)',
-          desc: 'Future registry and dependency tooling for sharing Zera libraries, currently under development.',
+          title: 'Package Manager (zpm)',
+          desc: 'Built-in zpm CLI to fetch packages into zera_packages/ and build native extensions.',
           to: '/packages',
-          linkLabel: 'View Status →',
+          linkLabel: 'Browse Packages →',
         },
       ];
 
