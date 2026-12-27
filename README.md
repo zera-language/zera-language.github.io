@@ -34,7 +34,7 @@ npm run preview               # Preview built dist/ locally
 This standalone repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) for the official `zera-language` GitHub organization:
 
 - **Language:** `https://github.com/zera-language/zera`
-- **Website:** `https://github.com/zera-language/zera-language`
+- **Website Repo (`github.io`):** `https://github.com/zera-language/zera-language.github.io` (`https://zera-language.github.io`)
 - **Packages:** `https://github.com/zera-language/packages`
 - **Editors:** `https://github.com/zera-language/editors`
 

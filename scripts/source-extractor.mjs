@@ -6,7 +6,8 @@ export const GITHUB_BLOB_BASE = `${GITHUB_REPO_URL}/blob/main`;
 export const ORG_REPOS = {
   organization: 'https://github.com/zera-language',
   language: GITHUB_REPO_URL,
-  website: 'https://github.com/zera-language/zera-language',
+  website: 'https://github.com/zera-language/zera-language.github.io',
+  siteUrl: 'https://zera-language.github.io',
   packages: 'https://github.com/zera-language/packages',
   editors: 'https://github.com/zera-language/editors',
 };

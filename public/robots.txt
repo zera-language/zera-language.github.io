@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zera-language.github.io/zera-language/sitemap.xml
+Sitemap: https://zera-language.github.io/sitemap.xml

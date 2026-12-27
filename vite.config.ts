@@ -20,9 +20,8 @@ function githubPagesSpaFallback(): Plugin {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => {
-  const defaultBase = command === 'build' || Boolean(isPreview) ? '/zera-language/' : '/';
-  const rawBase = process.env.VITE_BASE_PATH || defaultBase;
+export default defineConfig(() => {
+  const rawBase = process.env.VITE_BASE_PATH || '/';
   const base = rawBase.replace(/\/+$/, '') + '/';
 
   return {

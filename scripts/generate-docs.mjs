@@ -24,7 +24,7 @@ if (repoRoot) {
 }
 
 // Also generate public/sitemap.xml & robots.txt aligned with site URL
-const rawSiteUrl = (process.env.SITE_URL || 'https://zera-language.github.io/zera-language').replace(/\/+$/, '');
+const rawSiteUrl = (process.env.SITE_URL || 'https://zera-language.github.io').replace(/\/+$/, '');
 const baseUrl = rawSiteUrl;
 const staticRoutes = [
   '/',

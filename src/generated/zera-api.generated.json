@@ -5,7 +5,8 @@
     "orgRepos": {
       "organization": "https://github.com/zera-language",
       "language": "https://github.com/zera-language/zera",
-      "website": "https://github.com/zera-language/zera-language",
+      "website": "https://github.com/zera-language/zera-language.github.io",
+      "siteUrl": "https://zera-language.github.io",
       "packages": "https://github.com/zera-language/packages",
       "editors": "https://github.com/zera-language/editors"
     },
@@ -14,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-27T12:25:56.056Z"
+    "generatedAt": "2026-12-27T12:30:57.119Z"
   },
   "keywords": [
     {
