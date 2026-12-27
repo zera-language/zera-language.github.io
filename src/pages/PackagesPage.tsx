@@ -201,15 +201,21 @@ export function PackagesPage() {
   if (isLanding) {
     const latestPackages = extractedPackages.slice(0, LATEST_LIMIT);
     const cliQuickStart = [
-      'zpm init my-app                  # Create zpm.json in the current project',
-      'zpm create my-utils --type zera    # Scaffold a pure Zera package',
-      'zpm create my-addon --type native  # Scaffold a native C package',
-      'zpm search                       # Browse official packages from the index',
-      'zpm install raylib     # Install locally into ./zera_packages/',
-      'zpm install -g raylib  # Install globally into ZERA_PACKAGES_PATH / packages/',
-      'zpm list               # List local packages (use -g for global)',
-      'zpm build              # Verify dependencies and build native packages',
-      'zpm remove [-g] raylib # Remove package locally or globally',
+      'zpm help                              # Show all commands and usage',
+      'zpm version                           # Show zpm and Zera versions',
+      'zpm init [name]                       # Create zpm.json in the current project',
+      'zpm create <name> --type zera         # Scaffold a pure Zera package',
+      'zpm create <name> --type native       # Scaffold a native C package',
+      'zpm install [-g] [package]            # Install locally or globally (add/i)',
+      'zpm remove [-g] <package>             # Uninstall locally or globally (rm/uninstall)',
+      'zpm update [-g] [package]             # Re-fetch and rebuild packages (up)',
+      'zpm build [-g] [--clean] [package]   # Verify dependencies and build',
+      'zpm clean [-g] [package]             # Clean native build outputs',
+      'zpm list [-g]                         # List installed packages (alias: ls)',
+      'zpm search [query]                    # Search the official registry',
+      'zpm validate [dir]                   # Validate a zpm.json manifest',
+      'zpm run <script.zera>                # Run a Zera script with this toolchain',
+      'zpm env [status|install|uninstall]   # Manage Zera PATH and ZERA_HOME',
     ].join('\n');
 
     return (
