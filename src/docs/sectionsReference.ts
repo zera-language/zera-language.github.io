@@ -232,85 +232,223 @@ export const tutorialPages: DocPage[] = [
     slug: 'tutorials/building-packages',
     category: 'tutorials',
     title: 'Tutorial: Building & Publishing Packages',
-    summary: 'Create pure Zera or native C packages with zpm.json, build locally with zpm, and publish to the official registry.',
-    sources: [{ file: 'tools/zpm/manifest.zera', line: 1 }, { file: 'tools/zpm/builder.zera', line: 1 }],
+    summary: 'Create pure Zera or native C dynamic-library packages using include/zera.h, zpm.json, cross-platform builds, and registry publishing.',
+    sources: [
+      { file: 'include/zera.h', line: 196 },
+      { file: 'src/vm/zera_module.c', line: 438 },
+      { file: 'tools/zpm/manifest.zera', line: 1 },
+      { file: 'tools/zpm/builder.zera', line: 1 },
+    ],
     sections: [
       {
-        id: 'package-structure',
-        title: '1. Package Layout',
+        id: 'package-types-and-layout',
+        title: '1. Pure Zera vs Native C Packages',
         blocks: [
           {
             type: 'p',
-            text: 'A Zera package is a directory containing a zpm.json manifest and a Zera module entrypoint (init.zera), optionally paired with a native C plugin compiled into a shared library.',
+            text: 'Zera supports two package architectures: pure Zera packages written entirely in `.zera` files (requiring no compilation or `"build"` field), and native C packages that compile a platform dynamic library (`.dll`, `.so`, `.dylib`) wrapped by an idiomatic Zera API in `init.zera`.',
           },
           {
             type: 'code',
             title: 'package layout',
             language: 'text',
-            code: 'my_pkg/\n  zpm.json          # Package metadata, zera compatibility, build & dependencies\n  init.zera         # Entrypoint loaded by `import my_pkg`\n  helpers.zera      # Optional submodules imported via `./helpers.zera`\n  Makefile          # Optional native C plugin build\n  src/\n    _my_pkg.c       # Exports `zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`',
+            code: 'my_pkg/\n  zpm.json          # Metadata, Zera compatibility, optional build & dependencies\n  init.zera         # Entrypoint loaded by `import my_pkg` or `from my_pkg import *`\n  helpers.zera      # Optional Zera submodules imported via `./helpers.zera`\n  Makefile          # Native packages only: builds dynamic library\n  src/\n    _my_pkg.c       # Native packages only: exports `zera_plugin_init(vm, mod)`',
           },
           {
             type: 'p',
-            text: 'When Zera executes `import my_pkg`, the module resolver searches `zera_packages/my_pkg/` upward from the running script directory before checking `ZERA_PACKAGES_PATH`.',
+            text: 'When Zera executes `import my_pkg`, the module loader resolves `zera_packages/my_pkg/init.zera` upward from the calling script directory (or a single-file native plugin `zera_packages/my_pkg.dll|.so|.dylib`) before falling back to `ZERA_PACKAGES_PATH`.',
           },
         ],
       },
       {
-        id: 'writing-zpm-json',
-        title: '2. Creating & Validating zpm.json',
+        id: 'writing-dynamic-plugin-c',
+        title: '2. Writing a Native Dynamic Library with include/zera.h',
         blocks: [
           {
             type: 'p',
-            text: 'Run `zpm init my_pkg` or author `zpm.json` manually. Use `dependencies` to declare SemVer constraints on other packages and `build` if your package ships native C code:',
+            text: 'Native plugins compile against the single self-contained header `include/zera.h` and export one initialization symbol: `ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`. Every C function exposed to Zera uses the signature `bool fn(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out)`.',
+          },
+          {
+            type: 'table',
+            headers: ['Category', 'Key Symbols in include/zera.h', 'Purpose'],
+            rows: [
+              ['Plugin Entrypoint', 'ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)', 'Called once when the dynamic library is first imported; registers functions & values into `mod`.'],
+              ['Module Registration', 'zeraModuleEntry, ZERA_MODULE_FN(name, fn, arity), ZERA_MODULE_VAL(name, val), zera_moduleExportEntries(vm, mod, entries, count)', 'Batch-register functions (`arity >= 0` exact or `-1` variadic) and constants on `mod`.'],
+              ['Value Checks', 'zera_isNull, zera_isBool, zera_isInt, zera_isFloat, zera_isNumber, zera_isString, zera_isArray, zera_isMap, zera_isHandle', 'Type-check arguments safely (`zera_isInt` matches both 48-bit Int and heap BigInt).'],
+              ['Value Readers', 'zera_asBool, zera_asInt, zera_tryAsInt, zera_asFloat, zera_asNumber, zera_asCString, zera_asHandleData', 'Extract C values (`int64_t`, `double`, `const char*`, `void*`) from validated `zeraValue`.'],
+              ['Constructors', 'zera_valNull(), zera_valBool(b), zera_valInt(vm, i64), zera_valNumber(d), zera_valCString(vm, s), zera_valString(vm, s, len), zera_valArray(vm), zera_valMap(vm)', 'Create primitive or heap-allocated return values assigned to `*out`.'],
+              ['Handles & GC Pinning', 'zera_valHandle(vm, data, tag, finalizerFn), zera_closeHandleValue(vm, h), zera_push(vm, v), zera_pop(vm), zera_pinValue(vm, v)', 'Wrap C pointers with automatic GC finalizers and protect heap values across allocations.'],
+              ['Error Raising', 'zera_raiseError(vm, zeraErrorKind, fmt, ...)', 'Raise typed Zera exceptions (`ZERA_ERR_TYPE`, `ZERA_ERR_VALUE`, `ZERA_ERR_RUNTIME`, `ZERA_ERR_INDEX`) and return `false`.'],
+            ],
           },
           {
             type: 'code',
-            title: 'zpm.json',
-            language: 'text',
-            code: '{\n  "name": "my_pkg",\n  "version": "1.0.0",\n  "description": "Reusable Zera utility package.",\n  "author": {\n    "name": "Your Name",\n    "email": "you@example.com"\n  },\n  "license": "MIT",\n  "repository": {\n    "type": "git",\n    "url": "https://github.com/your-user/my_pkg.git"\n  },\n  "zera": {\n    "version": ">=1.0.0"\n  },\n  "build": {\n    "command": "make",\n    "clean": "make clean",\n    "output": {\n      "windows": "_my_pkg.dll",\n      "linux": "_my_pkg.so",\n      "macos": "_my_pkg.dylib"\n    }\n  },\n  "dependencies": {}\n}',
-          },
-          {
-            type: 'code',
-            title: 'terminal',
-            language: 'bash',
-            code: 'zpm validate .\nzpm build .        # Runs build.command and verifies build.output for this OS',
+            title: 'src/_my_pkg.c',
+            language: 'c',
+            code: `#include <stdlib.h>
+#include "zera.h"
+
+typedef struct {
+    int64_t value;
+} CounterState;
+
+static void counter_free(zeraVM* vm, void* data) {
+    (void)vm;
+    free(data);
+}
+
+static bool pkg_newCounter(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out) {
+    (void)argCount;
+    int64_t initial = 0;
+    if (!zera_tryAsInt(args[0], &initial)) {
+        return zera_raiseError(vm, ZERA_ERR_TYPE, "Counter initial value must be an Int.");
+    }
+    CounterState* st = (CounterState*)malloc(sizeof(CounterState));
+    if (st == NULL) {
+        return zera_raiseError(vm, ZERA_ERR_RUNTIME, "Out of memory allocating Counter.");
+    }
+    st->value = initial;
+    *out = zera_valHandle(vm, st, "Counter", counter_free);
+    return true;
+}
+
+static bool pkg_add(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out) {
+    (void)argCount;
+    if (!zera_isHandle(args[0], "Counter") || !zera_isInt(args[1])) {
+        return zera_raiseError(vm, ZERA_ERR_TYPE, "add() expects (Counter, Int).");
+    }
+    CounterState* st = (CounterState*)zera_asHandleData(args[0]);
+    if (st == NULL) {
+        return zera_raiseError(vm, ZERA_ERR_VALUE, "Counter handle has already been closed.");
+    }
+    st->value += zera_asInt(args[1]);
+    *out = zera_valInt(vm, st->value);
+    return true;
+}
+
+ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
+    // Pin heap values with zera_push()/zera_pop() around zera_moduleExportVal if GC may run.
+    zeraValue tag = zera_valCString(vm, "1.0.0");
+    zera_push(vm, tag);
+    zera_moduleExportVal(vm, mod, "PLUGIN_VERSION", tag);
+    zera_pop(vm);
+
+    const zeraModuleEntry entries[] = {
+        ZERA_MODULE_FN("newCounter", pkg_newCounter, 1),
+        ZERA_MODULE_FN("add",        pkg_add,        2),
+    };
+    return zera_moduleExportEntries(vm, mod, entries, 2);
+}`,
           },
         ],
       },
       {
-        id: 'native-makefile-env',
-        title: '3. Native C Packages & ZERA_* Build Variables',
+        id: 'building-and-calling-dynamic-libs',
+        title: '3. Compiling & Calling Dynamic Libraries',
         blocks: [
           {
             type: 'p',
-            text: 'During `zpm install` or `zpm build`, `zpm` automatically exports `ZERA_HOME`, `ZERA_INCLUDE_DIR`, and `ZERA_LIB_DIR` derived from the active Zera toolchain. Reading these variables in your `Makefile` lets users build your native package inside any project directory:',
+            text: 'Plugins link against Zera\'s shared library (`-DZERA_SHARED` and `-lzera`). When `zpm install` or `zpm build` executes your `build.command`, it exports `ZERA_HOME`, `ZERA_INCLUDE_DIR`, and `ZERA_LIB_DIR` automatically so builds work inside any user project:',
           },
           {
             type: 'code',
             title: 'Makefile',
             language: 'bash',
-            code: 'ZERA_INC ?= $(ZERA_INCLUDE_DIR)\nZERA_LIB ?= $(ZERA_LIB_DIR)\nCFLAGS   = -Wall -Wextra -std=c99 -O2 -DZERA_SHARED -I"$(ZERA_INC)"\nLDFLAGS  = -L"$(ZERA_LIB)" -lzera -lm',
+            code: `CC       = gcc
+ZERA_INC ?= $(ZERA_INCLUDE_DIR)
+ZERA_LIB ?= $(ZERA_LIB_DIR)
+CFLAGS   = -Wall -Wextra -std=c99 -O2 -DZERA_SHARED -I"$(ZERA_INC)"
+
+ifeq ($(OS),Windows_NT)
+  OUT     = _my_pkg.dll
+  LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm
+  RM_OUT  = @if exist $(OUT) del /f /q $(OUT)
+else
+  CFLAGS += -fPIC
+  ifeq ($(shell uname -s),Darwin)
+    OUT     = _my_pkg.dylib
+    LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm -Wl,-rpath,"$(ZERA_LIB)"
+  else
+    OUT     = _my_pkg.so
+    LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm -Wl,-rpath,'$(ZERA_LIB)'
+  endif
+  RM_OUT = @rm -f $(OUT)
+endif
+
+all: $(OUT)
+
+$(OUT): src/_my_pkg.c
+	$(CC) -shared $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+clean:
+	$(RM_OUT)`,
+          },
+          {
+            type: 'p',
+            text: 'Inside `init.zera`, import the compiled shared library using a relative extension-free path (`"./_my_pkg"`). Zera automatically appends `.dll` on Windows, `.so` on Linux, or `.dylib` on macOS, invokes `zera_plugin_init`, and caches the module namespace so you can expose clean classes and helpers:',
+          },
+          {
+            type: 'code',
+            title: 'init.zera',
+            language: 'zera',
+            code: `import "./_my_pkg" as _native
+
+let PLUGIN_VERSION = _native.PLUGIN_VERSION
+
+class Counter:
+    private handle
+
+    init(initial = 0):
+        self.handle = _native.newCounter(initial)
+    end
+
+    add(delta = 1):
+        return _native.add(self.handle, delta)
+    end
+end`,
           },
         ],
       },
       {
-        id: 'testing-publishing',
-        title: '4. Testing Locally & Publishing',
+        id: 'writing-zpm-json',
+        title: '4. Configuring zpm.json & Dependency Checks',
         blocks: [
           {
             type: 'p',
-            text: 'Test your package inside a separate project either from a local directory registry or directly from your Git repository before submitting it to the official packages index:',
+            text: 'For pure Zera packages, omit `"build"` completely. For native packages, configure `"build"` with the command, clean command, and expected platform outputs. During `zpm build`, `zpm` verifies every entry in `"dependencies"` first—installing any missing dependencies automatically and aborting cleanly without running compilation if any dependency cannot be resolved or causes a version conflict.',
+          },
+          {
+            type: 'code',
+            title: 'zpm.json',
+            language: 'text',
+            code: '{\n  "name": "my_pkg",\n  "version": "1.0.0",\n  "description": "Counter utility with native C acceleration.",\n  "author": {\n    "name": "Your Name",\n    "email": "you@example.com"\n  },\n  "license": "MIT",\n  "repository": {\n    "type": "git",\n    "url": "https://github.com/your-user/my_pkg.git"\n  },\n  "zera": {\n    "version": ">=1.0.0"\n  },\n  "build": {\n    "command": "make",\n    "clean": "make clean",\n    "output": {\n      "windows": "_my_pkg.dll",\n      "linux": "_my_pkg.so",\n      "macos": "_my_pkg.dylib"\n    }\n  },\n  "dependencies": {}\n}',
           },
           {
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: '# Test from a local folder containing my_pkg/zpm.json\nZERA_REGISTRY_URL=/path/to/local-packages zpm install my_pkg\n\n# Or install directly from a Git URL\nzpm install https://github.com/your-user/my_pkg.git',
+            code: 'zpm validate .\nzpm build .        # Verifies dependencies, runs build.command, checks build.output\nzpm list           # Displays [pure] for Zera packages or [ready]/[needs build] for native',
+          },
+        ],
+      },
+      {
+        id: 'testing-publishing',
+        title: '5. Testing Locally & Publishing',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Test your package end-to-end inside a clean project using `ZERA_REGISTRY_URL` (pointing to a local folder containing packages) or directly from a Git URL:',
+          },
+          {
+            type: 'code',
+            title: 'terminal',
+            language: 'bash',
+            code: '# 1. Test against a local directory of packages\nZERA_REGISTRY_URL=/path/to/local-packages zpm install my_pkg\n\n# 2. Test directly from Git\nzpm install https://github.com/your-user/my_pkg.git\n\n# 3. Verify importing & running it\nzera -e "import my_pkg\nlet c = new my_pkg.Counter(10)\nprint(c.add(5))"',
           },
           {
             type: 'callout',
             title: 'Publishing to Official Packages',
-            text: 'To publish to the official catalog at github.com/zera-language/packages, open a Pull Request adding your package folder (or zpm.json manifest pointing to your repository). GitHub Actions automatically validates zpm.json and updates index.json on merge.',
+            text: 'Open a Pull Request against github.com/zera-language/packages adding your package folder (`<name>/zpm.json`, sources, and examples). Once merged, GitHub Actions updates index.json automatically so `zpm install <name>` and the website catalog pick it up.',
           },
         ],
       },
