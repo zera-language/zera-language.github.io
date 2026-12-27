@@ -62,6 +62,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="https://t.me/zera_lang" target="_blank" rel="noreferrer">
+                  {isAr ? 'مجموعة Zera على Telegram' : 'Zera Telegram Community'}
+                </a>
+              </li>
+              <li>
                 <a href="mailto:hariziriyadh@gmail.com">hariziriyadh@gmail.com</a>
               </li>
             </ul>
