@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "id": "hero",
+      "file": "hello.zera",
+      "title": "Arbitrary Precision & OOP",
+      "code": "import math\n\nclass Account:\n    private balance = 0\n\n    init(owner, initial = 0):\n        self.owner = owner\n        self.balance = initial\n    end\n\n    deposit(amount):\n        self.balance += amount\n        return self.balance\n    end\nend\n\nlet acc = new Account(\"Zera\", 1_000_000_000_000_000_000)\nacc.deposit(math.factorial(15))\nprint(\"${acc.owner}: ${acc.deposit(0)}\")",
+      "expectedOutput": "Zera: 1000001307674368000"
+    },
+    {
+      "id": "closures",
+      "file": "closures_rest.zera",
+      "title": "Closures, Defaults & Rest Params",
+      "code": "fn makeAccumulator(start = 0):\n    let total = start\n    return fn(...nums):\n        for n in nums:\n            total += n\n        end\n        return total\n    end\nend\n\nlet acc = makeAccumulator(10)\nprint(acc(1, 2, 3), acc(4))",
+      "expectedOutput": "16 20"
+    },
+    {
+      "id": "match-loops",
+      "file": "control_flow.zera",
+      "title": "Match Statements & Ranges",
+      "code": "fn classify(code):\n    match code:\n        case 200, 201:\n            return \"ok\"\n        case 404:\n            return \"not_found\"\n        default:\n            return \"other\"\n    end\nend\n\nlet results = []\nfor status in [200, 404, 503]:\n    results.append(classify(status))\nend\nprint(results)",
+      "expectedOutput": "[\"ok\", \"not_found\", \"other\"]"
+    },
+    {
+      "id": "exceptions",
+      "file": "exceptions.zera",
+      "title": "Structured Exception Hierarchy",
+      "code": "class ValidationError of ValueError:\nend\n\nfn parsePort(raw):\n    let p = int(raw)\n    if p < 1 or p > 65535:\n        throw new ValidationError(\"Port out of range\")\n    end\n    return p\nend\n\ntry:\n    parsePort(\"70000\")\ncatch e of ValueError:\n    print(e.type, e.message)\nfinally:\n    print(\"checked\")\nend",
+      "expectedOutput": "ValidationError Port out of range\nchecked"
+    },
+    {
+      "id": "stdlib-json",
+      "file": "stdlib_json.zera",
+      "title": "Standard Library Pipeline",
+      "code": "import json\nimport datetime\nimport math\n\nlet payload = {\n    \"year\": datetime.year(datetime.fromParts(2026, 12, 27)),\n    \"fact\": math.factorial(12),\n    \"tags\": [\"c99\", \"vm\", \"wasm\"]\n}\nlet encoded = json.pretty(payload, 2)\nprint(encoded)\nprint(json.decode(encoded)[\"fact\"])",
+      "expectedOutput": "479001600"
+    }
+  ]
+}

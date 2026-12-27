@@ -1,0 +1,313 @@
+{
+  "builtins": {
+    "print": {
+      "signature": "print(...args)",
+      "params": [{ "name": "args", "type": "Any", "rest": true, "description": "Zero or more values to convert via str() and print space-separated." }],
+      "returnType": "Null",
+      "description": "Prints space-separated representations of all arguments to stdout followed by a newline.",
+      "errors": [],
+      "example": {
+        "code": "print(\"Zera\", 1 + 2, True, [10, 20])",
+        "expectedOutput": "Zera 3 True [10, 20]"
+      }
+    },
+    "type": {
+      "signature": "type(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Any Zera value." }],
+      "returnType": "String",
+      "description": "Returns the canonical runtime type name (e.g. 'Null', 'Bool', 'Int', 'Float', 'String', 'Array', 'Map', 'Range', 'Function', 'Class', 'Instance', 'Module', 'Handle').",
+      "errors": ["TypeError if argument count != 1."],
+      "example": {
+        "code": "print(type(42), type(3.14), type([1, 2]), type(\"hi\"))",
+        "expectedOutput": "Int Float Array String"
+      }
+    },
+    "len": {
+      "signature": "len(collection)",
+      "params": [{ "name": "collection", "type": "String | Array | Map | Range", "description": "Sized value whose element or codepoint count is queried." }],
+      "returnType": "Int",
+      "description": "Returns the UTF-8 character count for String, element count for Array, entry count for Map, or item count for Range.",
+      "errors": ["TypeError if argument is not String, Array, Map, or Range."],
+      "example": {
+        "code": "print(len(\"Zera\"), len([1, 2, 3]), len({\"a\": 1}), len(1..5))",
+        "expectedOutput": "4 3 1 5"
+      }
+    },
+    "str": {
+      "signature": "str(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to format as a String." }],
+      "returnType": "String",
+      "description": "Converts any Zera value to its string representation, invoking custom toString() on class instances when defined.",
+      "errors": [],
+      "example": {
+        "code": "print(str(123) + \"!\", str(Null), str([1, 2]))",
+        "expectedOutput": "123! Null [1, 2]"
+      }
+    },
+    "int": {
+      "signature": "int(value, base = 10)",
+      "params": [{ "name": "value", "type": "Int | Float | Bool | String", "description": "Value or string to convert into an exact integer (Int or BigInt)." }],
+      "returnType": "Int",
+      "description": "Converts numbers (truncating Float), Booleans, or base-prefixed/underscored Strings to Int or BigInt. Accepts optional second base argument (0 or 2..36) when value is a String.",
+      "errors": ["TypeError on non-convertible types or non-string with base.", "ValueError on invalid digits, out-of-range base, NaN, or Infinity."],
+      "example": {
+        "code": "print(int(\"0xff\", 16), int(3.9), int(True), int(\"1_000_000_000_000_000_000\"))",
+        "expectedOutput": "255 3 1 1000000000000000000"
+      }
+    },
+    "float": {
+      "signature": "float(value)",
+      "params": [{ "name": "value", "type": "Int | Float | Bool | String", "description": "Numeric, Bool, or decimal/scientific String value." }],
+      "returnType": "Float",
+      "description": "Converts Int, BigInt, Bool, or numeric String (including 'inf', '-inf', 'nan', and underscore separators) to IEEE-754 double Float.",
+      "errors": ["TypeError on non-numeric object types.", "ValueError on empty/invalid string or hex string."],
+      "example": {
+        "code": "print(float(\"3.5\"), float(7), float(False))",
+        "expectedOutput": "3.5 7.0 0.0"
+      }
+    },
+    "bool": {
+      "signature": "bool(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Any Zera value." }],
+      "returnType": "Bool",
+      "description": "Converts a value to Bool using Zera truthiness (Null, False, 0, 0.0, \"\", empty Array/Map/Range are False; all other values are True).",
+      "errors": [],
+      "example": {
+        "code": "print(bool(0), bool(\"\"), bool([]), bool(\"ok\"), bool(42))",
+        "expectedOutput": "False False False True True"
+      }
+    },
+    "ord": {
+      "signature": "ord(ch)",
+      "params": [{ "name": "ch", "type": "String", "description": "A single UTF-8 Unicode character string." }],
+      "returnType": "Int",
+      "description": "Returns the Unicode codepoint integer of a single-character string.",
+      "errors": ["TypeError if argument is not a String.", "ValueError if string length != 1 character."],
+      "example": {
+        "code": "print(ord(\"A\"), ord(\"م\"))",
+        "expectedOutput": "65 1605"
+      }
+    },
+    "chr": {
+      "signature": "chr(codepoint)",
+      "params": [{ "name": "codepoint", "type": "Int", "description": "Unicode scalar codepoint in range 0..0x10FFFF." }],
+      "returnType": "String",
+      "description": "Encodes an integer Unicode codepoint into a single-character UTF-8 String.",
+      "errors": ["TypeError if argument is not an Int.", "ValueError if codepoint is out of range or a UTF-16 surrogate."],
+      "example": {
+        "code": "print(chr(65), chr(1605))",
+        "expectedOutput": "A م"
+      }
+    },
+    "isNull": {
+      "signature": "isNull(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is Null.",
+      "errors": [],
+      "example": { "code": "print(isNull(Null), isNull(0))", "expectedOutput": "True False" }
+    },
+    "isBool": {
+      "signature": "isBool(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is True or False.",
+      "errors": [],
+      "example": { "code": "print(isBool(False), isBool(1))", "expectedOutput": "True False" }
+    },
+    "isNumber": {
+      "signature": "isNumber(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is Int, BigInt, or Float.",
+      "errors": [],
+      "example": { "code": "print(isNumber(5), isNumber(2.5), isNumber(\"5\"))", "expectedOutput": "True True False" }
+    },
+    "isInt": {
+      "signature": "isInt(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True for both small 48-bit Int values and arbitrary-precision BigInt integers.",
+      "errors": [],
+      "example": { "code": "print(isInt(10), isInt(10.0), isInt(100_000_000_000_000_000))", "expectedOutput": "True False True" }
+    },
+    "isFloat": {
+      "signature": "isFloat(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is an IEEE-754 Float.",
+      "errors": [],
+      "example": { "code": "print(isFloat(3.0), isFloat(3))", "expectedOutput": "True False" }
+    },
+    "isString": {
+      "signature": "isString(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a String.",
+      "errors": [],
+      "example": { "code": "print(isString(\"zera\"), isString(12))", "expectedOutput": "True False" }
+    },
+    "isArray": {
+      "signature": "isArray(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is an Array.",
+      "errors": [],
+      "example": { "code": "print(isArray([1, 2]), isArray({}))", "expectedOutput": "True False" }
+    },
+    "isMap": {
+      "signature": "isMap(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a Map.",
+      "errors": [],
+      "example": { "code": "print(isMap({\"a\": 1}), isMap([]))", "expectedOutput": "True False" }
+    },
+    "isRange": {
+      "signature": "isRange(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a Range (.. or ...).",
+      "errors": [],
+      "example": { "code": "print(isRange(1..5), isRange([1, 5]))", "expectedOutput": "True False" }
+    },
+    "isFunction": {
+      "signature": "isFunction(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a callable closure, bound method, native function, or native method.",
+      "errors": [],
+      "example": { "code": "fn f(): return 1 end\nprint(isFunction(f), isFunction(len), isFunction(1))", "expectedOutput": "True True False" }
+    },
+    "isClass": {
+      "signature": "isClass(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a class object.",
+      "errors": [],
+      "example": { "code": "class Box: end\nprint(isClass(Box), isClass(new Box()))", "expectedOutput": "True False" }
+    },
+    "isHandle": {
+      "signature": "isHandle(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is an opaque native C handle object (OBJ_HANDLE).",
+      "errors": [],
+      "example": { "code": "print(isHandle(Null), isHandle(\"txt\"))", "expectedOutput": "False False" }
+    },
+    "isInstance": {
+      "signature": "isInstance(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is a class instance.",
+      "errors": [],
+      "example": { "code": "class Item: end\nprint(isInstance(new Item()), isInstance(Item))", "expectedOutput": "True False" }
+    },
+    "isObject": {
+      "signature": "isObject(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is heap-allocated (String, Array, Map, BigInt, Function, Class, Instance, Module, Range, Handle).",
+      "errors": [],
+      "example": { "code": "print(isObject(\"hi\"), isObject([1]), isObject(42), isObject(Null))", "expectedOutput": "True True False False" }
+    },
+    "isModule": {
+      "signature": "isModule(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Returns True if value is an imported module namespace object.",
+      "errors": [],
+      "example": { "code": "import math\nprint(isModule(math), isModule(Null))", "expectedOutput": "True False" }
+    },
+    "isCallable": {
+      "signature": "isCallable(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
+      "returnType": "Bool",
+      "description": "Alias for isFunction(); returns True if value can be invoked directly with parentheses.",
+      "errors": [],
+      "example": { "code": "print(isCallable([].append), isCallable(print), isCallable(42))", "expectedOutput": "True True False" }
+    }
+  },
+  "exceptions": {
+    "Exception": {
+      "parent": null,
+      "description": "Base class of all built-in and custom Zera exceptions. Provides properties `type`, `message`, `stack` (populated on throw), and `toString()`.",
+      "example": {
+        "code": "try:\n    throw new Exception(\"base error\")\ncatch e of Exception:\n    print(e.type, e.message)\nend",
+        "expectedOutput": "Exception base error"
+      }
+    },
+    "RuntimeError": {
+      "parent": "Exception",
+      "description": "Raised on general VM runtime failures such as stack overflow, nested try limit overflow, or OS/runtime failures.",
+      "example": {
+        "code": "try:\n    throw new RuntimeError(\"vm failure\")\ncatch e of RuntimeError:\n    print(e.toString())\nend",
+        "expectedOutput": "RuntimeError: vm failure"
+      }
+    },
+    "TypeError": {
+      "parent": "Exception",
+      "description": "Raised on incompatible operand types, invalid call targets, argument count mismatches, or constant reassignment.",
+      "example": {
+        "code": "try:\n    \"a\" + 1\ncatch e of TypeError:\n    print(e.type)\nend",
+        "expectedOutput": "TypeError"
+      }
+    },
+    "ValueError": {
+      "parent": "Exception",
+      "description": "Raised when an argument has the right type but an invalid value (e.g. division by zero, negative sqrt, invalid JSON, bad int conversion).",
+      "example": {
+        "code": "try:\n    int(\"not_a_number\")\ncatch e of ValueError:\n    print(e.type)\nend",
+        "expectedOutput": "ValueError"
+      }
+    },
+    "IndexError": {
+      "parent": "Exception",
+      "description": "Raised when indexing an Array, String, or Range out of valid bounds.",
+      "example": {
+        "code": "try:\n    let a = [1, 2]\n    print(a[5])\ncatch e of IndexError:\n    print(e.type)\nend",
+        "expectedOutput": "IndexError"
+      }
+    },
+    "KeyError": {
+      "parent": "Exception",
+      "description": "Raised when reading or popping a missing key from a Map without a fallback value.",
+      "example": {
+        "code": "try:\n    let m = {\"a\": 1}\n    print(m[\"missing\"])\ncatch e of KeyError:\n    print(e.type)\nend",
+        "expectedOutput": "KeyError"
+      }
+    },
+    "NameError": {
+      "parent": "Exception",
+      "description": "Raised when reading or assigning to an undefined global variable.",
+      "example": {
+        "code": "try:\n    print(undefinedVar)\ncatch e of NameError:\n    print(e.type)\nend",
+        "expectedOutput": "NameError"
+      }
+    },
+    "AttributeError": {
+      "parent": "Exception",
+      "description": "Raised when accessing an undefined property or method on an instance, built-in value, or module.",
+      "example": {
+        "code": "class Point: x = 1 end\ntry:\n    print((new Point()).z)\ncatch e of AttributeError:\n    print(e.type)\nend",
+        "expectedOutput": "AttributeError"
+      }
+    },
+    "AccessError": {
+      "parent": "Exception",
+      "description": "Raised when reading, writing, or invoking a private or protected class member from outside its permitted scope.",
+      "example": {
+        "code": "class Vault:\n    private pin = 1234\nend\ntry:\n    print((new Vault()).pin)\ncatch e of AccessError:\n    print(e.type)\nend",
+        "expectedOutput": "AccessError"
+      }
+    },
+    "ImportError": {
+      "parent": "Exception",
+      "description": "Raised when a module cannot be found, fails to compile, contains an unsafe path spec, or triggers a circular import.",
+      "example": {
+        "code": "try:\n    import \"nonexistent_module_xyz.zera\" as m\ncatch e of ImportError:\n    print(e.type)\nend",
+        "expectedOutput": "ImportError"
+      }
+    }
+  }
+}

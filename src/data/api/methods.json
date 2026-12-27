@@ -1,0 +1,410 @@
+{
+  "Array": {
+    "len": {
+      "signature": "arr.len()",
+      "params": [],
+      "returnType": "Int",
+      "description": "Returns the number of elements in the array.",
+      "errors": [],
+      "example": { "code": "print([10, 20, 30].len())", "expectedOutput": "3" }
+    },
+    "append": {
+      "signature": "arr.append(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Element to push to the end." }],
+      "returnType": "Null",
+      "description": "Appends one element to the end of the array in place.",
+      "errors": [],
+      "example": { "code": "let a = [1, 2]\na.append(3)\nprint(a)", "expectedOutput": "[1, 2, 3]" }
+    },
+    "pop": {
+      "signature": "arr.pop([index])",
+      "params": [{ "name": "index", "type": "Int", "optional": true, "description": "Optional index (negative allowed); defaults to last item." }],
+      "returnType": "Any",
+      "description": "Removes and returns the last element or the element at the specified index.",
+      "errors": ["IndexError if array is empty or index is out of bounds.", "TypeError if index is not an integer."],
+      "example": { "code": "let a = [10, 20, 30]\nprint(a.pop(), a.pop(0), a)", "expectedOutput": "30 10 [20]" }
+    },
+    "insert": {
+      "signature": "arr.insert(index, value)",
+      "params": [
+        { "name": "index", "type": "Int", "description": "Insertion index (clamped to 0..len)." },
+        { "name": "value", "type": "Any", "description": "Element to insert." }
+      ],
+      "returnType": "Null",
+      "description": "Inserts value at the clamped index position.",
+      "errors": ["TypeError if index is not an integer."],
+      "example": { "code": "let a = [1, 3]\na.insert(1, 2)\nprint(a)", "expectedOutput": "[1, 2, 3]" }
+    },
+    "remove": {
+      "signature": "arr.remove(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "First matching value to remove." }],
+      "returnType": "Null",
+      "description": "Removes the first element equal to value.",
+      "errors": ["ValueError if value is not found."],
+      "example": { "code": "let a = [\"a\", \"b\", \"c\", \"b\"]\na.remove(\"b\")\nprint(a)", "expectedOutput": "[\"a\", \"c\", \"b\"]" }
+    },
+    "reverse": {
+      "signature": "arr.reverse()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Reverses the array elements in place and returns the same array.",
+      "errors": [],
+      "example": { "code": "let a = [1, 2, 3]\nprint(a.reverse())", "expectedOutput": "[3, 2, 1]" }
+    },
+    "reversed": {
+      "signature": "arr.reversed()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns a new array containing the elements in reverse order without modifying the receiver.",
+      "errors": [],
+      "example": { "code": "let a = [1, 2, 3]\nprint(a.reversed(), a)", "expectedOutput": "[3, 2, 1] [1, 2, 3]" }
+    },
+    "index": {
+      "signature": "arr.index(targetOrPredicate)",
+      "params": [{ "name": "targetOrPredicate", "type": "Any | Function", "description": "Value to match or predicate fn(elem[, idx]) -> Bool." }],
+      "returnType": "Int",
+      "description": "Returns the zero-based index of the first matching element, or -1 if not found.",
+      "errors": [],
+      "example": { "code": "let a = [5, 10, 15]\nprint(a.index(10), a.index(fn(x): return x > 10 end), a.index(99))", "expectedOutput": "1 2 -1" }
+    },
+    "extend": {
+      "signature": "arr.extend(other)",
+      "params": [{ "name": "other", "type": "Array", "description": "Array whose elements are appended." }],
+      "returnType": "Null",
+      "description": "Appends every element of other to the end of the array in place.",
+      "errors": ["TypeError if other is not an Array."],
+      "example": { "code": "let a = [1, 2]\na.extend([3, 4])\nprint(a)", "expectedOutput": "[1, 2, 3, 4]" }
+    },
+    "sort": {
+      "signature": "arr.sort([reverseOrComparator])",
+      "params": [{ "name": "reverseOrComparator", "type": "Bool | Function", "optional": true, "description": "Optional Bool (reverse order) or comparator fn(a, b) -> number." }],
+      "returnType": "Array",
+      "description": "Performs an in-place stable merge sort and returns the array.",
+      "errors": ["TypeError on incompatible elements or invalid comparator return type.", "ValueError if array is mutated during sort."],
+      "example": { "code": "let a = [3, 1, 2]\na.sort()\nprint(a)", "expectedOutput": "[1, 2, 3]" }
+    },
+    "sorted": {
+      "signature": "arr.sorted([reverseOrComparator])",
+      "params": [{ "name": "reverseOrComparator", "type": "Bool | Function", "optional": true, "description": "Optional Bool (reverse order) or comparator fn(a, b) -> number." }],
+      "returnType": "Array",
+      "description": "Returns a new stably sorted copy without mutating the original array.",
+      "errors": ["TypeError on incompatible elements or invalid comparator."],
+      "example": { "code": "let a = [3, 1, 2]\nprint(a.sorted(True), a)", "expectedOutput": "[3, 2, 1] [3, 1, 2]" }
+    },
+    "copy": {
+      "signature": "arr.copy()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns a shallow copy of the array.",
+      "errors": [],
+      "example": { "code": "let a = [1, 2]\nlet b = a.copy()\nb.append(3)\nprint(a, b)", "expectedOutput": "[1, 2] [1, 2, 3]" }
+    },
+    "clear": {
+      "signature": "arr.clear()",
+      "params": [],
+      "returnType": "Null",
+      "description": "Removes all elements from the array in place.",
+      "errors": [],
+      "example": { "code": "let a = [1, 2]\na.clear()\nprint(a)", "expectedOutput": "[]" }
+    },
+    "contains": {
+      "signature": "arr.contains(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to search for using value equality." }],
+      "returnType": "Bool",
+      "description": "Returns True if the array contains an element equal to value.",
+      "errors": [],
+      "example": { "code": "print([1, 2, 3].contains(2), [1, 2, 3].contains(9))", "expectedOutput": "True False" }
+    },
+    "count": {
+      "signature": "arr.count(value)",
+      "params": [{ "name": "value", "type": "Any", "description": "Value to count." }],
+      "returnType": "Int",
+      "description": "Counts how many elements in the array equal value.",
+      "errors": [],
+      "example": { "code": "print([1, 2, 1, 3, 1].count(1))", "expectedOutput": "3" }
+    },
+    "concat": {
+      "signature": "arr.concat(other)",
+      "params": [{ "name": "other", "type": "Array", "description": "Second array to concatenate." }],
+      "returnType": "Array",
+      "description": "Returns a new array combining the elements of both arrays.",
+      "errors": ["TypeError if other is not an Array."],
+      "example": { "code": "print([1, 2].concat([3, 4]))", "expectedOutput": "[1, 2, 3, 4]" }
+    },
+    "slice": {
+      "signature": "arr.slice([start[, end]])",
+      "params": [
+        { "name": "start", "type": "Int", "optional": true, "description": "Start index (negative allowed, clamped)." },
+        { "name": "end", "type": "Int", "optional": true, "description": "Exclusive end index (negative allowed, clamped)." }
+      ],
+      "returnType": "Array",
+      "description": "Returns a shallow sub-array from start up to (but excluding) end.",
+      "errors": ["TypeError if bounds are not integers."],
+      "example": { "code": "print([10, 20, 30, 40].slice(1, -1))", "expectedOutput": "[20, 30]" }
+    },
+    "join": {
+      "signature": "arr.join([separator])",
+      "params": [{ "name": "separator", "type": "String", "optional": true, "description": "Separator inserted between items (defaults to \"\")." }],
+      "returnType": "String",
+      "description": "Converts every element to string and joins them with separator.",
+      "errors": ["TypeError if separator is provided and is not a String."],
+      "example": { "code": "print([\"a\", 1, True].join(\"-\"))", "expectedOutput": "a-1-True" }
+    },
+    "flatten": {
+      "signature": "arr.flatten()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Recursively flattens nested arrays (up to 256 nesting levels) into a new flat array.",
+      "errors": ["RuntimeError if nesting exceeds 256 levels."],
+      "example": { "code": "print([1, [2, [3, 4]], 5].flatten())", "expectedOutput": "[1, 2, 3, 4, 5]" }
+    },
+    "unique": {
+      "signature": "arr.unique()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns a new array preserving first-occurrence order with duplicate values removed.",
+      "errors": [],
+      "example": { "code": "print([1, 2, 1, 3, 2, 4].unique())", "expectedOutput": "[1, 2, 3, 4]" }
+    },
+    "sum": {
+      "signature": "arr.sum()",
+      "params": [],
+      "returnType": "Int | Float",
+      "description": "Sums all numeric elements using exact BigInt arithmetic unless a Float element is present.",
+      "errors": ["TypeError if any element is not numeric.", "ValueError if Float sum overflows to non-finite."],
+      "example": { "code": "print([1, 2, 3, 4].sum(), [1, 2.5].sum())", "expectedOutput": "10 3.5" }
+    },
+    "max": {
+      "signature": "arr.max()",
+      "params": [],
+      "returnType": "Any",
+      "description": "Returns the largest element in a non-empty array.",
+      "errors": ["ValueError if array is empty.", "TypeError if elements cannot be ordered."],
+      "example": { "code": "print([4, 9, 2].max())", "expectedOutput": "9" }
+    },
+    "min": {
+      "signature": "arr.min()",
+      "params": [],
+      "returnType": "Any",
+      "description": "Returns the smallest element in a non-empty array.",
+      "errors": ["ValueError if array is empty.", "TypeError if elements cannot be ordered."],
+      "example": { "code": "print([4, 9, 2].min())", "expectedOutput": "2" }
+    },
+    "all": {
+      "signature": "arr.all()",
+      "params": [],
+      "returnType": "Bool",
+      "description": "Returns True if all elements are truthy (or the array is empty).",
+      "errors": [],
+      "example": { "code": "print([True, 1, \"ok\"].all(), [True, 0].all())", "expectedOutput": "True False" }
+    },
+    "any": {
+      "signature": "arr.any()",
+      "params": [],
+      "returnType": "Bool",
+      "description": "Returns True if at least one element is truthy.",
+      "errors": [],
+      "example": { "code": "print([False, 0, \"ok\"].any(), [False, 0].any())", "expectedOutput": "True False" }
+    },
+    "filter": {
+      "signature": "arr.filter(callback)",
+      "params": [{ "name": "callback", "type": "Function", "description": "Predicate fn(elem[, index]) -> Bool." }],
+      "returnType": "Array",
+      "description": "Returns a new array containing elements for which callback returns a truthy value.",
+      "errors": ["TypeError if callback is not callable."],
+      "example": { "code": "print([1, 2, 3, 4].filter(fn(x): return x % 2 == 0 end))", "expectedOutput": "[2, 4]" }
+    },
+    "map": {
+      "signature": "arr.map(callback)",
+      "params": [{ "name": "callback", "type": "Function", "description": "Mapper fn(elem[, index]) -> Any." }],
+      "returnType": "Array",
+      "description": "Transforms each element via callback and returns a new array of results.",
+      "errors": ["TypeError if callback is not callable."],
+      "example": { "code": "print([1, 2, 3].map(fn(x): return x * 10 end))", "expectedOutput": "[10, 20, 30]" }
+    },
+    "reduce": {
+      "signature": "arr.reduce(callback[, initial])",
+      "params": [
+        { "name": "callback", "type": "Function", "description": "Reducer fn(acc, elem) -> Any." },
+        { "name": "initial", "type": "Any", "optional": true, "description": "Optional initial accumulator value." }
+      ],
+      "returnType": "Any",
+      "description": "Reduces array elements left-to-right into a single accumulated value.",
+      "errors": ["TypeError if callback is not callable.", "ValueError if array is empty without initial value."],
+      "example": { "code": "print([1, 2, 3, 4].reduce(fn(acc, x): return acc + x end, 0))", "expectedOutput": "10" }
+    },
+    "find": {
+      "signature": "arr.find(targetOrPredicate)",
+      "params": [{ "name": "targetOrPredicate", "type": "Any | Function", "description": "Value or predicate fn(elem[, index]) -> Bool." }],
+      "returnType": "Any",
+      "description": "Returns the first element matching target or satisfying predicate, or Null if none match.",
+      "errors": [],
+      "example": { "code": "print([3, 8, 12].find(fn(x): return x > 5 end))", "expectedOutput": "8" }
+    },
+    "every": {
+      "signature": "arr.every(predicate)",
+      "params": [{ "name": "predicate", "type": "Function", "description": "Predicate fn(elem[, index]) -> Bool." }],
+      "returnType": "Bool",
+      "description": "Returns True if predicate returns truthy for every element.",
+      "errors": ["TypeError if predicate is not callable."],
+      "example": { "code": "print([2, 4, 6].every(fn(x): return x % 2 == 0 end))", "expectedOutput": "True" }
+    },
+    "some": {
+      "signature": "arr.some(predicate)",
+      "params": [{ "name": "predicate", "type": "Function", "description": "Predicate fn(elem[, index]) -> Bool." }],
+      "returnType": "Bool",
+      "description": "Returns True if predicate returns truthy for at least one element.",
+      "errors": ["TypeError if predicate is not callable."],
+      "example": { "code": "print([1, 3, 4].some(fn(x): return x % 2 == 0 end))", "expectedOutput": "True" }
+    }
+  },
+  "Map": {
+    "len": {
+      "signature": "map.len()",
+      "params": [],
+      "returnType": "Int",
+      "description": "Returns the number of active key-value entries in the map.",
+      "errors": [],
+      "example": { "code": "print({\"a\": 1, \"b\": 2}.len())", "expectedOutput": "2" }
+    },
+    "has": {
+      "signature": "map.has(key)",
+      "params": [{ "name": "key", "type": "Hashable", "description": "Key to look up (Array and Map keys are invalid)." }],
+      "returnType": "Bool",
+      "description": "Returns True if key exists in the map.",
+      "errors": ["TypeError if key is unhashable (Array or Map)."],
+      "example": { "code": "let m = {\"x\": 10}\nprint(m.has(\"x\"), m.has(\"y\"))", "expectedOutput": "True False" }
+    },
+    "clear": {
+      "signature": "map.clear()",
+      "params": [],
+      "returnType": "Null",
+      "description": "Removes all entries from the map in place.",
+      "errors": [],
+      "example": { "code": "let m = {\"a\": 1}\nm.clear()\nprint(m)", "expectedOutput": "{}" }
+    },
+    "get": {
+      "signature": "map.get(key[, fallback])",
+      "params": [
+        { "name": "key", "type": "Hashable", "description": "Key to fetch." },
+        { "name": "fallback", "type": "Any", "optional": true, "description": "Default value if key is missing (defaults to Null)." }
+      ],
+      "returnType": "Any",
+      "description": "Returns the mapped value if present, otherwise fallback (Null if omitted) without throwing KeyError.",
+      "errors": ["TypeError if key is unhashable."],
+      "example": { "code": "let m = {\"host\": \"localhost\"}\nprint(m.get(\"host\"), m.get(\"port\", 8080))", "expectedOutput": "localhost 8080" }
+    },
+    "keys": {
+      "signature": "map.keys()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns an array of keys in insertion order.",
+      "errors": [],
+      "example": { "code": "print({\"b\": 2, \"a\": 1}.keys())", "expectedOutput": "[\"b\", \"a\"]" }
+    },
+    "values": {
+      "signature": "map.values()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns an array of values in insertion order.",
+      "errors": [],
+      "example": { "code": "print({\"b\": 2, \"a\": 1}.values())", "expectedOutput": "[2, 1]" }
+    },
+    "items": {
+      "signature": "map.items()",
+      "params": [],
+      "returnType": "Array",
+      "description": "Returns an array of [key, value] pairs in insertion order.",
+      "errors": [],
+      "example": { "code": "print({\"k\": 5}.items())", "expectedOutput": "[[\"k\", 5]]" }
+    },
+    "copy": {
+      "signature": "map.copy()",
+      "params": [],
+      "returnType": "Map",
+      "description": "Returns a shallow copy of the map preserving insertion order.",
+      "errors": [],
+      "example": { "code": "let a = {\"x\": 1}\nlet b = a.copy()\nb[\"y\"] = 2\nprint(a.len(), b.len())", "expectedOutput": "1 2" }
+    },
+    "pop": {
+      "signature": "map.pop(key[, fallback])",
+      "params": [
+        { "name": "key", "type": "Hashable", "description": "Key to remove." },
+        { "name": "fallback", "type": "Any", "optional": true, "description": "Value returned if key is absent." }
+      ],
+      "returnType": "Any",
+      "description": "Deletes key and returns its value; returns fallback if supplied, otherwise throws KeyError.",
+      "errors": ["KeyError if key is absent and fallback is omitted.", "TypeError if key is unhashable."],
+      "example": { "code": "let m = {\"x\": 10}\nprint(m.pop(\"x\"), m.pop(\"y\", -1), m.len())", "expectedOutput": "10 -1 0" }
+    },
+    "setDefault": {
+      "signature": "map.setDefault(key[, defaultValue])",
+      "params": [
+        { "name": "key", "type": "Hashable", "description": "Key to query or insert." },
+        { "name": "defaultValue", "type": "Any", "optional": true, "description": "Value inserted when key is missing (defaults to Null)." }
+      ],
+      "returnType": "Any",
+      "description": "Returns the existing value for key, or inserts and returns defaultValue if absent.",
+      "errors": ["TypeError if key is unhashable."],
+      "example": { "code": "let m = {}\nprint(m.setDefault(\"hits\", 1), m.setDefault(\"hits\", 99), m)", "expectedOutput": "1 1 {\"hits\": 1}" }
+    },
+    "update": {
+      "signature": "map.update(other)",
+      "params": [{ "name": "other", "type": "Map", "description": "Map whose entries overwrite or insert into receiver." }],
+      "returnType": "Map",
+      "description": "Merges all entries from other into the receiver map in place and returns the map.",
+      "errors": ["TypeError if other is not a Map."],
+      "example": { "code": "let m = {\"a\": 1}\nm.update({\"b\": 2})\nprint(m)", "expectedOutput": "{\"a\": 1, \"b\": 2}" }
+    }
+  },
+  "String": {
+    "len": { "signature": "s.len()", "params": [], "returnType": "Int", "description": "Returns the UTF-8 character (codepoint) length of the string.", "errors": [], "example": { "code": "print(\"Zera\".len(), \"م\".len())", "expectedOutput": "4 1" } },
+    "capitalize": { "signature": "s.capitalize()", "params": [], "returnType": "String", "description": "Uppercases the first Unicode character and lowercases the rest.", "errors": [], "example": { "code": "print(\"zERA LANG\".capitalize())", "expectedOutput": "Zera lang" } },
+    "center": { "signature": "s.center(width[, fillchar])", "params": [{ "name": "width", "type": "Int", "description": "Target character width." }, { "name": "fillchar", "type": "String", "optional": true, "description": "Padding character (defaults to space)." }], "returnType": "String", "description": "Centers the string within width characters.", "errors": ["TypeError if fillchar is not a String."], "example": { "code": "print(\"hi\".center(6, \"-\"))", "expectedOutput": "--hi--" } },
+    "charCodeAt": { "signature": "s.charCodeAt(index)", "params": [{ "name": "index", "type": "Int", "description": "0-based Unicode character index." }], "returnType": "Int | Null", "description": "Returns the Unicode codepoint at index, or Null if out of range.", "errors": ["TypeError if index is not an integer."], "example": { "code": "print(\"ABC\".charCodeAt(1), \"ABC\".charCodeAt(99))", "expectedOutput": "66 Null" } },
+    "contains": { "signature": "s.contains(sub)", "params": [{ "name": "sub", "type": "String", "description": "Substring to search for." }], "returnType": "Bool", "description": "Returns True if sub occurs in the string.", "errors": ["TypeError if sub is not a String."], "example": { "code": "print(\"zera-lang\".contains(\"lang\"))", "expectedOutput": "True" } },
+    "count": { "signature": "s.count(sub)", "params": [{ "name": "sub", "type": "String", "description": "Non-overlapping substring to count." }], "returnType": "Int", "description": "Counts non-overlapping occurrences of sub.", "errors": ["TypeError if sub is not a String."], "example": { "code": "print(\"banana\".count(\"na\"))", "expectedOutput": "2" } },
+    "endsWith": { "signature": "s.endsWith(suffix)", "params": [{ "name": "suffix", "type": "String", "description": "Suffix to test." }], "returnType": "Bool", "description": "Returns True if string ends with suffix.", "errors": ["TypeError if suffix is not a String."], "example": { "code": "print(\"main.zera\".endsWith(\".zera\"))", "expectedOutput": "True" } },
+    "index": { "signature": "s.index(sub)", "params": [{ "name": "sub", "type": "String", "description": "Substring to find." }], "returnType": "Int", "description": "Returns the character index of first occurrence of sub, or -1 if absent.", "errors": ["TypeError if sub is not a String."], "example": { "code": "print(\"hello\".index(\"ll\"), \"hello\".index(\"x\"))", "expectedOutput": "2 -1" } },
+    "isAlpha": { "signature": "s.isAlpha()", "params": [], "returnType": "Bool", "description": "Returns True if non-empty and all characters are Unicode letters.", "errors": [], "example": { "code": "print(\"Zera\".isAlpha(), \"Zera1\".isAlpha())", "expectedOutput": "True False" } },
+    "isAlnum": { "signature": "s.isAlnum()", "params": [], "returnType": "Bool", "description": "Returns True if non-empty and all characters are Unicode letters or digits.", "errors": [], "example": { "code": "print(\"Zera1\".isAlnum(), \"Zera!\".isAlnum())", "expectedOutput": "True False" } },
+    "isDigit": { "signature": "s.isDigit()", "params": [], "returnType": "Bool", "description": "Returns True if non-empty and all characters are Unicode decimal digits.", "errors": [], "example": { "code": "print(\"123\".isDigit(), \"12a\".isDigit())", "expectedOutput": "True False" } },
+    "isLower": { "signature": "s.isLower()", "params": [], "returnType": "Bool", "description": "Returns True if there is at least one cased character and all cased characters are lowercase.", "errors": [], "example": { "code": "print(\"zera\".isLower(), \"Zera\".isLower())", "expectedOutput": "True False" } },
+    "isSpace": { "signature": "s.isSpace()", "params": [], "returnType": "Bool", "description": "Returns True if non-empty and all characters are Unicode whitespace.", "errors": [], "example": { "code": "print(\" \\t\\n\".isSpace(), \" a \".isSpace())", "expectedOutput": "True False" } },
+    "isUpper": { "signature": "s.isUpper()", "params": [], "returnType": "Bool", "description": "Returns True if there is at least one cased character and all cased characters are uppercase.", "errors": [], "example": { "code": "print(\"ZERA\".isUpper(), \"Zera\".isUpper())", "expectedOutput": "True False" } },
+    "lJust": { "signature": "s.lJust(width[, fillchar])", "params": [{ "name": "width", "type": "Int", "description": "Target width." }, { "name": "fillchar", "type": "String", "optional": true, "description": "Padding character." }], "returnType": "String", "description": "Left-justifies the string by padding on the right.", "errors": [], "example": { "code": "print(\"z\".lJust(4, \".\"))", "expectedOutput": "z..." } },
+    "lower": { "signature": "s.lower()", "params": [], "returnType": "String", "description": "Returns a Unicode-aware lowercase copy of the string.", "errors": [], "example": { "code": "print(\"ZERA\".lower())", "expectedOutput": "zera" } },
+    "toLowerCase": { "signature": "s.toLowerCase()", "params": [], "returnType": "String", "description": "Alias for s.lower().", "errors": [], "example": { "code": "print(\"ZERA\".toLowerCase())", "expectedOutput": "zera" } },
+    "toLower": { "signature": "s.toLower()", "params": [], "returnType": "String", "description": "Alias for s.lower().", "errors": [], "example": { "code": "print(\"ZERA\".toLower())", "expectedOutput": "zera" } },
+    "lStrip": { "signature": "s.lStrip()", "params": [], "returnType": "String", "description": "Strips leading Unicode whitespace.", "errors": [], "example": { "code": "print(\"  hi\".lStrip())", "expectedOutput": "hi" } },
+    "trimStart": { "signature": "s.trimStart()", "params": [], "returnType": "String", "description": "Alias for s.lStrip().", "errors": [], "example": { "code": "print(\"  hi\".trimStart())", "expectedOutput": "hi" } },
+    "trimLeft": { "signature": "s.trimLeft()", "params": [], "returnType": "String", "description": "Alias for s.lStrip().", "errors": [], "example": { "code": "print(\"  hi\".trimLeft())", "expectedOutput": "hi" } },
+    "repeat": { "signature": "s.repeat(count)", "params": [{ "name": "count", "type": "Int", "description": "Non-negative repetition count." }], "returnType": "String", "description": "Repeats the string count times.", "errors": ["ValueError if count < 0 or output exceeds 16 MiB."], "example": { "code": "print(\"ha\".repeat(3))", "expectedOutput": "hahaha" } },
+    "replace": { "signature": "s.replace(old, new[, maxCount])", "params": [{ "name": "old", "type": "String", "description": "Substring to replace." }, { "name": "new", "type": "String", "description": "Replacement text." }, { "name": "maxCount", "type": "Int", "optional": true, "description": "Optional max replacements." }], "returnType": "String", "description": "Replaces occurrences of old with new.", "errors": ["TypeError if old or new is not a String."], "example": { "code": "print(\"a-b-c\".replace(\"-\", \":\", 1))", "expectedOutput": "a:b-c" } },
+    "rJust": { "signature": "s.rJust(width[, fillchar])", "params": [{ "name": "width", "type": "Int", "description": "Target width." }, { "name": "fillchar", "type": "String", "optional": true, "description": "Padding character." }], "returnType": "String", "description": "Right-justifies the string by padding on the left.", "errors": [], "example": { "code": "print(\"7\".rJust(3, \"0\"))", "expectedOutput": "007" } },
+    "rStrip": { "signature": "s.rStrip()", "params": [], "returnType": "String", "description": "Strips trailing Unicode whitespace.", "errors": [], "example": { "code": "print(\"hi  \".rStrip() + \"!\")", "expectedOutput": "hi!" } },
+    "trimEnd": { "signature": "s.trimEnd()", "params": [], "returnType": "String", "description": "Alias for s.rStrip().", "errors": [], "example": { "code": "print(\"hi  \".trimEnd() + \"!\")", "expectedOutput": "hi!" } },
+    "trimRight": { "signature": "s.trimRight()", "params": [], "returnType": "String", "description": "Alias for s.rStrip().", "errors": [], "example": { "code": "print(\"hi  \".trimRight() + \"!\")", "expectedOutput": "hi!" } },
+    "slice": { "signature": "s.slice([start[, end]])", "params": [{ "name": "start", "type": "Int", "optional": true, "description": "Start character index." }, { "name": "end", "type": "Int", "optional": true, "description": "Exclusive end character index." }], "returnType": "String", "description": "Returns a UTF-8 character slice of the string.", "errors": [], "example": { "code": "print(\"abcdef\".slice(1, -1))", "expectedOutput": "bcde" } },
+    "split": { "signature": "s.split([separator])", "params": [{ "name": "separator", "type": "String", "optional": true, "description": "Delimiter string; if omitted, splits on runs of Unicode whitespace." }], "returnType": "Array", "description": "Splits the string into an array of substrings.", "errors": ["TypeError if separator is non-String."], "example": { "code": "print(\"a,b,c\".split(\",\"))", "expectedOutput": "[\"a\", \"b\", \"c\"]" } },
+    "startsWith": { "signature": "s.startsWith(prefix)", "params": [{ "name": "prefix", "type": "String", "description": "Prefix to test." }], "returnType": "Bool", "description": "Returns True if string begins with prefix.", "errors": ["TypeError if prefix is not a String."], "example": { "code": "print(\"zera\".startsWith(\"ze\"))", "expectedOutput": "True" } },
+    "strip": { "signature": "s.strip()", "params": [], "returnType": "String", "description": "Strips leading and trailing Unicode whitespace.", "errors": [], "example": { "code": "print(\"  zera  \".strip())", "expectedOutput": "zera" } },
+    "trim": { "signature": "s.trim()", "params": [], "returnType": "String", "description": "Alias for s.strip().", "errors": [], "example": { "code": "print(\"  zera  \".trim())", "expectedOutput": "zera" } },
+    "subStr": { "signature": "s.subStr(start[, length])", "params": [{ "name": "start", "type": "Int", "description": "Starting character index (negative allowed)." }, { "name": "length", "type": "Int", "optional": true, "description": "Max number of characters to extract." }], "returnType": "String", "description": "Extracts up to length characters starting at start.", "errors": [], "example": { "code": "print(\"abcdef\".subStr(2, 3))", "expectedOutput": "cde" } },
+    "swapCase": { "signature": "s.swapCase()", "params": [], "returnType": "String", "description": "Toggles uppercase and lowercase Unicode characters.", "errors": [], "example": { "code": "print(\"ZeRa\".swapCase())", "expectedOutput": "zErA" } },
+    "title": { "signature": "s.title()", "params": [], "returnType": "String", "description": "Titlecases words in the string.", "errors": [], "example": { "code": "print(\"zera language\".title())", "expectedOutput": "Zera Language" } },
+    "upper": { "signature": "s.upper()", "params": [], "returnType": "String", "description": "Returns a Unicode-aware uppercase copy of the string.", "errors": [], "example": { "code": "print(\"zera\".upper())", "expectedOutput": "ZERA" } },
+    "toUpperCase": { "signature": "s.toUpperCase()", "params": [], "returnType": "String", "description": "Alias for s.upper().", "errors": [], "example": { "code": "print(\"zera\".toUpperCase())", "expectedOutput": "ZERA" } },
+    "toUpper": { "signature": "s.toUpper()", "params": [], "returnType": "String", "description": "Alias for s.upper().", "errors": [], "example": { "code": "print(\"zera\".toUpper())", "expectedOutput": "ZERA" } },
+    "zFill": { "signature": "s.zFill(width)", "params": [{ "name": "width", "type": "Int", "description": "Target character width." }], "returnType": "String", "description": "Pads the string on the left with ASCII zeros, preserving a leading '+' or '-' sign.", "errors": [], "example": { "code": "print(\"-42\".zFill(5))", "expectedOutput": "-0042" } },
+    "reverse": { "signature": "s.reverse()", "params": [], "returnType": "String", "description": "Returns a new string with UTF-8 codepoints in reverse order.", "errors": [], "example": { "code": "print(\"Zera\".reverse())", "expectedOutput": "areZ" } },
+    "concat": { "signature": "s.concat(...parts)", "params": [{ "name": "parts", "type": "Any", "rest": true, "description": "Values converted via str() and appended." }], "returnType": "String", "description": "Concatenates the receiver with zero or more converted arguments.", "errors": [], "example": { "code": "print(\"v\".concat(1, \".\", 0))", "expectedOutput": "v1.0" } },
+    "join": { "signature": "s.join(array)", "params": [{ "name": "array", "type": "Array", "description": "Array of items to join using the receiver string as separator." }], "returnType": "String", "description": "Joins elements of array using this string as the separator.", "errors": ["TypeError if argument is not an Array."], "example": { "code": "print(\", \".join([\"x\", \"y\", \"z\"]))", "expectedOutput": "x, y, z" } }
+  },
+  "Range": {
+    "len": { "signature": "r.len()", "params": [], "returnType": "Int", "description": "Returns the number of elements in the range.", "errors": [], "example": { "code": "print((1..5).len(), (1...5).len())", "expectedOutput": "5 4" } },
+    "isEmpty": { "signature": "r.isEmpty()", "params": [], "returnType": "Bool", "description": "Returns True if the range produces zero elements (e.g. an exclusive range where start == end).", "errors": [], "example": { "code": "print((5...5).isEmpty(), (1..5).isEmpty())", "expectedOutput": "True False" } },
+    "contains": { "signature": "r.contains(value)", "params": [{ "name": "value", "type": "Number", "description": "Numeric value to test." }], "returnType": "Bool", "description": "Returns True if value falls within the range bounds and step.", "errors": [], "example": { "code": "print((1..10).contains(5), (1...10).contains(10))", "expectedOutput": "True False" } },
+    "toArray": { "signature": "r.toArray()", "params": [], "returnType": "Array", "description": "Materializes the lazy range into a dense Array.", "errors": ["ValueError if range length exceeds 10,000,000 items."], "example": { "code": "print((1..4).toArray())", "expectedOutput": "[1, 2, 3, 4]" } }
+  }
+}

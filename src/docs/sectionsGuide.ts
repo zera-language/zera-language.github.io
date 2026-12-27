@@ -1,0 +1,596 @@
+import type { DocPage } from './types';
+
+export const guidePages: DocPage[] = [
+  {
+    slug: 'guide/variables',
+    category: 'guide',
+    title: 'Variables',
+    summary: 'Declaring mutable variables, multiple declarations, and parallel assignment/swaps.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1065 }],
+    sections: [
+      {
+        id: 'let-declarations',
+        title: 'let Declarations & Multi-Declaration',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Declare mutable variables with let. Omitting an initializer defaults the variable to Null. Multiple comma-separated variables can be declared or assigned simultaneously:',
+          },
+          {
+            type: 'code',
+            title: 'variables.zera',
+            code: 'let x = 10\nlet empty\nlet a, b, c = 1, 2, 3\n\n# Parallel swap evaluated right-hand-side first\na, b = b, a\nprint(x, empty, a, b, c)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/constants',
+    category: 'guide',
+    title: 'Constants',
+    summary: 'Immutable const bindings enforced at compile time and runtime.',
+    sources: [{ file: 'src/compiler/zera_compiler.c', line: 448 }],
+    sections: [
+      {
+        id: 'const-rules',
+        title: 'const Declarations',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Constants declared with const require an explicit initializer and cannot be reassigned, mutated via compound assignment (+=, ++), or redefined inside the same scope. Wildcard imports (from mod import *) also check const guards at runtime.',
+          },
+          {
+            type: 'code',
+            title: 'constants.zera',
+            code: 'const MAX_RETRIES = 3\nconst HOST, PORT = "127.0.0.1", 8080\nprint(MAX_RETRIES, HOST, PORT)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/data-types',
+    category: 'guide',
+    title: 'Data Types',
+    summary: 'Complete overview of Zera primitive and heap-allocated value types.',
+    sources: [{ file: 'include/zera.h', line: 44 }, { file: 'src/vm/zera_builtins.c', line: 38 }],
+    sections: [
+      {
+        id: 'type-system',
+        title: 'Dynamic Runtime Types',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['type(x) Name', 'Description', 'Example', 'Predicate'],
+            rows: [
+              ['Null', 'Singleton absence of value', 'Null', 'isNull(x)'],
+              ['Bool', 'Boolean truth literal', 'True, False', 'isBool(x)'],
+              ['Int', '48-bit inline signed integer or arbitrary-precision BigInt', '42, 0xFF, 10**50', 'isInt(x)'],
+              ['Float', '64-bit IEEE-754 double precision', '3.14, 1e-5', 'isFloat(x)'],
+              ['String', 'Immutable UTF-8 string', '"hello", `raw`', 'isString(x)'],
+              ['Array', 'Mutable dynamic ordered list', '[1, "two", True]', 'isArray(x)'],
+              ['Map', 'Insertion-ordered hash dictionary', '{"a": 1}', 'isMap(x)'],
+              ['Range', 'Lazy arithmetic progression', '1..5, 0...10', 'isRange(x)'],
+              ['Function', 'Closure, lambda, bound method, or native function', 'fn(x): return x end', 'isFunction(x) / isCallable(x)'],
+              ['Class', 'User-defined or built-in class blueprint', 'class Vec2: end', 'isClass(x)'],
+              ['Instance', 'Instantiated class object', 'new Vec2()', 'isInstance(x)'],
+              ['Module', 'Imported module namespace', 'import math', 'isModule(x)'],
+              ['Handle', 'Opaque native C resource handle with GC finalizer', 'fs.open(...).handle', 'isHandle(x)'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/numbers',
+    category: 'guide',
+    title: 'Numbers',
+    summary: 'Exact arbitrary-precision integers (Int + BigInt) and IEEE-754 Float behavior.',
+    sources: [{ file: 'src/core/zera_bigint.c', line: 1 }, { file: 'include/zera.h', line: 70 }],
+    sections: [
+      {
+        id: 'int-bigint-float',
+        title: 'Int, BigInt & Float',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Integers in [-140737488355328, 140737488355327] (48-bit signed range) are stored unboxed directly inside the 64-bit NaN-boxed zeraValue. When any integer literal or calculation exceeds that range, Zera seamlessly promotes it to an arbitrary-precision base-10^9 BigInt and normalizes results back when small.',
+          },
+          {
+            type: 'p',
+            text: 'Standard division (/) always yields a Float (like Python 3), whereas floor division (//) performs floor division toward negative infinity and modulo (%) returns a remainder with the sign of the divisor.',
+          },
+          {
+            type: 'code',
+            title: 'numbers.zera',
+            code: 'let big = 100_000_000_000_000_000_000 + 42\nprint(big, type(big), isInt(big))\nprint(7 / 2, 7 // 2, -7 // 2, -7 % 3, 0xFF)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/strings',
+    category: 'guide',
+    title: 'Strings',
+    summary: 'Immutable UTF-8 strings, escapes, interpolation, and backtick raw strings.',
+    sources: [{ file: 'src/compiler/zera_scanner.c', line: 318 }, { file: 'src/vm/zera_methods.c', line: 1130 }],
+    sections: [
+      {
+        id: 'string-literals',
+        title: 'Escaped, Raw & Interpolated Strings',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Double-quoted "..." strings support escapes (\\n, \\r, \\t, \\\\, \\", \\\', \\$, \\xHH, \\uXXXX, \\u{...}) and ${expr} interpolation.',
+              'Single-quoted \'...\' strings support escapes without ${...} interpolation.',
+              'Backtick `...` raw strings disable backslash escapes while preserving ${expr} interpolation.',
+              'len(s) and indexing s[i] operate on UTF-8 Unicode codepoints rather than raw bytes.',
+            ],
+          },
+          {
+            type: 'code',
+            title: 'strings.zera',
+            code: 'let lang = "Zera"\nlet raw = `C:\\Users\\${lang}`\nlet uni = "مرحبا 🌍"\nprint(raw)\nprint(len(uni), uni[0], "zera".upper())',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/booleans',
+    category: 'guide',
+    title: 'Booleans & Truthiness',
+    summary: 'True, False, logical operators, and truthiness evaluation rules.',
+    sources: [{ file: 'src/core/zera_value.c', line: 120 }],
+    sections: [
+      {
+        id: 'truthiness',
+        title: 'Truthiness Semantics',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The values False, Null, 0, 0.0, "" (empty string), [] (empty array), {} (empty map), an empty Range (count == 0), and BigInt(0) are falsy. Every other value is truthy.',
+          },
+          {
+            type: 'code',
+            title: 'booleans.zera',
+            code: 'print(bool(Null), bool(0), bool(""), bool([]), bool({}))\nprint(bool(1), bool("a"), bool([0]), (False or "fallback"))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/operators',
+    category: 'guide',
+    title: 'Operators',
+    summary: 'Arithmetic, bitwise, comparison, logical, membership, update, and ternary operators.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 790 }],
+    sections: [
+      {
+        id: 'operator-overview',
+        title: 'Supported Operators',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Arithmetic: +, -, *, /, // (floor div), % (modulo)',
+              'Bitwise (32-bit integer): &, |, ^, ~, <<, >>',
+              'Comparison & Equality: ==, !=, <, <=, >, >=',
+              'Logical & Conditional: and, or, !, cond ? thenExpr else elseExpr',
+              'Membership & Type: item in container, obj instanceof Class',
+              'Assignment & Update: =, +=, -=, *=, /=, //=, %=, prefix/postfix ++ and --',
+              'Ranges: a..b (inclusive), a...b (exclusive)',
+            ],
+          },
+          {
+            type: 'code',
+            title: 'operators.zera',
+            code: 'let n = 5\nprint(++n, n++)\nprint((n > 5) ? "big" else "small")\nprint("er" in "Zera", (1 & 3) | 4)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/expressions',
+    category: 'guide',
+    title: 'Expressions',
+    summary: 'Expression evaluation order, short-circuiting, ternary ? else, and indexing.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 500 }],
+    sections: [
+      {
+        id: 'expression-rules',
+        title: 'Evaluation Semantics',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Expressions evaluate left-to-right. Logical and / or short-circuit and return the deciding operand value rather than coercing to Bool. Ternary expressions use ? and the keyword else: condition ? whenTrue else whenFalse.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/statements',
+    category: 'guide',
+    title: 'Statements & Blocks',
+    summary: 'Statement forms, explicit : ... end blocks, and line-oriented structure.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1550 }],
+    sections: [
+      {
+        id: 'block-syntax',
+        title: 'Explicit Block Syntax',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Zera uses : to open a block and end to close it. Standalone lexical scopes can also be opened directly with : ... end.',
+          },
+          {
+            type: 'code',
+            title: 'blocks.zera',
+            code: 'let x = "outer"\n:\n    let x = "inner"\n    print(x)\nend\nprint(x)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/conditions',
+    category: 'guide',
+    title: 'Conditions & Match',
+    summary: 'if / elif / else if / else branching and structured match / case / default statements.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1110 }, { file: 'src/compiler/zera_parser.c', line: 1200 }],
+    sections: [
+      {
+        id: 'if-and-match',
+        title: 'if / elif / else and match',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Zera supports both elif and else if inside conditionals. match statements evaluate the subject expression once, compare patterns using == without automatic fallthrough, allow multi-pattern cases (case a, b:), allow empty case bodies that exit cleanly, and support an optional final default: clause.',
+          },
+          {
+            type: 'code',
+            title: 'conditions.zera',
+            code: 'fn grade(score):\n    if score >= 90: return "A"\n    elif score >= 75: return "B"\n    else: return "C" end\nend\n\nfn handle(cmd):\n    match cmd:\n        case "start", "run":\n            return "running"\n        case "noop":\n        default:\n            return "idle"\n    end\nend\nprint(grade(92), handle("run"), handle("other"))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/loops',
+    category: 'guide',
+    title: 'Loops',
+    summary: 'while, do ... while, for ... in loops, break, and continue.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1150 }],
+    sections: [
+      {
+        id: 'loop-forms',
+        title: 'while, do-while & for-in',
+        blocks: [
+          {
+            type: 'p',
+            text: 'for loops support 1 or 2 loop variables over Ranges, Arrays, Maps (key or key, value), and UTF-8 Strings ([index,] char). In do: ... while (cond), continue jumps directly to the post-body condition.',
+          },
+          {
+            type: 'code',
+            title: 'loops.zera',
+            code: 'let sum = 0\nfor i in 1..5:\n    if i == 3: continue end\n    sum += i\nend\n\nlet items = []\nfor k, v in {"x": 10, "y": 20}:\n    items.append("${k}=${v}")\nend\n\nlet n = 0\ndo:\n    n++\nwhile (n < 3)\nprint(sum, items, n)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/functions',
+    category: 'guide',
+    title: 'Functions',
+    summary: 'Named fn declarations, anonymous lambdas, recursion, and first-class callables.',
+    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1005 }],
+    sections: [
+      {
+        id: 'fn-and-lambda',
+        title: 'Named & Anonymous Functions',
+        blocks: [
+          {
+            type: 'code',
+            title: 'functions.zera',
+            code: 'fn applyTwice(f, x):\n    return f(f(x))\nend\n\nlet inc = fn(v): return v + 1 end\nprint(applyTwice(inc, 10))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/parameters',
+    category: 'guide',
+    title: 'Parameters (Defaults & Rest)',
+    summary: 'Required parameters, left-to-right default expressions, and trailing ...rest arrays.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 705 }, { file: 'src/compiler/zera_compiler.c', line: 980 }],
+    sections: [
+      {
+        id: 'defaults-and-rest',
+        title: 'Default Values & ...rest',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Default parameter expressions are evaluated at call time only when the corresponding argument is omitted, and later defaults may reference earlier parameters. A trailing ...rest parameter collects any extra arguments into an Array.',
+          },
+          {
+            type: 'code',
+            title: 'params.zera',
+            code: 'fn formatLine(prefix = "[", suffix = "]", ...items):\n    return prefix + items.join(", ") + suffix\nend\n\nprint(formatLine("<", ">", "a", "b", "c"))\nprint(formatLine())',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/return-values',
+    category: 'guide',
+    title: 'Return Values',
+    summary: 'Implicit Null returns, early return, and interaction with finally.',
+    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1640 }],
+    sections: [
+      {
+        id: 'returns',
+        title: 'Returning from Functions & Initializers',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Functions without an explicit return value implicitly return Null. Executing return inside a try block evaluates the return expression first, runs any enclosing finally cleanup blocks, and then returns the saved value. Bare return; inside init() is permitted for early exit, whereas returning a value from init() is a compile error.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/closures',
+    category: 'guide',
+    title: 'Closures',
+    summary: 'Lexical upvalue capture, per-iteration for-loop bindings, and upvalue closing.',
+    sources: [{ file: 'src/vm/zera_vm.c', line: 472 }],
+    sections: [
+      {
+        id: 'lexical-capture',
+        title: 'Upvalues & Loop Closures',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Inner functions capture enclosing locals by reference via zeraObjUpvalue. When stack frames unwind or scopes exit, OP_CLOSE_UPVALUE moves captured values onto the heap. for ... in opens a fresh lexical scope per iteration so lambdas inside loops capture distinct iteration variables.',
+          },
+          {
+            type: 'code',
+            title: 'closures.zera',
+            code: 'let fns = []\nfor i in 1..3:\n    fns.append(fn(): return i * 10 end)\nend\nprint(fns[0](), fns[1](), fns[2]())',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/structs',
+    category: 'guide',
+    title: 'Structs & Structured Data',
+    summary: 'How structured records are represented in Zera using Classes and Maps.',
+    sources: [{ file: 'src/compiler/zera_ast.h', line: 1 }],
+    sections: [
+      {
+        id: 'no-struct-keyword',
+        title: 'Classes & Maps Instead of a Separate struct Keyword',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Zera does not have a separate struct keyword. Use class declarations with typed or default-initialized fields for structured records with methods and visibility control, or Map literals ({...}) for lightweight key-value records.',
+          },
+          {
+            type: 'code',
+            title: 'record.zera',
+            code: 'class Point:\n    x = 0\n    y = 0\n    init(x = 0, y = 0):\n        self.x = x\n        self.y = y\n    end\nend\n\nlet p = new Point(3, 4)\nprint(p.x, p.y)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/classes',
+    category: 'guide',
+    title: 'Classes & Visibility',
+    summary: 'Class declarations, field defaults, init constructors, and public/protected/private modifiers.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1310 }, { file: 'src/vm/zera_vm.c', line: 315 }],
+    sections: [
+      {
+        id: 'classes-visibility',
+        title: 'Visibility Modifiers & Field Initializers',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Class members default to public. Prefixing fields or methods with protected restricts access to the declaring class and its subclasses; private restricts access strictly to methods owned by the declaring class. Violations throw AccessError at runtime.',
+          },
+          {
+            type: 'code',
+            title: 'classes.zera',
+            code: 'class Counter:\n    private value = 0\n    init(start = 0): self.value = start end\n    inc(step = 1):\n        self.value += step\n        return self.value\n    end\nend\n\nlet c = new Counter(10)\nprint(c.inc(5))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/objects',
+    category: 'guide',
+    title: 'Objects & Instantiation',
+    summary: 'Creating instances with new, field initialization order, and custom toString().',
+    sources: [{ file: 'src/vm/zera_vm.c', line: 365 }],
+    sections: [
+      {
+        id: 'instantiation',
+        title: 'Instantiation Lifecycle',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Calling new Class(args...) verifies the target is a Class, creates a zeraObjInstance, runs declared field initializers in declaration order (including inherited fields), and invokes init(args...) if defined—always returning the new instance.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/methods',
+    category: 'guide',
+    title: 'Methods',
+    summary: 'Instance methods, bound methods, self binding, and custom toString() formatting.',
+    sources: [{ file: 'src/vm/zera_vm.c', line: 415 }],
+    sections: [
+      {
+        id: 'bound-methods',
+        title: 'Method Dispatch & Bound References',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Inside methods, self binds to the receiver instance. Reading obj.method without calling it returns a bound method object whose receiver stays attached when invoked later.',
+          },
+          {
+            type: 'code',
+            title: 'methods.zera',
+            code: 'class Greeter:\n    init(prefix): self.prefix = prefix end\n    greet(name): return "${self.prefix}, ${name}!" end\n    toString(): return "Greeter(${self.prefix})" end\nend\n\nlet g = new Greeter("Hello")\nlet fnRef = g.greet\nprint(g, fnRef("Zera"))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/inheritance',
+    category: 'guide',
+    title: 'Inheritance',
+    summary: 'Single inheritance with of, super calls, instanceof, and inherited visibility.',
+    sources: [{ file: 'src/vm/zera_vm.c', line: 1625 }],
+    sections: [
+      {
+        id: 'subclassing',
+        title: 'class Sub of Base',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Subclasses inherit all fields, methods, member visibility metadata, and exception status (isException) from their superclass. Use super.method(...) to call an overridden superclass method.',
+          },
+          {
+            type: 'code',
+            title: 'inheritance.zera',
+            code: 'class Animal:\n    init(name): self.name = name end\n    speak(): return "${self.name} makes a sound" end\nend\n\nclass Dog of Animal:\n    speak(): return super.speak() + " (woof)" end\nend\n\nlet d = new Dog("Rex")\nprint(d.speak(), d instanceof Animal)',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/modules',
+    category: 'guide',
+    title: 'Modules & Packages',
+    summary: 'Module caching, isolated exports/consts, bare module lookup order, and native plugins.',
+    sources: [{ file: 'src/vm/zera_module.c', line: 1 }],
+    sections: [
+      {
+        id: 'module-resolution',
+        title: 'Resolution & Isolation',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Each module runs once upon first import, caches its zeraObjModule in vm->modules by canonical path or bare name, and keeps its own exports and consts tables isolated from callers. Circular imports throw ImportError.',
+          },
+          {
+            type: 'p',
+            text: 'Bare imports (import name) resolve in order: pre-registered C modules (including stdlib _* modules), stdlib/<name>/init.zera, ./zera_packages/<name>, and packages/<name> (configured or relative to executable). Names starting with "_" are skipped by from mod import *.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/imports',
+    category: 'guide',
+    title: 'Imports',
+    summary: 'Syntax forms for import, from ... import, aliases, braced lists, and wildcard imports.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1475 }],
+    sections: [
+      {
+        id: 'import-forms',
+        title: 'Supported Import Forms',
+        blocks: [
+          {
+            type: 'code',
+            title: 'imports.zera',
+            code: 'import math\nimport random as rng\nfrom path import join, baseName\nfrom json import { encode, decode } as { toJson, fromJson }\n\nprint(math.gcd(12, 8), baseName("/a/b.zera"), toJson([1, 2]))',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/error-handling',
+    category: 'guide',
+    title: 'Error Handling',
+    summary: 'try / catch / finally, typed catch filters, custom exceptions, and stack unwinding.',
+    sources: [{ file: 'src/debug/zera_error.c', line: 256 }, { file: 'src/compiler/zera_compiler.c', line: 1180 }],
+    sections: [
+      {
+        id: 'try-catch-finally',
+        title: 'Exceptions & Deterministic Cleanup',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Use try ... catch [var] [of ErrorClass]: ... finally: ... end to handle errors cleanly. Any subclass of Exception automatically populates type, message, and stack when thrown.',
+          },
+          {
+            type: 'code',
+            title: 'exceptions.zera',
+            code: 'try:\n    throw new ValueError("bad input")\ncatch e of TypeError:\n    print("type:", e.message)\ncatch e of ValueError:\n    print("value:", e.message)\nfinally:\n    print("cleanup complete")\nend',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'guide/scope-and-lifetime',
+    category: 'guide',
+    title: 'Scope & Lifetime',
+    summary: 'Lexical block scoping, module vs global fallback, and GC object lifetime.',
+    sources: [{ file: 'src/compiler/zera_compiler.c', line: 418 }, { file: 'src/core/zera_memory.c', line: 245 }],
+    sections: [
+      {
+        id: 'scoping',
+        title: 'Lexical Block Scope & GC Lifetime',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Local variables declared inside functions, blocks, if branches, catch clauses, or loops live only for that block scope unless captured by a closure (upvalue), in which case they survive on the heap as long as the closure remains reachable by the mark-sweep garbage collector.',
+          },
+        ],
+      },
+    ],
+  },
+];

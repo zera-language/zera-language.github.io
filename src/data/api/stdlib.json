@@ -1,0 +1,338 @@
+{
+  "assert": {
+    "title": "assert",
+    "summary": "Descriptive assertion helpers and the AssertionError exception class.",
+    "example": {
+      "code": "import assert\nassert.equal(2 + 2, 4)\nassert.isTrue(len(\"Zera\") == 4)\nprint(\"assert ok\")",
+      "expectedOutput": "assert ok"
+    },
+    "constants": {},
+    "classes": {
+      "AssertionError": {
+        "description": "Exception subclass raised when an assertion helper fails.",
+        "fields": [],
+        "methods": {},
+        "example": {
+          "code": "import assert\ntry:\n    assert.equal(1, 2)\ncatch e of assert.AssertionError:\n    print(e.type)\nend",
+          "expectedOutput": "AssertionError"
+        }
+      }
+    },
+    "functions": {
+      "isTrue": { "params": [{ "name": "value", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts that value is truthy; throws AssertionError otherwise.", "example": { "code": "import assert\nprint(assert.isTrue(5 > 2))", "expectedOutput": "True" } },
+      "isFalse": { "params": [{ "name": "value", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts that value is falsy.", "example": { "code": "import assert\nprint(assert.isFalse(False))", "expectedOutput": "True" } },
+      "isNull": { "params": [{ "name": "value", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts that value == Null.", "example": { "code": "import assert\nprint(assert.isNull(Null))", "expectedOutput": "True" } },
+      "notNull": { "params": [{ "name": "value", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts that value != Null.", "example": { "code": "import assert\nprint(assert.notNull(\"ok\"))", "expectedOutput": "True" } },
+      "equal": { "params": [{ "name": "actual", "type": "Any" }, { "name": "expected", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts deep structural value equality between actual and expected.", "example": { "code": "import assert\nprint(assert.equal([1, 2], [1, 2]))", "expectedOutput": "True" } },
+      "notEqual": { "params": [{ "name": "actual", "type": "Any" }, { "name": "expected", "type": "Any" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Bool", "description": "Asserts that actual and expected are not equal.", "example": { "code": "import assert\nprint(assert.notEqual(1, 2))", "expectedOutput": "True" } },
+      "throws": { "params": [{ "name": "action", "type": "Function" }, { "name": "expected", "type": "Class | String | Null", "default": "Null" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Any", "description": "Invokes action() and asserts that it raises an exception (optionally matching expected Class or type name), returning the caught exception.", "example": { "code": "import assert\nlet err = assert.throws(fn(): return 1 / 0 end, ValueError)\nprint(err.type)", "expectedOutput": "ValueError" } }
+    }
+  },
+  "datetime": {
+    "title": "datetime",
+    "summary": "Wall-clock timestamps, monotonic high-resolution timer, sleep, calendar math, and DateTime class.",
+    "example": {
+      "code": "import datetime\nlet dt = new datetime.DateTime(datetime.fromParts(2026, 12, 27, 10, 30, 0))\nprint(dt.format(\"%Y-%m-%d %H:%M\"))",
+      "expectedOutput": "2026-12-27 10:30"
+    },
+    "constants": {},
+    "classes": {
+      "DateTime": {
+        "description": "Object wrapper around a Unix epoch timestamp (defaults to current time).",
+        "fields": [{ "name": "timestamp", "type": "Float", "description": "Unix epoch seconds." }],
+        "methods": {
+          "init": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "DateTime", "description": "Creates a DateTime from ts or current time." },
+          "year": { "params": [], "returnType": "Int", "description": "4-digit local year." },
+          "month": { "params": [], "returnType": "Int", "description": "Month 1..12." },
+          "day": { "params": [], "returnType": "Int", "description": "Day of month 1..31." },
+          "hour": { "params": [], "returnType": "Int", "description": "Hour 0..23." },
+          "minute": { "params": [], "returnType": "Int", "description": "Minute 0..59." },
+          "second": { "params": [], "returnType": "Int", "description": "Second 0..60." },
+          "weekday": { "params": [], "returnType": "Int", "description": "Day of week (0 = Sunday .. 6 = Saturday)." },
+          "toMap": { "params": [], "returnType": "Map", "description": "Returns calendar fields as a Map." },
+          "format": { "params": [{ "name": "fmt", "type": "String", "default": "\"%Y-%m-%d %H:%M:%S\"" }], "returnType": "String", "description": "Formats timestamp using strftime pattern." },
+          "toString": { "params": [], "returnType": "String", "description": "Formats using default %Y-%m-%d %H:%M:%S." }
+        },
+        "example": {
+          "code": "import datetime\nlet dt = new datetime.DateTime(datetime.fromParts(2026, 1, 15))\nprint(dt.year(), dt.month(), dt.day())",
+          "expectedOutput": "2026 1 15"
+        }
+      }
+    },
+    "functions": {
+      "now": { "params": [], "returnType": "Float", "description": "Current Unix epoch time in fractional seconds.", "example": { "code": "import datetime\nprint(datetime.now() > 0)", "expectedOutput": "True" } },
+      "nowMs": { "params": [], "returnType": "Int", "description": "Current Unix epoch time in milliseconds.", "example": { "code": "import datetime\nprint(datetime.nowMs() > 0)", "expectedOutput": "True" } },
+      "monotonic": { "params": [], "returnType": "Float", "description": "Monotonic clock in seconds for elapsed-time measurements.", "example": { "code": "import datetime\nlet t0 = datetime.monotonic()\nprint(datetime.monotonic() >= t0)", "expectedOutput": "True" } },
+      "sleep": { "params": [{ "name": "seconds", "type": "Number" }], "returnType": "Null", "description": "Suspends execution for the given non-negative duration in seconds.", "example": { "code": "import datetime\ndatetime.sleep(0)\nprint(\"awake\")", "expectedOutput": "awake" } },
+      "year": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local 4-digit year for timestamp (defaults to now).", "example": { "code": "import datetime\nprint(datetime.year(datetime.fromParts(2026, 6, 1)))", "expectedOutput": "2026" } },
+      "month": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local month (1..12).", "example": { "code": "import datetime\nprint(datetime.month(datetime.fromParts(2026, 6, 1)))", "expectedOutput": "6" } },
+      "day": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local day of month (1..31).", "example": { "code": "import datetime\nprint(datetime.day(datetime.fromParts(2026, 6, 15)))", "expectedOutput": "15" } },
+      "hour": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local hour (0..23).", "example": { "code": "import datetime\nprint(datetime.hour(datetime.fromParts(2026, 6, 1, 14, 0, 0)))", "expectedOutput": "14" } },
+      "minute": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local minute (0..59).", "example": { "code": "import datetime\nprint(datetime.minute(datetime.fromParts(2026, 6, 1, 14, 25, 0)))", "expectedOutput": "25" } },
+      "second": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Local second (0..60).", "example": { "code": "import datetime\nprint(datetime.second(datetime.fromParts(2026, 6, 1, 14, 25, 42)))", "expectedOutput": "42" } },
+      "weekday": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Int", "description": "Day of week (0 = Sunday .. 6 = Saturday).", "example": { "code": "import datetime\nprint(datetime.weekday(datetime.fromParts(2026, 6, 1)) >= 0)", "expectedOutput": "True" } },
+      "toMap": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }], "returnType": "Map", "description": "Returns a Map with year, month, day, hour, minute, second, weekday.", "example": { "code": "import datetime\nlet m = datetime.toMap(datetime.fromParts(2026, 3, 9))\nprint(m[\"year\"], m[\"month\"], m[\"day\"])", "expectedOutput": "2026 3 9" } },
+      "format": { "params": [{ "name": "ts", "type": "Number | Null", "default": "Null" }, { "name": "fmt", "type": "String", "default": "\"%Y-%m-%d %H:%M:%S\"" }], "returnType": "String", "description": "Formats local calendar time using strftime format string.", "example": { "code": "import datetime\nprint(datetime.format(datetime.fromParts(2026, 5, 14), \"%Y/%m/%d\"))", "expectedOutput": "2026/05/14" } },
+      "fromParts": { "params": [{ "name": "y", "type": "Int" }, { "name": "m", "type": "Int" }, { "name": "d", "type": "Int" }, { "name": "h", "type": "Int", "default": "0" }, { "name": "min", "type": "Int", "default": "0" }, { "name": "s", "type": "Int", "default": "0" }], "returnType": "Float", "description": "Constructs a local timestamp from calendar parts.", "example": { "code": "import datetime\nprint(isFloat(datetime.fromParts(2026, 1, 1)))", "expectedOutput": "True" } },
+      "diffSeconds": { "params": [{ "name": "a", "type": "Number" }, { "name": "b", "type": "Number" }], "returnType": "Float", "description": "Returns a - b as Float seconds.", "example": { "code": "import datetime\nprint(datetime.diffSeconds(10.5, 4.0))", "expectedOutput": "6.5" } },
+      "isLeapYear": { "params": [{ "name": "y", "type": "Int" }], "returnType": "Bool", "description": "Returns True for Gregorian leap years.", "example": { "code": "import datetime\nprint(datetime.isLeapYear(2024), datetime.isLeapYear(2025))", "expectedOutput": "True False" } },
+      "daysInMonth": { "params": [{ "name": "y", "type": "Int" }, { "name": "m", "type": "Int" }], "returnType": "Int", "description": "Returns number of days in month m (1..12) of year y.", "example": { "code": "import datetime\nprint(datetime.daysInMonth(2024, 2), datetime.daysInMonth(2025, 2))", "expectedOutput": "29 28" } }
+    }
+  },
+  "dir": {
+    "title": "dir",
+    "summary": "Directory inspection, recursive creation, listing, walking, and removal.",
+    "example": {
+      "code": "import dir\nimport fs\ndir.create(\"/tmp/zera_dir_demo\", True)\nfs.write(\"/tmp/zera_dir_demo/a.txt\", \"hi\")\nprint(dir.exists(\"/tmp/zera_dir_demo\"), dir.list(\"/tmp/zera_dir_demo\"))",
+      "expectedOutput": "True [\"a.txt\"]"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "exists": { "params": [{ "name": "dirPath", "type": "String" }], "returnType": "Bool", "description": "Returns True if dirPath exists and is a directory.", "example": { "code": "import dir\ndir.create(\"/tmp/z_ex\", True)\nprint(dir.exists(\"/tmp/z_ex\"))", "expectedOutput": "True" } },
+      "isDir": { "params": [{ "name": "dirPath", "type": "String" }], "returnType": "Bool", "description": "Returns True if dirPath is an existing directory.", "example": { "code": "import dir\ndir.create(\"/tmp/z_isdir\", True)\nprint(dir.isDir(\"/tmp/z_isdir\"))", "expectedOutput": "True" } },
+      "create": { "params": [{ "name": "dirPath", "type": "String" }, { "name": "recursive", "type": "Bool", "default": "False" }], "returnType": "Null", "description": "Creates a directory (and parent directories when recursive is True).", "example": { "code": "import dir\ndir.create(\"/tmp/z_mk/sub\", True)\nprint(dir.exists(\"/tmp/z_mk/sub\"))", "expectedOutput": "True" } },
+      "remove": { "params": [{ "name": "dirPath", "type": "String" }, { "name": "recursive", "type": "Bool", "default": "False" }], "returnType": "Null", "description": "Removes an empty directory, or removes recursively when recursive is True.", "example": { "code": "import dir\ndir.create(\"/tmp/z_rm/sub\", True)\ndir.remove(\"/tmp/z_rm\", True)\nprint(dir.exists(\"/tmp/z_rm\"))", "expectedOutput": "False" } },
+      "rename": { "params": [{ "name": "src", "type": "String" }, { "name": "dst", "type": "String" }], "returnType": "Null", "description": "Renames or moves a directory.", "example": { "code": "import dir\ndir.create(\"/tmp/z_mv_a\", True)\ndir.rename(\"/tmp/z_mv_a\", \"/tmp/z_mv_b\")\nprint(dir.exists(\"/tmp/z_mv_b\"))", "expectedOutput": "True" } },
+      "list": { "params": [{ "name": "dirPath", "type": "String" }], "returnType": "Array", "description": "Lists immediate child entry names (excluding '.' and '..').", "example": { "code": "import dir\nimport fs\ndir.create(\"/tmp/z_ls\", True)\nfs.write(\"/tmp/z_ls/f.txt\", \"1\")\nprint(dir.list(\"/tmp/z_ls\"))", "expectedOutput": "[\"f.txt\"]" } },
+      "walk": { "params": [{ "name": "dirPath", "type": "String" }], "returnType": "Array", "description": "Recursively walks dirPath and returns relative/joined paths for all entries.", "example": { "code": "import dir\nimport fs\ndir.create(\"/tmp/z_walk/sub\", True)\nfs.write(\"/tmp/z_walk/sub/x.txt\", \"1\")\nprint(len(dir.walk(\"/tmp/z_walk\")) >= 2)", "expectedOutput": "True" } }
+    }
+  },
+  "fs": {
+    "title": "fs",
+    "summary": "File I/O primitives, line utilities, withFile() RAII helper, and OOP File handle class.",
+    "example": {
+      "code": "import fs\nfs.write(\"/tmp/zera_fs_demo.txt\", \"hello\")\nprint(fs.read(\"/tmp/zera_fs_demo.txt\"), fs.size(\"/tmp/zera_fs_demo.txt\"))",
+      "expectedOutput": "hello 5"
+    },
+    "constants": {},
+    "classes": {
+      "File": {
+        "description": "GC-safe buffered file stream wrapping a native FILE* handle.",
+        "fields": [
+          { "name": "path", "type": "String", "description": "Opened file path." },
+          { "name": "mode", "type": "String", "description": "C fopen mode string." }
+        ],
+        "methods": {
+          "init": { "params": [{ "name": "filePath", "type": "String" }, { "name": "mode", "type": "String", "default": "\"r\"" }], "returnType": "File", "description": "Opens a file stream." },
+          "read": { "params": [{ "name": "count", "type": "Int | Null", "default": "Null" }], "returnType": "String", "description": "Reads entire remaining stream or up to count bytes." },
+          "readLine": { "params": [], "returnType": "String | Null", "description": "Reads one line without trailing newline, or Null at EOF." },
+          "write": { "params": [{ "name": "text", "type": "String" }], "returnType": "Int", "description": "Writes text and returns byte count written." },
+          "writeLine": { "params": [{ "name": "text", "type": "String", "default": "\"\"" }], "returnType": "Int", "description": "Writes text followed by newline." },
+          "flush": { "params": [], "returnType": "Null", "description": "Flushes buffered output to OS/VFS." },
+          "close": { "params": [], "returnType": "Null", "description": "Closes the underlying handle immediately." },
+          "isOpen": { "params": [], "returnType": "Bool", "description": "Returns True while the file handle remains open." },
+          "toString": { "params": [], "returnType": "String", "description": "Returns \"File(<path>, <mode>)\"." }
+        },
+        "example": {
+          "code": "import fs\nlet f = fs.open(\"/tmp/z_file_cls.txt\", \"w\")\nf.writeLine(\"line1\")\nf.close()\nprint(f.isOpen(), fs.readLines(\"/tmp/z_file_cls.txt\"))",
+          "expectedOutput": "False [\"line1\"]"
+        }
+      }
+    },
+    "functions": {
+      "exists": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "Bool", "description": "Returns True if path exists.", "example": { "code": "import fs\nfs.write(\"/tmp/z_e.txt\", \"1\")\nprint(fs.exists(\"/tmp/z_e.txt\"))", "expectedOutput": "True" } },
+      "isFile": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "Bool", "description": "Returns True if path exists and is a regular file.", "example": { "code": "import fs\nfs.write(\"/tmp/z_if.txt\", \"1\")\nprint(fs.isFile(\"/tmp/z_if.txt\"))", "expectedOutput": "True" } },
+      "size": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "Int", "description": "Returns regular file size in bytes.", "example": { "code": "import fs\nfs.write(\"/tmp/z_sz.txt\", \"abcd\")\nprint(fs.size(\"/tmp/z_sz.txt\"))", "expectedOutput": "4" } },
+      "read": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "String", "description": "Reads entire file contents into a String.", "example": { "code": "import fs\nfs.write(\"/tmp/z_rd.txt\", \"zera\")\nprint(fs.read(\"/tmp/z_rd.txt\"))", "expectedOutput": "zera" } },
+      "write": { "params": [{ "name": "filePath", "type": "String" }, { "name": "content", "type": "String" }], "returnType": "Null", "description": "Writes (or overwrites) content to filePath in binary mode.", "example": { "code": "import fs\nfs.write(\"/tmp/z_wr.txt\", \"ok\")\nprint(fs.read(\"/tmp/z_wr.txt\"))", "expectedOutput": "ok" } },
+      "append": { "params": [{ "name": "filePath", "type": "String" }, { "name": "content", "type": "String" }], "returnType": "Null", "description": "Appends content to filePath.", "example": { "code": "import fs\nfs.write(\"/tmp/z_ap.txt\", \"a\")\nfs.append(\"/tmp/z_ap.txt\", \"b\")\nprint(fs.read(\"/tmp/z_ap.txt\"))", "expectedOutput": "ab" } },
+      "copy": { "params": [{ "name": "src", "type": "String" }, { "name": "dst", "type": "String" }], "returnType": "Null", "description": "Copies regular file src to dst.", "example": { "code": "import fs\nfs.write(\"/tmp/z_cp1.txt\", \"xy\")\nfs.copy(\"/tmp/z_cp1.txt\", \"/tmp/z_cp2.txt\")\nprint(fs.read(\"/tmp/z_cp2.txt\"))", "expectedOutput": "xy" } },
+      "remove": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "Null", "description": "Deletes regular file filePath.", "example": { "code": "import fs\nfs.write(\"/tmp/z_del.txt\", \"1\")\nfs.remove(\"/tmp/z_del.txt\")\nprint(fs.exists(\"/tmp/z_del.txt\"))", "expectedOutput": "False" } },
+      "rename": { "params": [{ "name": "src", "type": "String" }, { "name": "dst", "type": "String" }], "returnType": "Null", "description": "Renames or moves file src to dst.", "example": { "code": "import fs\nfs.write(\"/tmp/z_rn1.txt\", \"r\")\nfs.rename(\"/tmp/z_rn1.txt\", \"/tmp/z_rn2.txt\")\nprint(fs.read(\"/tmp/z_rn2.txt\"))", "expectedOutput": "r" } },
+      "readLines": { "params": [{ "name": "filePath", "type": "String" }], "returnType": "Array", "description": "Reads all lines as an Array with CR/LF endings stripped.", "example": { "code": "import fs\nfs.writeLines(\"/tmp/z_rl.txt\", [\"a\", \"b\"])\nprint(fs.readLines(\"/tmp/z_rl.txt\"))", "expectedOutput": "[\"a\", \"b\"]" } },
+      "open": { "params": [{ "name": "filePath", "type": "String" }, { "name": "mode", "type": "String", "default": "\"r\"" }], "returnType": "File", "description": "Opens and returns a new File handle object.", "example": { "code": "import fs\nlet f = fs.open(\"/tmp/z_op.txt\", \"w\")\nf.write(\"hello\")\nf.close()\nprint(fs.read(\"/tmp/z_op.txt\"))", "expectedOutput": "hello" } },
+      "withFile": { "params": [{ "name": "filePath", "type": "String" }, { "name": "action", "type": "Function" }, { "name": "mode", "type": "String", "default": "\"r\"" }], "returnType": "Any", "description": "Opens filePath, passes the File to action(f), and guarantees f.close() in finally.", "example": { "code": "import fs\nfs.withFile(\"/tmp/z_wf.txt\", fn(f): f.write(\"safe\") end, \"w\")\nprint(fs.read(\"/tmp/z_wf.txt\"))", "expectedOutput": "safe" } },
+      "writeLines": { "params": [{ "name": "filePath", "type": "String" }, { "name": "lines", "type": "Array" }, { "name": "lineEnd", "type": "String", "default": "\"\\n\"" }], "returnType": "Any", "description": "Writes an Array of string lines to filePath separated by lineEnd.", "example": { "code": "import fs\nfs.writeLines(\"/tmp/z_wl.txt\", [\"one\", \"two\"])\nprint(fs.readLines(\"/tmp/z_wl.txt\"))", "expectedOutput": "[\"one\", \"two\"]" } }
+    }
+  },
+  "io": {
+    "title": "io",
+    "summary": "Console stdout/stderr stream writers, flusher, and interactive stdin reader.",
+    "example": {
+      "code": "import io\nio.write(\"Zera \")\nio.writeLine(\"IO\")\nio.flush()",
+      "expectedOutput": "Zera IO"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "write": { "params": [{ "name": "args", "type": "Any", "rest": true }], "returnType": "Null", "description": "Writes converted arguments to stdout without spaces or newline.", "example": { "code": "import io\nio.write(\"A\", \"B\", 1)\nio.writeLine(\"\")", "expectedOutput": "AB1" } },
+      "writeLine": { "params": [{ "name": "args", "type": "Any", "rest": true }], "returnType": "Null", "description": "Writes arguments to stdout followed by a newline.", "example": { "code": "import io\nio.writeLine(\"line\", 42)", "expectedOutput": "line42" } },
+      "writeErr": { "params": [{ "name": "args", "type": "Any", "rest": true }], "returnType": "Null", "description": "Writes arguments to stderr without newline.", "example": { "code": "import io\nio.writeErr(\"warn\")\nio.writeErrLine(\"!\")", "expectedError": "warn!" } },
+      "writeErrLine": { "params": [{ "name": "args", "type": "Any", "rest": true }], "returnType": "Null", "description": "Writes arguments to stderr followed by a newline.", "example": { "code": "import io\nio.writeErrLine(\"stderr line\")", "expectedError": "stderr line" } },
+      "readLine": { "params": [{ "name": "prompt", "type": "String", "default": "\"\"" }], "returnType": "String | Null", "description": "Displays optional prompt and reads one line from stdin (returns Null on EOF).", "example": { "code": "import io\n# Requires interactive stdin\nlet line = io.readLine(\"Name: \")", "verify": "skip-interactive" } },
+      "input": { "params": [{ "name": "prompt", "type": "String", "default": "\"\"" }], "returnType": "String | Null", "description": "Alias for io.readLine(prompt).", "example": { "code": "import io\nlet s = io.input(\"> \")", "verify": "skip-interactive" } },
+      "flush": { "params": [], "returnType": "Null", "description": "Flushes stdout and stderr buffers.", "example": { "code": "import io\nio.writeLine(\"flushed\")\nio.flush()", "expectedOutput": "flushed" } }
+    }
+  },
+  "json": {
+    "title": "json",
+    "summary": "RFC 8259 compliant JSON encoder, pretty-printer, and decoder.",
+    "example": {
+      "code": "import json\nlet raw = json.encode({\"lang\": \"Zera\", \"v\": 1})\nprint(raw)\nprint(json.decode(raw)[\"lang\"])",
+      "expectedOutput": "{\"lang\":\"Zera\",\"v\":1}\nZera"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "encode": { "params": [{ "name": "value", "type": "Any" }], "returnType": "String", "description": "Serializes Null, Bool, Int, BigInt, finite Float, String, Array, or string-keyed Map to compact JSON.", "example": { "code": "import json\nprint(json.encode([1, True, \"x\"]))", "expectedOutput": "[1,true,\"x\"]" } },
+      "decode": { "params": [{ "name": "text", "type": "String" }], "returnType": "Any", "description": "Parses an RFC 8259 JSON string into Zera values (throws ValueError on invalid JSON).", "example": { "code": "import json\nlet d = json.decode(\"{\\\"ok\\\":true,\\\"n\\\":7}\")\nprint(d[\"ok\"], d[\"n\"])", "expectedOutput": "True 7" } },
+      "pretty": { "params": [{ "name": "value", "type": "Any" }, { "name": "indent", "type": "Int | String", "default": "2" }], "returnType": "String", "description": "Serializes value to indented multi-line JSON (0..16 spaces or custom indent string).", "example": { "code": "import json\nprint(json.pretty({\"a\": 1}, 2))", "expectedOutput": "{\n  \"a\": 1\n}" } }
+    }
+  },
+  "math": {
+    "title": "math",
+    "summary": "Mathematical constants and Python 3-aligned numeric, trigonometric, and BigInt helpers.",
+    "example": {
+      "code": "import math\nprint(math.round(math.PI, 4), math.factorial(6), math.gcd(48, 18))",
+      "expectedOutput": "3.1416 720 6"
+    },
+    "constants": {
+      "PI": { "type": "Float", "description": "Archimedes' constant pi (~3.141592653589793).", "example": { "code": "import math\nprint(math.PI > 3.14)", "expectedOutput": "True" } },
+      "E": { "type": "Float", "description": "Euler's number e (~2.718281828459045).", "example": { "code": "import math\nprint(math.E > 2.71)", "expectedOutput": "True" } },
+      "TAU": { "type": "Float", "description": "Circle constant 2*PI (~6.283185307179586).", "example": { "code": "import math\nprint(math.TAU > 6.28)", "expectedOutput": "True" } },
+      "INF": { "type": "Float", "description": "Positive floating-point infinity.", "example": { "code": "import math\nprint(math.isInf(math.INF))", "expectedOutput": "True" } },
+      "NAN": { "type": "Float", "description": "IEEE-754 quiet Not-a-Number.", "example": { "code": "import math\nprint(math.isNan(math.NAN))", "expectedOutput": "True" } }
+    },
+    "classes": {},
+    "functions": {
+      "abs": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Number", "description": "Exact absolute value preserving Int/BigInt/Float.", "example": { "code": "import math\nprint(math.abs(-42), math.abs(-3.5))", "expectedOutput": "42 3.5" } },
+      "sign": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Int | Float", "description": "Returns -1, 0, or 1 (or NaN for NaN).", "example": { "code": "import math\nprint(math.sign(-9), math.sign(0), math.sign(5))", "expectedOutput": "-1 0 1" } },
+      "floor": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Int", "description": "Largest integer <= x.", "example": { "code": "import math\nprint(math.floor(3.9), math.floor(-1.2))", "expectedOutput": "3 -2" } },
+      "ceil": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Int", "description": "Smallest integer >= x.", "example": { "code": "import math\nprint(math.ceil(3.1), math.ceil(-1.8))", "expectedOutput": "4 -1" } },
+      "round": { "params": [{ "name": "x", "type": "Number" }, { "name": "ndigits", "type": "Int | Null", "default": "Null" }], "returnType": "Int | Float", "description": "Banker's round-half-to-even rounding; returns Int when ndigits is Null.", "example": { "code": "import math\nprint(math.round(2.5), math.round(3.14159, 2))", "expectedOutput": "2 3.14" } },
+      "trunc": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Int", "description": "Truncates fractional digits toward zero.", "example": { "code": "import math\nprint(math.trunc(3.9), math.trunc(-3.9))", "expectedOutput": "3 -3" } },
+      "sqrt": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Square root (throws ValueError for x < 0).", "example": { "code": "import math\nprint(math.sqrt(81))", "expectedOutput": "9.0" } },
+      "cbrt": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Real cube root.", "example": { "code": "import math\nprint(math.cbrt(27))", "expectedOutput": "3.0" } },
+      "pow": { "params": [{ "name": "a", "type": "Number" }, { "name": "b", "type": "Number" }], "returnType": "Float", "description": "Computes a raised to power b.", "example": { "code": "import math\nprint(math.pow(2, 10))", "expectedOutput": "1024.0" } },
+      "exp": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Returns e^x.", "example": { "code": "import math\nprint(math.exp(0))", "expectedOutput": "1.0" } },
+      "log": { "params": [{ "name": "x", "type": "Number" }, { "name": "base", "type": "Number | Null", "default": "Null" }], "returnType": "Float", "description": "Natural logarithm, or logarithm in optional base.", "example": { "code": "import math\nprint(math.log(1), math.log(8, 2))", "expectedOutput": "0.0 3.0" } },
+      "log2": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Base-2 logarithm.", "example": { "code": "import math\nprint(math.log2(1024))", "expectedOutput": "10.0" } },
+      "log10": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Base-10 logarithm.", "example": { "code": "import math\nprint(math.log10(1000))", "expectedOutput": "3.0" } },
+      "sin": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Sine of x (radians).", "example": { "code": "import math\nprint(math.sin(0))", "expectedOutput": "0.0" } },
+      "cos": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Cosine of x (radians).", "example": { "code": "import math\nprint(math.cos(0))", "expectedOutput": "1.0" } },
+      "tan": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Tangent of x (radians).", "example": { "code": "import math\nprint(math.tan(0))", "expectedOutput": "0.0" } },
+      "asin": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Arc sine in [-pi/2, pi/2] for x in [-1, 1].", "example": { "code": "import math\nprint(math.asin(0))", "expectedOutput": "0.0" } },
+      "acos": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Arc cosine in [0, pi] for x in [-1, 1].", "example": { "code": "import math\nprint(math.acos(1))", "expectedOutput": "0.0" } },
+      "atan": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Arc tangent in [-pi/2, pi/2].", "example": { "code": "import math\nprint(math.atan(0))", "expectedOutput": "0.0" } },
+      "atan2": { "params": [{ "name": "y", "type": "Number" }, { "name": "x", "type": "Number" }], "returnType": "Float", "description": "Two-argument quadrant-aware arc tangent.", "example": { "code": "import math\nprint(math.atan2(0, 1))", "expectedOutput": "0.0" } },
+      "hypot": { "params": [{ "name": "a", "type": "Number" }, { "name": "b", "type": "Number" }], "returnType": "Float", "description": "Euclidean norm sqrt(a^2 + b^2).", "example": { "code": "import math\nprint(math.hypot(3, 4))", "expectedOutput": "5.0" } },
+      "sinh": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Hyperbolic sine.", "example": { "code": "import math\nprint(math.sinh(0))", "expectedOutput": "0.0" } },
+      "cosh": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Hyperbolic cosine.", "example": { "code": "import math\nprint(math.cosh(0))", "expectedOutput": "1.0" } },
+      "tanh": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Float", "description": "Hyperbolic tangent.", "example": { "code": "import math\nprint(math.tanh(0))", "expectedOutput": "0.0" } },
+      "fmod": { "params": [{ "name": "a", "type": "Number" }, { "name": "b", "type": "Number" }], "returnType": "Float", "description": "C IEEE remainder of a / b (throws ValueError on b == 0).", "example": { "code": "import math\nprint(math.fmod(5.5, 2.0))", "expectedOutput": "1.5" } },
+      "gcd": { "params": [{ "name": "a", "type": "Int" }, { "name": "b", "type": "Int" }], "returnType": "Int", "description": "Greatest common divisor supporting BigInt values.", "example": { "code": "import math\nprint(math.gcd(54, 24))", "expectedOutput": "6" } },
+      "factorial": { "params": [{ "name": "n", "type": "Int" }], "returnType": "Int", "description": "Exact factorial n! using BigInt (0 <= n <= 10000).", "example": { "code": "import math\nprint(math.factorial(20))", "expectedOutput": "2432902008176640000" } },
+      "min": { "params": [{ "name": "values", "type": "Number | Array", "rest": true }], "returnType": "Number", "description": "Minimum across numeric arguments or a single Array of numbers.", "example": { "code": "import math\nprint(math.min(5, 2, 9), math.min([8, 3]))", "expectedOutput": "2 3" } },
+      "max": { "params": [{ "name": "values", "type": "Number | Array", "rest": true }], "returnType": "Number", "description": "Maximum across numeric arguments or a single Array of numbers.", "example": { "code": "import math\nprint(math.max(5, 2, 9), math.max([8, 3]))", "expectedOutput": "9 8" } },
+      "isNan": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Bool", "description": "Returns True if x is NaN.", "example": { "code": "import math\nprint(math.isNan(math.NAN), math.isNan(1.0))", "expectedOutput": "True False" } },
+      "isInf": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Bool", "description": "Returns True if x is positive or negative infinity.", "example": { "code": "import math\nprint(math.isInf(math.INF), math.isInf(1))", "expectedOutput": "True False" } },
+      "isFinite": { "params": [{ "name": "x", "type": "Number" }], "returnType": "Bool", "description": "Returns True if x is neither NaN nor Infinity.", "example": { "code": "import math\nprint(math.isFinite(42), math.isFinite(math.INF))", "expectedOutput": "True False" } },
+      "clamp": { "params": [{ "name": "x", "type": "Number" }, { "name": "lo", "type": "Number", "default": "0" }, { "name": "hi", "type": "Number", "default": "1" }], "returnType": "Number", "description": "Clamps x into [lo, hi].", "example": { "code": "import math\nprint(math.clamp(15, 0, 10))", "expectedOutput": "10" } },
+      "sum": { "params": [{ "name": "values", "type": "Number | Array", "rest": true }], "returnType": "Number", "description": "Sums variadic numbers or a single Array of numbers.", "example": { "code": "import math\nprint(math.sum(1, 2, 3), math.sum([4, 5]))", "expectedOutput": "6 9" } },
+      "prod": { "params": [{ "name": "values", "type": "Number | Array", "rest": true }], "returnType": "Number", "description": "Multiplies variadic numbers or a single Array of numbers.", "example": { "code": "import math\nprint(math.prod(2, 3, 4))", "expectedOutput": "24" } },
+      "degToRad": { "params": [{ "name": "deg", "type": "Number" }], "returnType": "Float", "description": "Converts degrees to radians.", "example": { "code": "import math\nprint(math.round(math.degToRad(180), 4))", "expectedOutput": "3.1416" } },
+      "radToDeg": { "params": [{ "name": "rad", "type": "Number" }], "returnType": "Float", "description": "Converts radians to degrees.", "example": { "code": "import math\nprint(math.round(math.radToDeg(math.PI), 2))", "expectedOutput": "180.0" } },
+      "lcm": { "params": [{ "name": "a", "type": "Int" }, { "name": "b", "type": "Int" }], "returnType": "Int", "description": "Least common multiple of integers a and b.", "example": { "code": "import math\nprint(math.lcm(12, 18))", "expectedOutput": "36" } },
+      "isEven": { "params": [{ "name": "n", "type": "Int" }], "returnType": "Bool", "description": "Returns True if n % 2 == 0.", "example": { "code": "import math\nprint(math.isEven(4), math.isEven(5))", "expectedOutput": "True False" } },
+      "isOdd": { "params": [{ "name": "n", "type": "Int" }], "returnType": "Bool", "description": "Returns True if n % 2 != 0.", "example": { "code": "import math\nprint(math.isOdd(4), math.isOdd(5))", "expectedOutput": "False True" } }
+    }
+  },
+  "os": {
+    "title": "os",
+    "summary": "Operating system environment variables, working directory, process info, and shell execution.",
+    "example": {
+      "code": "import os\nos.setEnv(\"ZERA_DEMO\", \"1\")\nprint(os.getEnv(\"ZERA_DEMO\"), os.pid() >= 0)",
+      "expectedOutput": "1 True"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "cwd": { "params": [], "returnType": "String", "description": "Returns current working directory path.", "example": { "code": "import os\nprint(len(os.cwd()) > 0)", "expectedOutput": "True" } },
+      "chdir": { "params": [{ "name": "dirPath", "type": "String" }], "returnType": "Null", "description": "Changes current working directory.", "example": { "code": "import os\nlet orig = os.cwd()\nos.chdir(\"/tmp\")\nlet now = os.cwd()\nos.chdir(orig)\nprint(len(now) > 0)", "expectedOutput": "True" } },
+      "env": { "params": [], "returnType": "Map", "description": "Returns a Map of all environment variables.", "example": { "code": "import os\nprint(isMap(os.env()))", "expectedOutput": "True" } },
+      "getEnv": { "params": [{ "name": "name", "type": "String" }, { "name": "fallback", "type": "Any", "default": "Null" }], "returnType": "Any", "description": "Reads environment variable name or returns fallback if unset.", "example": { "code": "import os\nprint(os.getEnv(\"ZERA_UNSET_VAR\", \"default\"))", "expectedOutput": "default" } },
+      "setEnv": { "params": [{ "name": "name", "type": "String" }, { "name": "value", "type": "String" }], "returnType": "Null", "description": "Sets environment variable name to value.", "example": { "code": "import os\nos.setEnv(\"ZERA_K\", \"v\")\nprint(os.getEnv(\"ZERA_K\"))", "expectedOutput": "v" } },
+      "unsetEnv": { "params": [{ "name": "name", "type": "String" }], "returnType": "Null", "description": "Unsets environment variable name.", "example": { "code": "import os\nos.setEnv(\"ZERA_K\", \"v\")\nos.unsetEnv(\"ZERA_K\")\nprint(os.getEnv(\"ZERA_K\") == Null or os.getEnv(\"ZERA_K\") == \"\")", "expectedOutput": "True" } },
+      "pid": { "params": [], "returnType": "Int", "description": "Returns current process ID.", "example": { "code": "import os\nprint(isInt(os.pid()))", "expectedOutput": "True" } },
+      "cpuCount": { "params": [], "returnType": "Int", "description": "Returns logical CPU count (native/POSIX) or 1 fallback.", "example": { "code": "import os\nprint(os.cpuCount() >= 1)", "expectedOutput": "True" } },
+      "homeDir": { "params": [], "returnType": "String", "description": "Returns user home directory path.", "example": { "code": "import os\nprint(isString(os.homeDir()))", "expectedOutput": "True" } },
+      "tempDir": { "params": [], "returnType": "String", "description": "Returns system temporary directory path.", "example": { "code": "import os\nprint(len(os.tempDir()) > 0)", "expectedOutput": "True" } },
+      "exec": { "params": [{ "name": "command", "type": "String" }], "returnType": "Int", "description": "Executes a shell command and returns exit status (throws RuntimeError in WebAssembly).", "example": { "code": "import os\ntry:\n    print(os.exec(\"echo hi\") >= 0)\ncatch e of RuntimeError:\n    print(\"wasm-unsupported\")\nend", "verify": "native", "expectedOutput": "True" } }
+    }
+  },
+  "path": {
+    "title": "path",
+    "summary": "Cross-platform filesystem path joining, normalization, splitting, and extension helpers.",
+    "example": {
+      "code": "import path\nprint(path.baseName(\"/a/b/main.zera\"), path.stem(\"/a/b/main.zera\"), path.extName(\"/a/b/main.zera\"))",
+      "expectedOutput": "main.zera main .zera"
+    },
+    "constants": {
+      "SEP": { "type": "String", "description": "Platform directory separator ('/' on POSIX/WASM, '\\\\' on Windows).", "example": { "code": "import path\nprint(path.SEP == \"/\" or path.SEP == \"\\\\\")", "expectedOutput": "True" } }
+    },
+    "classes": {},
+    "functions": {
+      "join": { "params": [{ "name": "parts", "type": "String", "rest": true }], "returnType": "String", "description": "Joins path segments and normalizes separators.", "example": { "code": "import path\nprint(path.baseName(path.join(\"src\", \"vm\", \"main.c\")))", "expectedOutput": "main.c" } },
+      "baseName": { "params": [{ "name": "p", "type": "String" }], "returnType": "String", "description": "Returns the final path component.", "example": { "code": "import path\nprint(path.baseName(\"/usr/bin/zera\"))", "expectedOutput": "zera" } },
+      "dirName": { "params": [{ "name": "p", "type": "String" }], "returnType": "String", "description": "Returns the parent directory portion ('.' if none).", "example": { "code": "import path\nprint(path.dirName(\"/usr/bin/zera\"))", "expectedOutput": "/usr/bin" } },
+      "extName": { "params": [{ "name": "p", "type": "String" }], "returnType": "String", "description": "Returns the extension including leading '.', or ''.", "example": { "code": "import path\nprint(path.extName(\"app.zera\"))", "expectedOutput": ".zera" } },
+      "stem": { "params": [{ "name": "p", "type": "String" }], "returnType": "String", "description": "Returns the base filename without its final extension.", "example": { "code": "import path\nprint(path.stem(\"/dir/app.zera\"))", "expectedOutput": "app" } },
+      "split": { "params": [{ "name": "p", "type": "String" }], "returnType": "Array", "description": "Splits path into [dirName, baseName].", "example": { "code": "import path\nprint(path.split(\"/a/b.txt\"))", "expectedOutput": "[\"/a\", \"b.txt\"]" } },
+      "splitExt": { "params": [{ "name": "p", "type": "String" }], "returnType": "Array", "description": "Splits path into [root, extName].", "example": { "code": "import path\nprint(path.splitExt(\"a/b.zera\"))", "expectedOutput": "[\"a/b\", \".zera\"]" } },
+      "normalize": { "params": [{ "name": "p", "type": "String" }], "returnType": "String", "description": "Collapses '.' and '..' segments and redundant separators.", "example": { "code": "import path\nprint(path.normalize(\"a/./b/../c\").endsWith(\"c\"))", "expectedOutput": "True" } },
+      "isAbs": { "params": [{ "name": "p", "type": "String" }], "returnType": "Bool", "description": "Returns True if path is absolute.", "example": { "code": "import path\nprint(path.isAbs(\"/etc/hosts\"), path.isAbs(\"rel/file\"))", "expectedOutput": "True False" } },
+      "resolve": { "params": [{ "name": "parts", "type": "String", "rest": true }], "returnType": "String", "description": "Resolves segments against the current working directory into an absolute normalized path.", "example": { "code": "import path\nprint(path.isAbs(path.resolve(\"sub\", \"file.zera\")))", "expectedOutput": "True" } }
+    }
+  },
+  "random": {
+    "title": "random",
+    "summary": "Per-VM deterministic xorshift64* PRNG with uniform, integer range, choice, shuffle, and sampling.",
+    "example": {
+      "code": "import random\nrandom.seed(42)\nprint(random.randInt(1, 100), random.choice([\"a\", \"b\", \"c\"]))",
+      "expectedOutput": "43 b",
+      "verify": "wasm"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "seed": { "params": [{ "name": "value", "type": "Int | Null", "default": "Null" }], "returnType": "Null", "description": "Seeds the VM's PRNG state (uses entropy when Null).", "example": { "code": "import random\nrandom.seed(123)\nlet a = random.random()\nrandom.seed(123)\nprint(a == random.random())", "expectedOutput": "True" } },
+      "random": { "params": [], "returnType": "Float", "description": "Returns a uniform Float in [0.0, 1.0).", "example": { "code": "import random\nlet x = random.random()\nprint(x >= 0.0 and x < 1.0)", "expectedOutput": "True" } },
+      "uniform": { "params": [{ "name": "low", "type": "Number", "default": "0.0" }, { "name": "high", "type": "Number", "default": "1.0" }], "returnType": "Float", "description": "Returns a Float uniformly distributed between low and high.", "example": { "code": "import random\nlet x = random.uniform(5.0, 10.0)\nprint(x >= 5.0 and x <= 10.0)", "expectedOutput": "True" } },
+      "randInt": { "params": [{ "name": "low", "type": "Int" }, { "name": "high", "type": "Int" }], "returnType": "Int", "description": "Returns a random integer in the inclusive interval [low, high].", "example": { "code": "import random\nlet n = random.randInt(1, 6)\nprint(n >= 1 and n <= 6)", "expectedOutput": "True" } },
+      "randRange": { "params": [{ "name": "start", "type": "Int" }, { "name": "stop", "type": "Int | Null", "default": "Null" }, { "name": "step", "type": "Int", "default": "1" }], "returnType": "Int", "description": "Returns a random element from range [start, stop) stepping by step (or [0, start) if stop is Null).", "example": { "code": "import random\nlet n = random.randRange(0, 10, 2)\nprint(n % 2 == 0 and n >= 0 and n < 10)", "expectedOutput": "True" } },
+      "choice": { "params": [{ "name": "items", "type": "Array" }], "returnType": "Any", "description": "Picks one random element from a non-empty Array.", "example": { "code": "import random\nprint(random.choice([\"red\", \"blue\"]) in [\"red\", \"blue\"])", "expectedOutput": "True" } },
+      "shuffle": { "params": [{ "name": "items", "type": "Array" }], "returnType": "Array", "description": "Shuffles an Array in place via Fisher-Yates and returns it.", "example": { "code": "import random\nlet a = [1, 2, 3]\nrandom.shuffle(a)\nprint(len(a), 2 in a)", "expectedOutput": "3 True" } },
+      "sample": { "params": [{ "name": "items", "type": "Array" }, { "name": "k", "type": "Int", "default": "1" }], "returnType": "Array", "description": "Selects k unique elements without replacement into a new Array.", "example": { "code": "import random\nlet s = random.sample([10, 20, 30, 40], 2)\nprint(len(s), s[0] != s[1])", "expectedOutput": "2 True" } }
+    }
+  },
+  "sys": {
+    "title": "sys",
+    "summary": "Runtime version/platform constants, CLI arguments, script caller introspection, and GC telemetry.",
+    "example": {
+      "code": "import sys\nprint(sys.VERSION, sys.PLATFORM, sys.memBytes() > 0)",
+      "expectedOutput": "1.0.0 wasm True"
+    },
+    "constants": {
+      "VERSION": { "type": "String", "description": "Semantic Zera runtime version string (\"1.0.0\").", "example": { "code": "import sys\nprint(sys.VERSION)", "expectedOutput": "1.0.0" } },
+      "VERSION_MAJOR": { "type": "Int", "description": "Major version integer (1).", "example": { "code": "import sys\nprint(sys.VERSION_MAJOR)", "expectedOutput": "1" } },
+      "VERSION_MINOR": { "type": "Int", "description": "Minor version integer (0).", "example": { "code": "import sys\nprint(sys.VERSION_MINOR)", "expectedOutput": "0" } },
+      "VERSION_PATCH": { "type": "Int", "description": "Patch version integer (0).", "example": { "code": "import sys\nprint(sys.VERSION_PATCH)", "expectedOutput": "0" } },
+      "PLATFORM": { "type": "String", "description": "Host target: \"windows\", \"linux\", \"macos\", \"wasm\", or \"unknown\".", "example": { "code": "import sys\nprint(sys.PLATFORM in [\"windows\", \"linux\", \"macos\", \"wasm\"])", "expectedOutput": "True" } }
+    },
+    "classes": {},
+    "functions": {
+      "argv": { "params": [], "returnType": "Array", "description": "Returns CLI script arguments supplied to the VM.", "example": { "code": "import sys\nprint(isArray(sys.argv()))", "expectedOutput": "True" } },
+      "executable": { "params": [], "returnType": "String", "description": "Returns path to the running Zera executable (empty string in WASM).", "example": { "code": "import sys\nprint(isString(sys.executable()))", "expectedOutput": "True" } },
+      "exit": { "params": [{ "name": "code", "type": "Int", "default": "0" }], "returnType": "Null", "description": "Terminates the process with exit status code.", "example": { "code": "import sys\ntry:\n    sys.exit(\"bad\")\ncatch e of TypeError:\n    print(e.type)\nend", "expectedOutput": "TypeError" } },
+      "scriptFile": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String | Null", "description": "Returns active script source name at call frame depth (0 = caller).", "example": { "code": "import sys\nprint(isString(sys.scriptFile()))", "expectedOutput": "True" } },
+      "scriptDir": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String", "description": "Returns directory of script at call frame depth (or \".\" for REPL/eval/wasm).", "example": { "code": "import sys\nprint(isString(sys.scriptDir()))", "expectedOutput": "True" } },
+      "callStackFiles": { "params": [], "returnType": "Array", "description": "Returns source filenames across the active call stack from innermost to outermost.", "example": { "code": "import sys\nprint(len(sys.callStackFiles()) >= 1)", "expectedOutput": "True" } },
+      "gc": { "params": [], "returnType": "Int", "description": "Triggers a full mark-sweep garbage collection cycle and returns bytes freed.", "example": { "code": "import sys\nprint(sys.gc() >= 0)", "expectedOutput": "True" } },
+      "memBytes": { "params": [], "returnType": "Int", "description": "Returns current tracked heap allocation size in bytes.", "example": { "code": "import sys\nprint(sys.memBytes() > 0)", "expectedOutput": "True" } },
+      "nextGC": { "params": [], "returnType": "Int", "description": "Returns current byte threshold for automatic GC.", "example": { "code": "import sys\nprint(sys.nextGC() > 0)", "expectedOutput": "True" } },
+      "modules": { "params": [], "returnType": "Array", "description": "Returns keys of all cached/loaded modules in the VM.", "example": { "code": "import sys\nprint(\"sys\" in sys.modules())", "expectedOutput": "True" } },
+      "globals": { "params": [], "returnType": "Array", "description": "Returns names currently bound in vm->globals.", "example": { "code": "import sys\nprint(\"print\" in sys.globals())", "expectedOutput": "True" } }
+    }
+  }
+}

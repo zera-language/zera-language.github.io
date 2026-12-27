@@ -1,0 +1,53 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppProvider } from './i18n/I18nContext';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+
+const DocsPage = lazy(() => import('./pages/DocsPage').then((m) => ({ default: m.DocsPage })));
+const StdlibPage = lazy(() => import('./pages/StdlibPage').then((m) => ({ default: m.StdlibPage })));
+const PlaygroundPage = lazy(() =>
+  import('./pages/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage }))
+);
+const PackagesPage = lazy(() =>
+  import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage }))
+);
+
+function RouteLoading() {
+  return (
+    <div className="container" style={{ paddingBlock: '48px', color: 'var(--text-muted)' }}>
+      Loading...
+    </div>
+  );
+}
+
+export function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
+  return (
+    <AppProvider>
+      <BrowserRouter basename={basename}>
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+          <Header />
+          <div style={{ flex: 1 }}>
+            <Suspense fallback={<RouteLoading />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/docs" element={<Navigate to="/docs/intro/what-is-zera" replace />} />
+                <Route path="/docs/*" element={<DocsPage />} />
+                <Route path="/stdlib" element={<StdlibPage />} />
+                <Route path="/stdlib/:modName" element={<StdlibPage />} />
+                <Route path="/playground" element={<PlaygroundPage />} />
+                <Route path="/packages" element={<PackagesPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </div>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </AppProvider>
+  );
+}
+export default App;

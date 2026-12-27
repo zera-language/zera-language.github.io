@@ -1,0 +1,95 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0b0d10;
+  --bg-surface: #111419;
+  --bg-elevated: #171b22;
+  --bg-code: #0e1116;
+  --bg-hover: #1c212b;
+  --border: #232933;
+  --border-strong: #323a48;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa6b4;
+  --text-muted: #707c8a;
+
+  --accent: #e59b42;
+  --accent-hover: #f0ab58;
+  --accent-subtle: rgba(229, 155, 66, 0.12);
+
+  --link: #58a6ff;
+  --link-hover: #79b8ff;
+
+  --ok: #3fb950;
+  --ok-subtle: rgba(63, 185, 80, 0.12);
+  --err: #f85149;
+  --err-subtle: rgba(248, 81, 73, 0.12);
+  --warn: #d29922;
+  --warn-subtle: rgba(210, 153, 34, 0.12);
+
+  --tok-kw: #ff9e64;
+  --tok-type: #7dcfff;
+  --tok-fn: #7aa2f7;
+  --tok-str: #9ece6a;
+  --tok-num: #bb9af7;
+  --tok-const: #e0af68;
+  --tok-comment: #626e7e;
+  --tok-op: #89ddff;
+  --tok-builtin: #2ac3de;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f4f8;
+  --bg-code: #f4f6fa;
+  --bg-hover: #eaeef4;
+  --border: #d8dee6;
+  --border-strong: #bec7d4;
+
+  --text-primary: #171c23;
+  --text-secondary: #4a5565;
+  --text-muted: #687385;
+
+  --accent: #b86614;
+  --accent-hover: #9a530d;
+  --accent-subtle: rgba(184, 102, 20, 0.1);
+
+  --link: #0969da;
+  --link-hover: #0550ae;
+
+  --ok: #1a7f37;
+  --ok-subtle: rgba(26, 127, 55, 0.1);
+  --err: #cf222e;
+  --err-subtle: rgba(207, 34, 46, 0.1);
+  --warn: #9a6700;
+  --warn-subtle: rgba(154, 103, 0, 0.1);
+
+  --tok-kw: #b84a0b;
+  --tok-type: #0550ae;
+  --tok-fn: #6639ba;
+  --tok-str: #116329;
+  --tok-num: #8250df;
+  --tok-const: #953800;
+  --tok-comment: #6e7781;
+  --tok-op: #0a3069;
+  --tok-builtin: #0969da;
+}
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --header-h: 58px;
+  --sidebar-w: 272px;
+  --toc-w: 224px;
+  --container-max: 1240px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+[lang='ar'] {
+  --font-sans: var(--font-arabic);
+}
