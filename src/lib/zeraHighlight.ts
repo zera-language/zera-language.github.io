@@ -99,7 +99,8 @@ export const zeraLanguage = StreamLanguage.define<ZeraStreamState>({
       if (CONST_SET.has(word)) return 'atom';
       if (BUILTIN_SET.has(word)) return 'variableName.standard';
       if (EXCEPTION_SET.has(word)) return 'typeName';
-      if (stream.peek() === '(') return 'function(variableName)';
+      // StreamLanguage accepts token names, not nested Lezer tag expressions.
+      if (stream.peek() === '(') return 'function';
       return 'variableName';
     }
 

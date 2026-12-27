@@ -28,7 +28,7 @@ export function Header() {
           <span className="version-tag">v{apiMeta.version}</span>
         </div>
 
-        <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
+        <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
           {navLinks.map((item) => (
             <NavLink
               key={item.to}

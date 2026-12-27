@@ -3,9 +3,12 @@ import {
   ArrowRight,
   BookOpen,
   Boxes,
+  Braces,
   Code2,
+  Languages,
+  Lock,
   Package,
-  ShieldCheck,
+  ShieldAlert,
   Sparkles,
   Terminal,
 } from 'lucide-react';
@@ -28,61 +31,89 @@ export function HomePage() {
     ? [
         {
           icon: <Code2 size={16} color="var(--accent)" />,
-          title: 'صياغة واضحة ومقروءة',
-          desc: 'كتل برمجية نظيفة بدون فواصل منقوطة، مع دعم متكامل لترميز UTF-8 وتضمين النصوص.',
-          to: '/docs/guide/variables',
-          linkLabel: 'دليل الصياغة ←',
+          title: 'صياغة واضحة دون فواصل منقوطة',
+          desc: 'كتل برمجية صريحة بـ `: ... end` مع `match/case` و`do/while` وتعليقات `#* ... *#` المتداخلة.',
+          to: '/docs/guide/statements',
+          linkLabel: 'دليل الجمل ←',
+        },
+        {
+          icon: <Languages size={16} color="var(--accent)" />,
+          title: 'دعم أصيل لـ UTF-8 والنصوص',
+          desc: 'معرّفات عالمية متعددة اللغات، وفهرسة وتقطيع حسب الحرف، وتضمين `${expr}` والسلاسل الخام.',
+          to: '/docs/guide/strings',
+          linkLabel: 'دليل النصوص ←',
         },
         {
           icon: <Sparkles size={16} color="var(--accent)" />,
-          title: 'حسابات دقيقة بلا حدود',
-          desc: 'أرقام صحيحة تتوسع تلقائياً للأعداد الكبيرة دون فيضان أو فقدان للدقة.',
+          title: 'أعداد كبيرة وتراكيب بيانات غنية',
+          desc: 'حسابات دقيقة للأعداد الصحيحة مهما كبرت مع الأعداد العشرية والقوائم والخرائط والنطاقات `..` و`...`.',
           to: '/docs/guide/data-types',
           linkLabel: 'أنواع البيانات ←',
         },
         {
-          icon: <ShieldCheck size={16} color="var(--accent)" />,
-          title: 'كائنية التوجه وضوابط وصول',
-          desc: 'أصناف ووراثة وأغلفة دوال مع فرض فعلي لمحددات الوصول الخاصة والمحمية.',
-          to: '/docs/guide/classes',
-          linkLabel: 'البرمجة الكائنية ←',
+          icon: <Braces size={16} color="var(--accent)" />,
+          title: 'دوال وإغلاقات مرنة',
+          desc: 'دوال من الدرجة الأولى ودوال مجهولة وإغلاقات معجّمية وقيم افتراضية ومعامل الباقي `...rest`.',
+          to: '/docs/guide/functions',
+          linkLabel: 'الدوال والإغلاقات ←',
         },
         {
-          icon: <Boxes size={16} color="var(--accent)" />,
-          title: 'قابلة للتضمين والتشغيل في المتصفح',
-          desc: 'مصممة للعمل كبرنامج مستقل أو داخل تطبيقات C، مع تشغيل فوري عبر WebAssembly.',
-          to: '/docs/intro/what-is-zera',
-          linkLabel: 'تعرّف أكثر ←',
+          icon: <Lock size={16} color="var(--accent)" />,
+          title: 'برمجة كائنية وضوابط وصول',
+          desc: 'أصناف ووراثة بـ `of` واستدعاء `super` مع تطبيق فعلي لمحددات `public` و`protected` و`private`.',
+          to: '/docs/guide/classes',
+          linkLabel: 'الأصناف والكائنات ←',
+        },
+        {
+          icon: <ShieldAlert size={16} color="var(--accent)" />,
+          title: 'استثناءات مهيكلة ونظام وحدات',
+          desc: 'كتل `try/catch/finally` ووحدات معزولة ومكتبة قياسية من 11 وحدة وإضافات C وتضمين سهل.',
+          to: '/docs/guide/error-handling',
+          linkLabel: 'معالجة الأخطاء ←',
         },
       ]
     : [
         {
           icon: <Code2 size={16} color="var(--accent)" />,
-          title: 'Clear, Readable Syntax',
-          desc: 'Semicolon-free block structure, native UTF-8 text handling, and natural string interpolation.',
-          to: '/docs/guide/variables',
-          linkLabel: 'Language Guide →',
+          title: 'Clean Block Syntax',
+          desc: 'Semicolon-free `: ... end` blocks, pattern matching with `match/case`, `do/while` loops, and nested `#* ... *#` comments.',
+          to: '/docs/guide/statements',
+          linkLabel: 'Control Flow →',
+        },
+        {
+          icon: <Languages size={16} color="var(--accent)" />,
+          title: 'Native UTF-8 & Strings',
+          desc: 'Unicode identifiers, codepoint-aware indexing and slicing, `${expr}` string interpolation, and backtick raw strings.',
+          to: '/docs/guide/strings',
+          linkLabel: 'Strings & UTF-8 →',
         },
         {
           icon: <Sparkles size={16} color="var(--accent)" />,
-          title: 'Exact Large Numbers',
-          desc: 'Seamless arbitrary-precision integer arithmetic when calculations grow beyond machine integers.',
+          title: 'Arbitrary-Precision & Collections',
+          desc: 'Exact large-integer arithmetic without overflow alongside floats, dynamic arrays, hash maps, and `..` / `...` ranges.',
           to: '/docs/guide/data-types',
           linkLabel: 'Data Types →',
         },
         {
-          icon: <ShieldCheck size={16} color="var(--accent)" />,
-          title: 'Objects, Closures & Safety',
-          desc: 'First-class functions, inheritance, structured exceptions, and enforced member visibility.',
+          icon: <Braces size={16} color="var(--accent)" />,
+          title: 'First-Class Functions & Closures',
+          desc: 'Higher-order functions, concise lambdas, lexical closures, default parameter values, and `...rest` variadic arguments.',
+          to: '/docs/guide/functions',
+          linkLabel: 'Functions & Closures →',
+        },
+        {
+          icon: <Lock size={16} color="var(--accent)" />,
+          title: 'OOP & Visibility Controls',
+          desc: 'Classes, single inheritance with `of`, `super` calls, and runtime-enforced `public`, `protected`, and `private` members.',
           to: '/docs/guide/classes',
           linkLabel: 'Classes & OOP →',
         },
         {
-          icon: <Boxes size={16} color="var(--accent)" />,
-          title: 'Portable & Embeddable',
-          desc: 'Runs cleanly as a standalone language, embeds into host applications, and executes in WebAssembly.',
-          to: '/docs/intro/what-is-zera',
-          linkLabel: 'Learn More →',
+          icon: <ShieldAlert size={16} color="var(--accent)" />,
+          title: 'Exceptions, Modules & C Plugins',
+          desc: 'Structured `try/catch/finally`, isolated modules, an 11-module standard library, native C plugins, and clean C embedding.',
+          to: '/docs/guide/error-handling',
+          linkLabel: 'Error Handling →',
         },
       ];
 
@@ -197,32 +228,60 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Quick start: give new users a concrete path before the deeper manual. */}
+      <section className="section">
+        <div className="container">
+          <div className="quickstart-panel">
+            <div>
+              <h2>{isAr ? 'ابدأ خلال دقيقة' : 'Start in a minute'}</h2>
+              <p>
+                {isAr
+                  ? 'ثبّت الأدوات من المستودع، شغّل أول ملف، ثم انتقل إلى ساحة التجربة إذا أردت البدء دون إعداد محلي.'
+                  : 'Build the native toolchain, run your first file, or use the browser playground when you want to experiment without local setup.'}
+              </p>
+              <div className="hero-cta" style={{ marginBottom: 0 }}>
+                <Link to="/docs/intro/installation" className="btn btn-primary">
+                  {isAr ? 'تعليمات التثبيت' : 'Installation guide'}
+                </Link>
+                <Link to="/docs/intro/first-program" className="btn">
+                  {isAr ? 'البرنامج الأول' : 'First program'}
+                </Link>
+                <Link to="/playground" className="btn">
+                  {isAr ? 'جرّب دون تثبيت' : 'Try without installing'}
+                </Link>
+              </div>
+            </div>
+            <pre className="quickstart-command"><code>{`git clone https://github.com/zera-language/zera.git\ncd zera\nmake\n./build/bin/zera hello.zera`}</code></pre>
+          </div>
+        </div>
+      </section>
+
       {/* Short Introduction */}
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <h2>{isAr ? 'ما هي لغة Zera؟' : 'Why Zera'}</h2>
+            <h2>{isAr ? 'عن لغة Zera' : 'About Zera'}</h2>
           </div>
           <p className="intro-prose">
             {isAr
-              ? 'صُممت Zera لتكون لغة حديثة واضحة الملامح: قواعد متسقة تحافظ على مقروئية الشيفرة، وسلوك وقت تشغيل صريح يقلل المفاجآت. سواء كنت تكتب سكريبتاً سريعاً أو تضيف لغة برمجة داخل تطبيقك، تمنحك Zera تجربة برمجية متوازنة بين البساطة والانضباط.'
-              : 'Zera is designed around clarity over cleverness. Its syntax favors explicit blocks, predictable scoping, and straightforward types rather than hidden magic—giving developers a calm, productive language for standalone scripts, embedded scripting, and browser execution.'}
+              ? 'Zera لغة برمجة حديثة عالية المستوى مصممة لتجمع بين بساطة الكتابة وقوة الأداء وسهولة التضمين داخل التطبيقات. تعمل مباشرةً لكتابة البرامج والسكربتات المستقلة، أو كلغة مدمجة مع تطبيقات C/C++، أو داخل المتصفح عبر WebAssembly.'
+              : 'Zera is a modern, high-level programming language built to combine readable syntax, predictable runtime behavior, and seamless C/C++ embedding. Use it for standalone programs and scripts, embedded application logic, native extensions, or direct execution in WebAssembly.'}
           </p>
         </div>
       </section>
 
-      {/* Selected Language Features (4 cards) */}
+      {/* Language Features */}
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <h2>{isAr ? 'خصائص مختارة' : 'Key Characteristics'}</h2>
+            <h2>{isAr ? 'خصائص اللغة' : 'Language Features'}</h2>
             <p>
               {isAr
-                ? 'ركائز أساسية تشكل تجربة البرمجة بلغة Zera.'
-                : 'A focused set of design choices that shape the Zera developer experience.'}
+                ? 'المزايا الأساسية المتوفرة في لغة Zera لتطوير تطبيقات واضحة وقابلة للتوسع.'
+                : 'Core language capabilities built into Zera for writing expressive, reliable programs.'}
             </p>
           </div>
-          <div className="card-grid-2">
+          <div className="card-grid-3">
             {features.map((item) => (
               <div key={item.title} className="card">
                 <h3>

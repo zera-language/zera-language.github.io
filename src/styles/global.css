@@ -20,6 +20,18 @@ body {
   overflow-x: clip;
 }
 
+main,
+.container,
+.hero-grid,
+.card-grid-2,
+.card-grid-3,
+.playground-shell,
+.playground-grid,
+.site-header {
+  min-width: 0;
+  max-width: 100%;
+}
+
 a {
   color: var(--link);
   text-decoration: none;
@@ -220,6 +232,13 @@ textarea {
   align-items: center;
 }
 
+.hero-grid > *,
+.card-grid-2 > *,
+.card-grid-3 > *,
+.playground-grid > * {
+  min-width: 0;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -345,6 +364,7 @@ textarea {
   direction: ltr;
   text-align: left;
   margin-block: 16px;
+  max-width: 100%;
 }
 
 .code-card-header {
@@ -365,6 +385,9 @@ textarea {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .code-card-actions {
@@ -381,6 +404,41 @@ textarea {
   font-size: 13.5px;
   line-height: 1.55;
   tab-size: 4;
+  max-width: 100%;
+}
+
+.quickstart-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 20px;
+  align-items: stretch;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.quickstart-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.quickstart-panel p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+.quickstart-command {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  overflow-x: auto;
+  color: var(--text-primary);
+  direction: ltr;
+  text-align: left;
 }
 
 .code-line {
@@ -860,6 +918,10 @@ textarea {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
+  .quickstart-panel {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 920px) {
@@ -899,6 +961,28 @@ textarea {
   }
   .docs-main {
     padding: 20px 18px 48px;
+  }
+  .header-inner {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .brand-link {
+    gap: 6px;
+  }
+  .version-tag {
+    display: none;
+  }
+  .header-actions {
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    padding-inline: 8px;
+  }
+  .hero {
+    padding-block: 42px 40px;
+  }
+  .hero-cta .btn {
+    max-width: 100%;
   }
   .card-grid-2,
   .docs-pager {

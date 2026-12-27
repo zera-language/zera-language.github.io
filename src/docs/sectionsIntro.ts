@@ -9,6 +9,26 @@ export const introPages: DocPage[] = [
     sources: [{ file: 'include/zera.h', line: 1 }, { file: 'README.md', line: 1 }],
     sections: [
       {
+        id: 'recommended-path',
+        title: 'Recommended path for new users',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Use the Playground to validate the language without installing a local toolchain.',
+              'For native development, install a C99 compiler and GNU Make, then build the repository with make.',
+              'Create a file such as hello.zera, run it with the zera CLI, and continue with Running Programs & CLI for flags and exit codes.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Windows note',
+            text: 'The native build emits build/bin/zera.exe and zera.dll. Use a developer shell with GCC or Clang available on PATH, or follow the repository setup notes for your preferred toolchain.',
+          },
+        ],
+      },
+      {
         id: 'overview',
         title: 'Overview',
         blocks: [
