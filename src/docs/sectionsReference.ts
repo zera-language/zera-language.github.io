@@ -229,6 +229,94 @@ export const tutorialPages: DocPage[] = [
     ],
   },
   {
+    slug: 'tutorials/building-packages',
+    category: 'tutorials',
+    title: 'Tutorial: Building & Publishing Packages',
+    summary: 'Create pure Zera or native C packages with zpm.json, build locally with zpm, and publish to the official registry.',
+    sources: [{ file: 'tools/zpm/manifest.zera', line: 1 }, { file: 'tools/zpm/builder.zera', line: 1 }],
+    sections: [
+      {
+        id: 'package-structure',
+        title: '1. Package Layout',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A Zera package is a directory containing a zpm.json manifest and a Zera module entrypoint (init.zera), optionally paired with a native C plugin compiled into a shared library.',
+          },
+          {
+            type: 'code',
+            title: 'package layout',
+            language: 'text',
+            code: 'my_pkg/\n  zpm.json          # Package metadata, zera compatibility, build & dependencies\n  init.zera         # Entrypoint loaded by `import my_pkg`\n  helpers.zera      # Optional submodules imported via `./helpers.zera`\n  Makefile          # Optional native C plugin build\n  src/\n    _my_pkg.c       # Exports `zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`',
+          },
+          {
+            type: 'p',
+            text: 'When Zera executes `import my_pkg`, the module resolver searches `zera_packages/my_pkg/` upward from the running script directory before checking `ZERA_PACKAGES_PATH`.',
+          },
+        ],
+      },
+      {
+        id: 'writing-zpm-json',
+        title: '2. Creating & Validating zpm.json',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Run `zpm init my_pkg` or author `zpm.json` manually. Use `dependencies` to declare SemVer constraints on other packages and `build` if your package ships native C code:',
+          },
+          {
+            type: 'code',
+            title: 'zpm.json',
+            language: 'text',
+            code: '{\n  "name": "my_pkg",\n  "version": "1.0.0",\n  "description": "Reusable Zera utility package.",\n  "author": {\n    "name": "Your Name",\n    "email": "you@example.com"\n  },\n  "license": "MIT",\n  "repository": {\n    "type": "git",\n    "url": "https://github.com/your-user/my_pkg.git"\n  },\n  "zera": {\n    "version": ">=1.0.0"\n  },\n  "build": {\n    "command": "make",\n    "clean": "make clean",\n    "output": {\n      "windows": "_my_pkg.dll",\n      "linux": "_my_pkg.so",\n      "macos": "_my_pkg.dylib"\n    }\n  },\n  "dependencies": {}\n}',
+          },
+          {
+            type: 'code',
+            title: 'terminal',
+            language: 'bash',
+            code: 'zpm validate .\nzpm build .        # Runs build.command and verifies build.output for this OS',
+          },
+        ],
+      },
+      {
+        id: 'native-makefile-env',
+        title: '3. Native C Packages & ZERA_* Build Variables',
+        blocks: [
+          {
+            type: 'p',
+            text: 'During `zpm install` or `zpm build`, `zpm` automatically exports `ZERA_HOME`, `ZERA_INCLUDE_DIR`, and `ZERA_LIB_DIR` derived from the active Zera toolchain. Reading these variables in your `Makefile` lets users build your native package inside any project directory:',
+          },
+          {
+            type: 'code',
+            title: 'Makefile',
+            language: 'bash',
+            code: 'ZERA_INC ?= $(ZERA_INCLUDE_DIR)\nZERA_LIB ?= $(ZERA_LIB_DIR)\nCFLAGS   = -Wall -Wextra -std=c99 -O2 -DZERA_SHARED -I"$(ZERA_INC)"\nLDFLAGS  = -L"$(ZERA_LIB)" -lzera -lm',
+          },
+        ],
+      },
+      {
+        id: 'testing-publishing',
+        title: '4. Testing Locally & Publishing',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Test your package inside a separate project either from a local directory registry or directly from your Git repository before submitting it to the official packages index:',
+          },
+          {
+            type: 'code',
+            title: 'terminal',
+            language: 'bash',
+            code: '# Test from a local folder containing my_pkg/zpm.json\nZERA_REGISTRY_URL=/path/to/local-packages zpm install my_pkg\n\n# Or install directly from a Git URL\nzpm install https://github.com/your-user/my_pkg.git',
+          },
+          {
+            type: 'callout',
+            title: 'Publishing to Official Packages',
+            text: 'To publish to the official catalog at github.com/zera-language/packages, open a Pull Request adding your package folder (or zpm.json manifest pointing to your repository). GitHub Actions automatically validates zpm.json and updates index.json on merge.',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'tutorials/embedding-in-c',
     category: 'tutorials',
     title: 'Tutorial: Embedding Zera in C',

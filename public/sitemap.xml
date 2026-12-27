@@ -50,6 +50,7 @@
   <url><loc>https://zera-language.github.io/docs/tutorials/getting-started</loc></url>
   <url><loc>https://zera-language.github.io/docs/tutorials/oop-and-visibility</loc></url>
   <url><loc>https://zera-language.github.io/docs/tutorials/exceptions-and-files</loc></url>
+  <url><loc>https://zera-language.github.io/docs/tutorials/building-packages</loc></url>
   <url><loc>https://zera-language.github.io/docs/tutorials/embedding-in-c</loc></url>
   <url><loc>https://zera-language.github.io/stdlib</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/assert</loc></url>
@@ -65,5 +66,6 @@
   <url><loc>https://zera-language.github.io/stdlib/sys</loc></url>
   <url><loc>https://zera-language.github.io/playground</loc></url>
   <url><loc>https://zera-language.github.io/packages</loc></url>
+  <url><loc>https://zera-language.github.io/packages/all</loc></url>
   <url><loc>https://zera-language.github.io/packages/raylib</loc></url>
 </urlset>

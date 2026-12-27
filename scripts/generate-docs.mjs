@@ -91,11 +91,13 @@ const staticRoutes = [
   '/docs/tutorials/getting-started',
   '/docs/tutorials/oop-and-visibility',
   '/docs/tutorials/exceptions-and-files',
+  '/docs/tutorials/building-packages',
   '/docs/tutorials/embedding-in-c',
   '/stdlib',
   ...api.stdlib.map((m) => `/stdlib/${m.name}`),
   '/playground',
   '/packages',
+  '/packages/all',
   ...(pkgData.packages || []).map((p) => `/packages/${p.name}`),
 ];
 

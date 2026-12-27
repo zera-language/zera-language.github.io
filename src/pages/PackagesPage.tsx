@@ -1,19 +1,23 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  Clock,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Boxes,
   ExternalLink,
   FileCode2,
   FolderGit2,
   Hammer,
   Package,
   Search,
+  Terminal,
 } from 'lucide-react';
 import { ZeraCodeBlock } from '../components/ZeraCodeBlock';
 import { useAppContext } from '../i18n/I18nContext';
 import { extractedPackages, packagesRepoUrl } from '../lib/apiData';
 
-/** Planned registry & manifest contract for Zera Package Manager (`zpm`). */
+/** Registry & manifest contract for Zera Package Manager (`zpm`). */
 export interface PackageManifest {
   name: string;
   version: string;
@@ -38,11 +42,17 @@ export interface PackageManifest {
   dependencies: Record<string, string>;
 }
 
+const LATEST_LIMIT = 6;
+
 export function PackagesPage() {
   const { pkgName } = useParams();
   const { t, locale } = useAppContext();
   const isAr = locale === 'ar';
   const [query, setQuery] = useState('');
+
+  // `/packages` renders the ZPM landing page; `/packages/all` or `/packages/:pkgName` opens the explorer.
+  const isLanding = !pkgName;
+  const isBrowseAll = pkgName === 'all';
 
   const filteredPackages = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -55,10 +65,176 @@ export function PackagesPage() {
     );
   }, [query]);
 
-  const activePkg =
-    extractedPackages.find((p) => p.name === pkgName) ||
-    filteredPackages[0] ||
-    extractedPackages[0];
+  if (isLanding) {
+    const latestPackages = extractedPackages.slice(0, LATEST_LIMIT);
+    const cliQuickStart = [
+      'zpm init my-app        # Create zpm.json in the current project',
+      'zpm search             # Browse official packages from the index',
+      'zpm install raylib     # Fetch only raylib into ./zera_packages/ and build',
+      'zpm list               # Show installed packages and build status',
+      'zpm build              # Rebuild native C packages using zpm.json',
+      'zpm remove raylib      # Remove package and update zpm.json / zpm.lock',
+    ].join('\n');
+
+    return (
+      <div>
+        {/* ZPM Landing Hero */}
+        <section className="hero">
+          <div className="container" style={{ maxWidth: '1040px' }}>
+            <div className="hero-eyebrow">
+              <Package size={18} />
+              <span>ZERA PACKAGE MANAGER (ZPM)</span>
+            </div>
+            <h1>
+              {isAr
+                ? 'مدير حزم Zera الرسمي'
+                : 'The official Zera Package Manager.'}
+            </h1>
+            <p className="hero-lead" style={{ maxWidth: '64ch' }}>
+              {isAr
+                ? 'تتيح لك أداة zpm إنشاء ملفات المشاريع، وتثبيت الحزم مباشرة داخل مجلد zera_packages/، وبناء الإضافات الأصلية تلقائياً دون الحاجة لإعداد مسارات يدوية.'
+                : 'Manage dependencies with zpm.json, fetch individual packages selectively into ./zera_packages/, and build native C extensions automatically using your active Zera toolchain.'}
+            </p>
+            <div className="hero-cta" style={{ marginBottom: 0 }}>
+              <Link to="/packages/all" className="btn btn-primary">
+                <Boxes size={15} />
+                <span>{isAr ? `عرض كل الحزم (${extractedPackages.length})` : `View All Packages (${extractedPackages.length})`}</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link to="/docs/tutorials/building-packages" className="btn">
+                <BookOpen size={15} />
+                <span>{isAr ? 'دليل بناء الحزم ونشرها' : 'Build & Publish Guide'}</span>
+              </Link>
+              <a href={packagesRepoUrl} target="_blank" rel="noreferrer" className="btn">
+                <FolderGit2 size={15} />
+                <span>GitHub Registry</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* How to Use ZPM */}
+        <section className="section">
+          <div className="container" style={{ maxWidth: '1040px' }}>
+            <div className="section-header">
+              <h2>{isAr ? 'كيف تستخدم zpm في مشروعك' : 'How to Use zpm'}</h2>
+              <p>
+                {isAr
+                  ? 'ثلاث خطوات بسيطة لإضافة أي حزمة واستخدامها داخل شيفرتك.'
+                  : 'Three steps to add packages and import them cleanly in any Zera project.'}
+              </p>
+            </div>
+
+            <div className="card-grid-3" style={{ marginBottom: '24px' }}>
+              <div className="card">
+                <h3>1. {isAr ? 'تهيئة المشروع' : 'Initialize'}</h3>
+                <p>
+                  {isAr
+                    ? 'أنشئ ملف zpm.json لتعريف مشروعك واعتمادياته وإصدار اللغة المتوافق.'
+                    : 'Create a project zpm.json manifest with zpm init my-app.'}
+                </p>
+              </div>
+              <div className="card">
+                <h3>2. {isAr ? 'التثبيت الانتقائي' : 'Install Selectively'}</h3>
+                <p>
+                  {isAr
+                    ? 'يقوم zpm install بتنزيل الحزمة المطلوبة وحدها إلى zera_packages/ وتحديث zpm.lock.'
+                    : 'zpm install fetches only the requested package into ./zera_packages/ and runs native builds if configured.'}
+                </p>
+              </div>
+              <div className="card">
+                <h3>3. {isAr ? 'الاستيراد المباشر' : 'Import Directly'}</h3>
+                <p>
+                  {isAr
+                    ? 'تتعرف لغة Zera تلقائياً على مجلد zera_packages/ عند تنفيذ import <name>.'
+                    : 'Zera resolves zera_packages/ automatically upward from your script on import.'}
+                </p>
+              </div>
+            </div>
+
+            <ZeraCodeBlock code={cliQuickStart} language="bash" fileName="zpm CLI" />
+          </div>
+        </section>
+
+        {/* Latest Packages */}
+        <section className="section" style={{ borderBottom: 'none' }}>
+          <div className="container" style={{ maxWidth: '1040px' }}>
+            <div
+              className="section-header"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div>
+                <h2>{isAr ? 'أحدث الحزم' : 'Latest Packages'}</h2>
+                <p>
+                  {isAr
+                    ? 'أحدث الحزم الرسمية المتوفرة في سجل zera-language/packages.'
+                    : 'Latest verified packages published in the official zera-language/packages catalog.'}
+                </p>
+              </div>
+              <Link to="/packages/all" className="btn btn-primary">
+                <span>{isAr ? 'عرض كل الحزم' : 'View All Packages'}</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div className="card-grid-2">
+              {latestPackages.map((pkg) => (
+                <div
+                  key={pkg.name}
+                  className="card"
+                  style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px' }}>
+                      <h3 style={{ margin: 0 }}>
+                        <Package size={16} color="var(--accent)" />
+                        <Link to={`/packages/${pkg.name}`} style={{ color: 'var(--text-primary)' }}>
+                          {pkg.name}
+                        </Link>
+                      </h3>
+                      <div style={{ display: 'flex', gap: '6px' }}>
+                        <span className="version-tag">v{pkg.version}</span>
+                        <span className="version-tag">{pkg.license}</span>
+                      </div>
+                    </div>
+                    <p style={{ marginBottom: '12px' }}>{pkg.description}</p>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                    <code className="inline-code">zpm install {pkg.name}</code>
+                    <Link to={`/packages/${pkg.name}`} style={{ fontSize: '13.5px', fontWeight: 500 }}>
+                      {isAr ? 'تفاصيل الحزمة ←' : 'Package details →'}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <Link to="/packages/all" className="btn">
+                <Boxes size={15} />
+                <span>{isAr ? `عرض كل الحزم (${extractedPackages.length})` : `Browse All Packages (${extractedPackages.length})`}</span>
+              </Link>
+              <Link to="/docs/tutorials/building-packages" className="btn">
+                <Terminal size={15} />
+                <span>{isAr ? 'تعلّم كيف تبني حزمة وتنشرها' : 'Learn how to create & publish a package'}</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const activePkg = isBrowseAll
+    ? filteredPackages[0] || extractedPackages[0]
+    : extractedPackages.find((p) => p.name === pkgName) || filteredPackages[0] || extractedPackages[0];
 
   const depEntries = activePkg ? Object.entries(activePkg.dependencies || {}) : [];
 
@@ -73,6 +249,13 @@ export function PackagesPage() {
   return (
     <div className="docs-shell">
       <aside className="docs-sidebar" style={{ display: 'block', position: 'static', height: 'auto' }}>
+        <div style={{ marginBottom: '12px' }}>
+          <Link to="/packages" className="source-badge" style={{ width: '100%', justifyContent: 'center' }}>
+            <ArrowLeft size={12} />
+            <span>{isAr ? 'نظرة عامة على zpm' : 'zpm Overview'}</span>
+          </Link>
+        </div>
+
         <div className="docs-search-box">
           <Search size={14} className="docs-search-icon" />
           <input
@@ -127,16 +310,6 @@ export function PackagesPage() {
 
       <main className="docs-main">
         <article className="docs-article">
-          <div className="callout" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '22px' }}>
-            <Clock size={17} color="var(--accent)" style={{ flexShrink: 0 }} />
-            <div>
-              <strong>{t.packages.badge}</strong>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                {t.packages.noFakeNote}
-              </div>
-            </div>
-          </div>
-
           {!activePkg ? (
             <div className="card">
               <h2>{t.packages.headline}</h2>
@@ -146,6 +319,8 @@ export function PackagesPage() {
             <>
               <div className="breadcrumb">
                 <Link to="/packages">{t.nav.packages}</Link>
+                <span>/</span>
+                <Link to="/packages/all">{isAr ? 'كل الحزم' : 'All'}</Link>
                 <span>/</span>
                 <span style={{ color: 'var(--text-primary)' }}>{activePkg.name}</span>
               </div>
