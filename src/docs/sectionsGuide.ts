@@ -183,12 +183,12 @@ export const guidePages: DocPage[] = [
           {
             type: 'list',
             items: [
-              'Arithmetic: +, -, *, /, // (floor div), % (modulo)',
+              'Arithmetic: +, -, *, /, // (floor div), % (modulo), ** (right-associative power)',
               'Bitwise (32-bit integer): &, |, ^, ~, <<, >>',
-              'Comparison & Equality: ==, !=, <, <=, >, >=',
+              'Comparison & Equality: ==, != (strict type equality across distinct non-numeric types), <, <=, >, >=',
               'Logical & Conditional: and, or, !, cond ? thenExpr else elseExpr',
               'Membership & Type: item in container, obj instanceof Class',
-              'Assignment & Update: =, +=, -=, *=, /=, //=, %=, prefix/postfix ++ and --',
+              'Assignment & Update: =, +=, -=, *=, /=, //=, %=, **=, &=, |=, ^=, <<=, >>=, prefix/postfix ++ and --',
               'Ranges: a..b (inclusive), a...b (exclusive)',
             ],
           },

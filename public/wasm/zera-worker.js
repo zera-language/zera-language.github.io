@@ -53,6 +53,10 @@ self.onmessage = async (event) => {
       });
     }
   } catch (err) {
+    if (err instanceof WebAssembly.RuntimeError || err instanceof WebAssembly.LinkError) {
+      zeraModule = null;
+      session = null;
+    }
     self.postMessage({
       id,
       ok: false,

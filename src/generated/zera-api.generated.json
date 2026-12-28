@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-27T16:01:03.435Z"
+    "generatedAt": "2026-12-28T06:25:12.793Z"
   },
   "keywords": [
     {
@@ -23,7 +23,7 @@
       "token": "TOKEN_AND",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 427
+        "line": 434
       }
     },
     {
@@ -31,7 +31,7 @@
       "token": "TOKEN_AS",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 428
+        "line": 435
       }
     },
     {
@@ -39,7 +39,7 @@
       "token": "TOKEN_BREAK",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 429
+        "line": 436
       }
     },
     {
@@ -47,7 +47,7 @@
       "token": "TOKEN_CASE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 430
+        "line": 437
       }
     },
     {
@@ -55,7 +55,7 @@
       "token": "TOKEN_CATCH",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 431
+        "line": 438
       }
     },
     {
@@ -63,7 +63,7 @@
       "token": "TOKEN_CLASS",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 432
+        "line": 439
       }
     },
     {
@@ -71,7 +71,7 @@
       "token": "TOKEN_CONST",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 433
+        "line": 440
       }
     },
     {
@@ -79,7 +79,7 @@
       "token": "TOKEN_CONTINUE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 434
+        "line": 441
       }
     },
     {
@@ -87,7 +87,7 @@
       "token": "TOKEN_DEFAULT",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 435
+        "line": 442
       }
     },
     {
@@ -95,7 +95,7 @@
       "token": "TOKEN_DO",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 436
+        "line": 443
       }
     },
     {
@@ -103,7 +103,7 @@
       "token": "TOKEN_ELIF",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 437
+        "line": 444
       }
     },
     {
@@ -111,7 +111,7 @@
       "token": "TOKEN_ELSE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 438
+        "line": 445
       }
     },
     {
@@ -119,7 +119,7 @@
       "token": "TOKEN_END",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 439
+        "line": 446
       }
     },
     {
@@ -127,7 +127,7 @@
       "token": "TOKEN_FALSE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 440
+        "line": 447
       }
     },
     {
@@ -135,7 +135,7 @@
       "token": "TOKEN_FINALLY",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 441
+        "line": 448
       }
     },
     {
@@ -143,7 +143,7 @@
       "token": "TOKEN_FN",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 442
+        "line": 449
       }
     },
     {
@@ -151,7 +151,7 @@
       "token": "TOKEN_FOR",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 443
+        "line": 450
       }
     },
     {
@@ -159,7 +159,7 @@
       "token": "TOKEN_FROM",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 444
+        "line": 451
       }
     },
     {
@@ -167,7 +167,7 @@
       "token": "TOKEN_IF",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 445
+        "line": 452
       }
     },
     {
@@ -175,7 +175,7 @@
       "token": "TOKEN_IMPORT",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 446
+        "line": 453
       }
     },
     {
@@ -183,7 +183,7 @@
       "token": "TOKEN_IN",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 447
+        "line": 454
       }
     },
     {
@@ -191,7 +191,7 @@
       "token": "TOKEN_INSTANCEOF",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 448
+        "line": 455
       }
     },
     {
@@ -199,7 +199,7 @@
       "token": "TOKEN_LET",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 449
+        "line": 456
       }
     },
     {
@@ -207,7 +207,7 @@
       "token": "TOKEN_MATCH",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 450
+        "line": 457
       }
     },
     {
@@ -215,7 +215,7 @@
       "token": "TOKEN_NEW",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 451
+        "line": 458
       }
     },
     {
@@ -223,7 +223,7 @@
       "token": "TOKEN_NULL",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 452
+        "line": 459
       }
     },
     {
@@ -231,7 +231,7 @@
       "token": "TOKEN_OF",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 453
+        "line": 460
       }
     },
     {
@@ -239,7 +239,7 @@
       "token": "TOKEN_OR",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 454
+        "line": 461
       }
     },
     {
@@ -247,7 +247,7 @@
       "token": "TOKEN_PRIVATE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 455
+        "line": 462
       }
     },
     {
@@ -255,7 +255,7 @@
       "token": "TOKEN_PROTECTED",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 456
+        "line": 463
       }
     },
     {
@@ -263,7 +263,7 @@
       "token": "TOKEN_PUBLIC",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 457
+        "line": 464
       }
     },
     {
@@ -271,7 +271,7 @@
       "token": "TOKEN_RETURN",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 458
+        "line": 465
       }
     },
     {
@@ -279,7 +279,7 @@
       "token": "TOKEN_SELF",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 459
+        "line": 466
       }
     },
     {
@@ -287,7 +287,7 @@
       "token": "TOKEN_SUPER",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 460
+        "line": 467
       }
     },
     {
@@ -295,7 +295,7 @@
       "token": "TOKEN_THROW",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 461
+        "line": 468
       }
     },
     {
@@ -303,7 +303,7 @@
       "token": "TOKEN_TRUE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 462
+        "line": 469
       }
     },
     {
@@ -311,7 +311,7 @@
       "token": "TOKEN_TRY",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 463
+        "line": 470
       }
     },
     {
@@ -319,7 +319,7 @@
       "token": "TOKEN_WHILE",
       "source": {
         "file": "src/compiler/zera_scanner.c",
-        "line": 464
+        "line": 471
       }
     }
   ],
@@ -350,9 +350,14 @@
     "TOKEN_SLASH_SLASH_EQUAL",
     "TOKEN_STAR",
     "TOKEN_STAR_EQUAL",
+    "TOKEN_STAR_STAR",
+    "TOKEN_STAR_STAR_EQUAL",
     "TOKEN_AMP",
+    "TOKEN_AMP_EQUAL",
     "TOKEN_PIPE",
+    "TOKEN_PIPE_EQUAL",
     "TOKEN_CARET",
+    "TOKEN_CARET_EQUAL",
     "TOKEN_TILDE",
     "TOKEN_BANG",
     "TOKEN_BANG_EQUAL",
@@ -361,9 +366,11 @@
     "TOKEN_GREATER",
     "TOKEN_GREATER_EQUAL",
     "TOKEN_SHIFT_RIGHT",
+    "TOKEN_SHIFT_RIGHT_EQUAL",
     "TOKEN_LESS",
     "TOKEN_LESS_EQUAL",
     "TOKEN_SHIFT_LEFT",
+    "TOKEN_SHIFT_LEFT_EQUAL",
     "TOKEN_IDENTIFIER",
     "TOKEN_STRING",
     "TOKEN_RAW_STRING",
@@ -428,6 +435,7 @@
       "ZERA_PREC_TERM",
       "ZERA_PREC_FACTOR",
       "ZERA_PREC_UNARY",
+      "ZERA_PREC_POWER",
       "ZERA_PREC_CALL",
       "ZERA_PREC_PRIMARY"
     ],
@@ -518,6 +526,9 @@
       "OP_DIVIDE",
       "OP_INT_DIV",
       "OP_MODULO",
+      "OP_POW",
+      "OP_ADD_ASSIGN_LOCAL",
+      "OP_ADD_ASSIGN_GLOBAL",
       "OP_BIT_AND",
       "OP_BIT_OR",
       "OP_BIT_XOR",
@@ -2917,7 +2928,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 204
+            "line": 229
           }
         },
         {
@@ -2936,7 +2947,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 205
+            "line": 230
           }
         },
         {
@@ -2955,7 +2966,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 206
+            "line": 231
           }
         },
         {
@@ -2974,7 +2985,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 207
+            "line": 232
           }
         },
         {
@@ -2993,7 +3004,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 208
+            "line": 233
           }
         },
         {
@@ -3012,7 +3023,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 209
+            "line": 234
           }
         },
         {
@@ -3031,7 +3042,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 210
+            "line": 235
           }
         },
         {
@@ -3118,7 +3129,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 166
+            "line": 175
           }
         },
         {
@@ -3143,7 +3154,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 190
+            "line": 215
           }
         },
         {
