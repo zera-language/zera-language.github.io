@@ -542,7 +542,7 @@ int main(void) {
     };
     zera_registerCModule(vm, "host", hostEntries, 2);
 
-    if (zera_interpret(vm,
+    if (zera_interpret(vm, "<host>",
             "import host\\n"
             "fn calc(a, b): return host.add(a, b) * host.SCALE end") != ZERA_SUCCESS) {
         zera_freeVM(vm);

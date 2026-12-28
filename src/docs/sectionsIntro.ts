@@ -144,7 +144,7 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera executes programs in two explicit phases inside zera_interpretNamed(): compile-time AST construction in an arena followed by direct bytecode emission, and runtime execution on a stack-based virtual machine.',
+            text: 'Zera executes programs in two explicit phases inside zera_interpret(): compile-time AST construction in an arena followed by direct bytecode emission, and runtime execution on a stack-based virtual machine.',
           },
           {
             type: 'table',

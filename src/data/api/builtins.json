@@ -37,7 +37,7 @@
       "signature": "str(value)",
       "params": [{ "name": "value", "type": "Any", "description": "Value to format as a String." }],
       "returnType": "String",
-      "description": "Converts any Zera value to its string representation, invoking custom toString() on class instances when defined.",
+      "description": "Converts any Zera value to its string representation.",
       "errors": [],
       "example": {
         "code": "print(str(123) + \"!\", str(Null), str([1, 2]))",
