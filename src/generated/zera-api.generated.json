@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-28T17:39:17.887Z"
+    "generatedAt": "2026-12-28T17:46:48.448Z"
   },
   "keywords": [
     {
@@ -4290,7 +4290,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 464
+            "line": 478
           }
         },
         {
@@ -4335,7 +4335,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 466
+            "line": 480
           }
         },
         {
@@ -4419,7 +4419,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 470
+            "line": 484
           }
         },
         {
@@ -4439,7 +4439,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 471
+            "line": 485
           }
         },
         {
@@ -4459,7 +4459,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 472
+            "line": 486
           }
         },
         {
@@ -4519,7 +4519,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 475
+            "line": 489
           }
         },
         {
@@ -4589,7 +4589,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 478
+            "line": 492
           }
         },
         {
@@ -4609,7 +4609,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 479
+            "line": 493
           }
         },
         {
@@ -4629,7 +4629,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 480
+            "line": 494
           }
         },
         {
@@ -4719,7 +4719,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 409
+            "line": 423
           }
         },
         {
@@ -4739,7 +4739,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 413
+            "line": 427
           }
         },
         {
@@ -4759,7 +4759,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 417
+            "line": 431
           }
         },
         {
@@ -4779,7 +4779,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 429
+            "line": 443
           }
         },
         {
@@ -4799,7 +4799,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 441
+            "line": 455
           }
         },
         {
@@ -4840,7 +4840,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 60
+            "line": 66
           },
           "cSource": null
         },
@@ -4856,7 +4856,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 68
+            "line": 74
           },
           "cSource": null
         },
@@ -4872,7 +4872,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 76
+            "line": 82
           },
           "cSource": null
         },
@@ -4888,7 +4888,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 80
+            "line": 86
           },
           "cSource": null
         },
@@ -4909,7 +4909,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 84
+            "line": 90
           },
           "cSource": null
         },
@@ -4925,7 +4925,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 89
+            "line": 95
           },
           "cSource": null
         },
@@ -4941,7 +4941,7 @@
           "kind": "zera-fn",
           "source": {
             "file": "stdlib/math/init.zera",
-            "line": 93
+            "line": 102
           },
           "cSource": null
         }
@@ -4983,7 +4983,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 455
+            "line": 469
           }
         },
         {
@@ -4995,7 +4995,7 @@
           },
           "cSource": {
             "file": "stdlib/math/math.c",
-            "line": 456
+            "line": 470
           }
         }
       ],
@@ -5227,7 +5227,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 174
+            "line": 172
           }
         },
         {
@@ -5247,7 +5247,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 253
+            "line": 251
           }
         },
         {
@@ -5267,7 +5267,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 263
+            "line": 261
           }
         },
         {
@@ -5287,7 +5287,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 312
+            "line": 311
           }
         },
         {
@@ -5307,7 +5307,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 328
+            "line": 327
           }
         },
         {
@@ -5327,7 +5327,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 277
+            "line": 275
           }
         },
         {
@@ -5347,7 +5347,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 340
+            "line": 339
           }
         },
         {
@@ -5367,7 +5367,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 166
+            "line": 164
           }
         },
         {
@@ -5387,7 +5387,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 158
+            "line": 156
           }
         },
         {
@@ -5407,7 +5407,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 370
+            "line": 369
           }
         }
       ],
@@ -5421,7 +5421,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 413
+            "line": 412
           }
         }
       ],
@@ -5449,7 +5449,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 64
+            "line": 65
           }
         },
         {
@@ -5463,7 +5463,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 83
+            "line": 84
           }
         },
         {
@@ -5487,7 +5487,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 91
+            "line": 92
           }
         },
         {
@@ -5512,7 +5512,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 101
+            "line": 105
           }
         },
         {
@@ -5558,7 +5558,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 121
+            "line": 125
           }
         },
         {
@@ -5578,7 +5578,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 137
+            "line": 141
           }
         },
         {
@@ -5602,7 +5602,7 @@
           },
           "cSource": {
             "file": "stdlib/random/random.c",
-            "line": 156
+            "line": 160
           }
         }
       ],
