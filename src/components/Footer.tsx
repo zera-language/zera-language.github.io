@@ -28,7 +28,7 @@ export function Footer() {
               <li><Link to="/docs/intro/what-is-zera">{isAr ? 'ما هي Zera؟' : 'What is Zera?'}</Link></li>
               <li><Link to="/docs/intro/first-program">{isAr ? 'البرنامج الأول' : 'Get Started'}</Link></li>
               <li><Link to="/docs/guide/variables">{isAr ? 'دليل اللغة' : 'Language Guide'}</Link></li>
-              <li><Link to="/docs/tutorials/getting-started">{isAr ? 'الدروس والأمثلة' : 'Tutorials'}</Link></li>
+              <li><Link to="/docs/embedding/setup-and-toolchain">{isAr ? 'التضمين في C/C++' : 'Embedding (C/C++)'}</Link></li>
             </ul>
           </div>
 
@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="footer-links">
               <li><Link to="/stdlib">{t.nav.stdlib}</Link></li>
               <li><Link to="/docs/builtins/global-functions">{isAr ? 'الدوال المدمجة' : 'Builtins & Methods'}</Link></li>
-              <li><Link to="/docs/reference/grammar">{isAr ? 'قواعد اللغة' : 'Grammar & Reference'}</Link></li>
+              <li><Link to="/docs/intro/grammar">{isAr ? 'قواعد اللغة' : 'Grammar & Reference'}</Link></li>
               <li><Link to="/docs/intro/architecture">{isAr ? 'نظرة على البنية' : 'Architecture'}</Link></li>
             </ul>
           </div>

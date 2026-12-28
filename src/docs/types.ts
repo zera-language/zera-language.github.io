@@ -3,9 +3,9 @@ import type { SourceRef } from '../lib/apiData';
 export type DocCategoryKey =
   | 'intro'
   | 'guide'
-  | 'builtins'
   | 'reference'
-  | 'tutorials';
+  | 'builtins'
+  | 'embedding';
 
 export interface DocTableBlock {
   type: 'table';

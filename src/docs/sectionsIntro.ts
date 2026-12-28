@@ -299,4 +299,83 @@ export const introPages: DocPage[] = [
       },
     ],
   },
+  {
+    slug: 'intro/grammar',
+    category: 'intro',
+    title: 'Complete Grammar',
+    summary: 'Formal EBNF summary derived directly from zera_parser.c.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 1 }],
+    sections: [
+      {
+        id: 'ebnf',
+        title: 'Grammar Specification',
+        blocks: [
+          {
+            type: 'code',
+            title: 'zera-grammar.ebnf',
+            language: 'text',
+            code: `program        -> declaration* EOF ;
+declaration    -> classDecl | fnDecl | varDecl | statement ;
+
+varDecl        -> ("let" | "const") IDENT ("," IDENT)* ("=" expr ("," expr)*)? ;
+fnDecl         -> "fn" IDENT "(" paramList? ")" ":" blockBody "end" ;
+paramList      -> ("..." IDENT | IDENT ("=" expr)?) ("," ("..." IDENT | IDENT ("=" expr)?))* ;
+
+classDecl      -> "class" IDENT ("of" IDENT)? ":" classMember* "end" ;
+classMember    -> ("public" | "protected" | "private")?
+                  (IDENT "(" paramList? ")" ":" blockBody "end" | IDENT ("," IDENT)* ("=" expr ...)? ) ;
+
+statement      -> forStmt | ifStmt | importStmt | fromImportStmt | "break" | "continue"
+                | "return" expr? | "throw" expr | tryStmt | doWhileStmt
+                | matchStmt | whileStmt | ":" blockBody "end" | multiOrExprStmt ;
+
+ifStmt         -> "if" expr ":" stmt* ("elif" ifTail | "else" (ifTail | ":" blockBody "end") | "end") ;
+whileStmt      -> "while" expr ":" blockBody "end" ;
+doWhileStmt    -> "do" ":" stmt* "while" expr ;
+matchStmt      -> "match" expr ":" ("case" expr ("," expr)* ":" stmt*)* ("default" ":" stmt*)? "end" ;
+forStmt        -> "for" IDENT ("," IDENT)? "in" expr ":" blockBody "end" ;
+tryStmt        -> "try" ":" stmt* ("catch" IDENT? ("of" expr)? ":" stmt*)* ("finally" ":" stmt*)? "end" ;
+importStmt     -> "import" (STRING | IDENT) ("as" IDENT)? ;
+fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "{" idList "}")? | aliasList) ;`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'intro/keywords',
+    category: 'intro',
+    title: 'Keywords & Reserved Identifiers',
+    summary: 'All 38 reserved keywords scanned in src/compiler/zera_scanner.c.',
+    sources: [{ file: 'src/compiler/zera_scanner.c', line: 393 }],
+    sections: [
+      {
+        id: 'keywords-table',
+        title: 'Keyword Reference (Source-Synchronized)',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Zera keywords are case-sensitive (for example True, False, and Null are capitalized while fn, let, and self are lowercase). self and super are also reserved tokens.',
+          },
+          { type: 'api-component', component: 'keywords' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'intro/operators-precedence',
+    category: 'intro',
+    title: 'Operators, Precedence & Associativity',
+    summary: 'Pratt parser binding levels from assignment to primary expressions.',
+    sources: [{ file: 'src/compiler/zera_parser.c', line: 39 }, { file: 'src/compiler/zera_parser.c', line: 790 }],
+    sections: [
+      {
+        id: 'precedence-table',
+        title: 'Precedence Hierarchy (Lowest to Highest)',
+        blocks: [
+          { type: 'api-component', component: 'precedence' },
+        ],
+      },
+    ],
+  },
 ];

@@ -324,8 +324,8 @@ export function HomePage() {
               ))}
             </div>
             <div style={{ display: 'flex', gap: '16px', fontSize: '13.5px' }}>
-              <Link to="/docs/tutorials/getting-started">
-                {isAr ? 'المزيد من الأمثلة ←' : 'More examples →'}
+              <Link to="/docs/guide/variables">
+                {isAr ? 'استكشاف الدليل ←' : 'Explore Guide →'}
               </Link>
               <Link to="/playground">
                 {isAr ? 'ساحة التجربة ←' : 'Try in Playground →'}

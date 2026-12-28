@@ -98,7 +98,7 @@ export function DocsPage() {
     }
     for (const kw of extractedKeywords) {
       if (kw.keyword.toLowerCase().includes(q)) {
-        matches.push({ label: kw.keyword, meta: 'Keyword', to: `/docs/reference/keywords#kw-${kw.keyword}` });
+        matches.push({ label: kw.keyword, meta: 'Keyword', to: `/docs/intro/keywords#kw-${kw.keyword}` });
       }
     }
     for (const mod of extractedStdlib) {
@@ -173,19 +173,6 @@ export function DocsPage() {
                 ))}
               </div>
             ))}
-            <div className="sidebar-group">
-              <div className="sidebar-group-title">{t.nav.stdlib}</div>
-              {extractedStdlib.map((m) => (
-                <Link
-                  key={m.name}
-                  to={`/stdlib/${m.name}`}
-                  className="sidebar-link"
-                  onClick={() => setSidebarOpen(false)}
-                >
-                  {m.name}
-                </Link>
-              ))}
-            </div>
           </>
         )}
       </aside>

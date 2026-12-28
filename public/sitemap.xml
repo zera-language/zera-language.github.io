@@ -10,6 +10,9 @@
   <url><loc>https://zera-language.github.io/docs/intro/first-program</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/running-programs</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/project-structure</loc></url>
+  <url><loc>https://zera-language.github.io/docs/intro/grammar</loc></url>
+  <url><loc>https://zera-language.github.io/docs/intro/keywords</loc></url>
+  <url><loc>https://zera-language.github.io/docs/intro/operators-precedence</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/variables</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/constants</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/data-types</loc></url>
@@ -33,6 +36,9 @@
   <url><loc>https://zera-language.github.io/docs/guide/imports</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/error-handling</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/scope-and-lifetime</loc></url>
+  <url><loc>https://zera-language.github.io/docs/reference/types</loc></url>
+  <url><loc>https://zera-language.github.io/docs/reference/syntax-rules</loc></url>
+  <url><loc>https://zera-language.github.io/docs/reference/runtime-semantics</loc></url>
   <url><loc>https://zera-language.github.io/docs/builtins/overview</loc></url>
   <url><loc>https://zera-language.github.io/docs/builtins/global-functions</loc></url>
   <url><loc>https://zera-language.github.io/docs/builtins/exceptions</loc></url>
@@ -40,18 +46,12 @@
   <url><loc>https://zera-language.github.io/docs/builtins/map-methods</loc></url>
   <url><loc>https://zera-language.github.io/docs/builtins/string-methods</loc></url>
   <url><loc>https://zera-language.github.io/docs/builtins/range-methods</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/grammar</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/keywords</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/operators-precedence</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/types</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/syntax-rules</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/runtime-semantics</loc></url>
-  <url><loc>https://zera-language.github.io/docs/reference/c-embedding-api</loc></url>
-  <url><loc>https://zera-language.github.io/docs/tutorials/getting-started</loc></url>
-  <url><loc>https://zera-language.github.io/docs/tutorials/oop-and-visibility</loc></url>
-  <url><loc>https://zera-language.github.io/docs/tutorials/exceptions-and-files</loc></url>
-  <url><loc>https://zera-language.github.io/docs/tutorials/building-packages</loc></url>
-  <url><loc>https://zera-language.github.io/docs/tutorials/embedding-in-c</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/setup-and-toolchain</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/vm-and-execution</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/values-and-collections</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/modules-gc-and-errors</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/native-plugins-and-packages</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/c-api-reference</loc></url>
   <url><loc>https://zera-language.github.io/stdlib</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/assert</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/datetime</loc></url>

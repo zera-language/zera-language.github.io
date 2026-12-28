@@ -243,7 +243,7 @@ export function PackagesPage() {
                 <span>{isAr ? `عرض كل الحزم (${extractedPackages.length})` : `View All Packages (${extractedPackages.length})`}</span>
                 <ArrowRight size={15} />
               </Link>
-              <Link to="/docs/tutorials/building-packages" className="btn">
+              <Link to="/docs/embedding/native-plugins-and-packages" className="btn">
                 <BookOpen size={15} />
                 <span>{isAr ? 'دليل بناء الحزم ونشرها' : 'Build & Publish Guide'}</span>
               </Link>
@@ -371,7 +371,7 @@ export function PackagesPage() {
                 <Boxes size={15} />
                 <span>{isAr ? `عرض كل الحزم (${extractedPackages.length})` : `Browse All Packages (${extractedPackages.length})`}</span>
               </Link>
-              <Link to="/docs/tutorials/building-packages" className="btn">
+              <Link to="/docs/embedding/native-plugins-and-packages" className="btn">
                 <Terminal size={15} />
                 <span>{isAr ? 'تعلّم كيف تبني حزمة وتنشرها' : 'Learn how to create & publish a package'}</span>
               </Link>

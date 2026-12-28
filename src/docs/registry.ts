@@ -1,15 +1,16 @@
 import { introPages } from './sectionsIntro';
 import { guidePages } from './sectionsGuide';
 import { builtinsPages } from './sectionsBuiltins';
-import { referencePages, tutorialPages } from './sectionsReference';
+import { referencePages } from './sectionsReference';
+import { embeddingPages } from './sectionsEmbedding';
 import type { DocCategoryKey, DocPage } from './types';
 
 export const DOC_CATEGORIES: { key: DocCategoryKey; pages: DocPage[] }[] = [
   { key: 'intro', pages: introPages },
   { key: 'guide', pages: guidePages },
-  { key: 'builtins', pages: builtinsPages },
   { key: 'reference', pages: referencePages },
-  { key: 'tutorials', pages: tutorialPages },
+  { key: 'builtins', pages: builtinsPages },
+  { key: 'embedding', pages: embeddingPages },
 ];
 
 export const ALL_DOC_PAGES: DocPage[] = DOC_CATEGORIES.flatMap((c) => c.pages);

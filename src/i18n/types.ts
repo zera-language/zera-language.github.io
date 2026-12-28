@@ -41,7 +41,7 @@ export interface Translations {
       guide: string;
       builtins: string;
       reference: string;
-      tutorials: string;
+      embedding: string;
     };
   };
   runner: {
