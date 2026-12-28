@@ -255,10 +255,18 @@
     },
     "ValueError": {
       "parent": "Exception",
-      "description": "Raised when an argument has the right type but an invalid value (e.g. division by zero, negative sqrt, invalid JSON, bad int conversion).",
+      "description": "Raised when an argument has the right type but an invalid value (e.g. negative sqrt, invalid JSON, bad int conversion).",
       "example": {
         "code": "try:\n    int(\"not_a_number\")\ncatch e of ValueError:\n    print(e.type)\nend",
         "expectedOutput": "ValueError"
+      }
+    },
+    "ZeroDivisionError": {
+      "parent": "Exception",
+      "description": "Raised on division, floor division, modulo by zero, or raising zero to a negative power.",
+      "example": {
+        "code": "try:\n    print(1 / 0)\ncatch e of ZeroDivisionError:\n    print(e.type)\nend",
+        "expectedOutput": "ZeroDivisionError"
       }
     },
     "IndexError": {

@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-28T17:46:48.448Z"
+    "generatedAt": "2026-12-28T18:04:37.263Z"
   },
   "keywords": [
     {
@@ -1512,7 +1512,7 @@
       }
     },
     {
-      "name": "IndexError",
+      "name": "ZeroDivisionError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
@@ -1520,7 +1520,7 @@
       }
     },
     {
-      "name": "KeyError",
+      "name": "IndexError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
@@ -1528,7 +1528,7 @@
       }
     },
     {
-      "name": "NameError",
+      "name": "KeyError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
@@ -1536,7 +1536,7 @@
       }
     },
     {
-      "name": "AttributeError",
+      "name": "NameError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
@@ -1544,7 +1544,7 @@
       }
     },
     {
-      "name": "AccessError",
+      "name": "AttributeError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
@@ -1552,11 +1552,19 @@
       }
     },
     {
-      "name": "ImportError",
+      "name": "AccessError",
       "parent": "Exception",
       "source": {
         "file": "src/vm/zera_builtins.c",
         "line": 498
+      }
+    },
+    {
+      "name": "ImportError",
+      "parent": "Exception",
+      "source": {
+        "file": "src/vm/zera_builtins.c",
+        "line": 499
       }
     }
   ],
