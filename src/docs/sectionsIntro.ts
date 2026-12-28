@@ -55,7 +55,7 @@ export const introPages: DocPage[] = [
               '64-bit NaN-boxed zeraValue representation with automatic promotion between 48-bit small integers and arbitrary-precision base-10^9 BigInt.',
               'First-class functions, lexical closures with upvalue capture, default parameter values, and trailing ...rest parameters.',
               'Single-inheritance classes with field initializers and runtime-enforced public, protected, and private visibility.',
-              'Structured exception handling (try / catch / finally / throw) with 10 built-in Exception classes and outer-to-inner stack traces.',
+              'Structured exception handling (try / catch / finally / throw) with 11 built-in Exception classes and outer-to-inner stack traces.',
               'Isolated module system with relative file imports, wildcard/aliased imports, cycle detection, and dynamic C plugin loading (.dll / .so / .dylib).',
               '11 standard library modules: assert, datetime, dir, fs, io, json, math, os, path, random, and sys.',
             ],

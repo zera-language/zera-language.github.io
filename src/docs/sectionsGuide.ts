@@ -184,7 +184,8 @@ export const guidePages: DocPage[] = [
             type: 'list',
             items: [
               'Arithmetic: +, -, *, /, // (floor div), % (modulo), ** (right-associative power)',
-              'Bitwise (32-bit integer): &, |, ^, ~, <<, >>',
+              'Bitwise (32-bit integer): &, |, ^, ~',
+              'Bit Shifts (48-bit Int & BigInt): <<, >>',
               'Comparison & Equality: ==, != (strict type equality across distinct non-numeric types), <, <=, >, >=',
               'Logical & Conditional: and, or, !, cond ? thenExpr else elseExpr',
               'Membership & Type: item in container, obj instanceof Class',
@@ -440,7 +441,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/objects',
     category: 'guide',
     title: 'Objects & Instantiation',
-    summary: 'Creating instances with new, field initialization order, and custom toString().',
+    summary: 'Creating instances with new, field initialization order, and init() constructors.',
     sources: [{ file: 'src/vm/zera_vm.c', line: 365 }],
     sections: [
       {
@@ -459,7 +460,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/methods',
     category: 'guide',
     title: 'Methods',
-    summary: 'Instance methods, bound methods, self binding, and custom toString() formatting.',
+    summary: 'Instance methods, bound methods, and self binding.',
     sources: [{ file: 'src/vm/zera_vm.c', line: 415 }],
     sections: [
       {
@@ -473,7 +474,7 @@ export const guidePages: DocPage[] = [
           {
             type: 'code',
             title: 'methods.zera',
-            code: 'class Greeter:\n    init(prefix): self.prefix = prefix end\n    greet(name): return "${self.prefix}, ${name}!" end\n    toString(): return "Greeter(${self.prefix})" end\nend\n\nlet g = new Greeter("Hello")\nlet fnRef = g.greet\nprint(g, fnRef("Zera"))',
+            code: 'class Greeter:\n    init(prefix): self.prefix = prefix end\n    greet(name): return "${self.prefix}, ${name}!" end\nend\n\nlet g = new Greeter("Hello")\nlet fnRef = g.greet\nprint(fnRef("Zera"), g.greet("World"))',
             runnable: true,
           },
         ],
