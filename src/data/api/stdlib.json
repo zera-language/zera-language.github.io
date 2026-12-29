@@ -28,6 +28,33 @@
       "throws": { "params": [{ "name": "action", "type": "Function" }, { "name": "expected", "type": "Class | String | Null", "default": "Null" }, { "name": "message", "type": "String | Null", "default": "Null" }], "returnType": "Any", "description": "Invokes action() and asserts that it raises an exception (optionally matching expected Class or type name), returning the caught exception.", "example": { "code": "import assert\nlet err = assert.throws(fn(): return 1 / 0 end, ZeroDivisionError)\nprint(err.type)", "expectedOutput": "ZeroDivisionError" } }
     }
   },
+  "asyncio": {
+    "title": "asyncio",
+    "summary": "Cooperative Event Loop, fiber-backed async/await Tasks, Futures, timers, cancellation, and combinators.",
+    "example": {
+      "code": "import asyncio\n\nasync fn doubleAfterYield(x):\n    await asyncio.yield()\n    return x * 2\nend\n\nasync fn main():\n    let res = await asyncio.gather([doubleAfterYield(5), doubleAfterYield(10)])\n    print(res)\nend\n\nasyncio.run(main())",
+      "expectedOutput": "[10, 20]"
+    },
+    "constants": {},
+    "classes": {},
+    "functions": {
+      "run": { "params": [{ "name": "target", "type": "Task | Future | Null", "rest": true }], "returnType": "Any", "description": "Runs the Event Loop until the given Task/Future settles (or until all timers/tasks finish with 0 arguments).", "example": { "code": "import asyncio\nasync fn greet(): await asyncio.yield()\nreturn \"ready\" end\nprint(asyncio.run(greet()))", "expectedOutput": "ready" } },
+      "sleep": { "params": [{ "name": "ms", "type": "Number" }], "returnType": "Task", "description": "Returns a Future that completes after at least ms milliseconds.", "example": { "code": "import asyncio\nasyncio.run(async fn():\n    await asyncio.sleep(1)\n    print(\"slept\")\nend())", "expectedOutput": "slept" } },
+      "yield": { "params": [], "returnType": "Task", "description": "Yields execution of the current async Task back to the Event Loop for one tick.", "example": { "code": "import asyncio\nasyncio.run(async fn():\n    await asyncio.yield()\n    print(\"yielded\")\nend())", "expectedOutput": "yielded" } },
+      "spawn": { "params": [{ "name": "fnAndArgs", "type": "Any", "rest": true }], "returnType": "Task", "description": "Schedules an async callable with optional arguments concurrently on the Event Loop and returns its Task.", "example": { "code": "import asyncio\nasync fn add(a, b): await asyncio.yield()\nreturn a + b end\nprint(asyncio.run(asyncio.spawn(add, 3, 4)))", "expectedOutput": "7" } },
+      "future": { "params": [], "returnType": "Task", "description": "Creates a pending manual Future (Task) that can be settled via .resolve(value) or .reject(err).", "example": { "code": "import asyncio\nlet f = asyncio.future()\nasyncio.timeOut(fn() => f.resolve(\"manual\"), 1)\nprint(asyncio.run(f))", "expectedOutput": "manual" } },
+      "resolve": { "params": [{ "name": "value", "type": "Any", "rest": true }], "returnType": "Task", "description": "Creates an already-completed Future holding value (defaults to Null).", "example": { "code": "import asyncio\nprint(asyncio.run(asyncio.resolve(42)))", "expectedOutput": "42" } },
+      "reject": { "params": [{ "name": "error", "type": "Any" }], "returnType": "Task", "description": "Creates an already-failed Future holding error.", "example": { "code": "import asyncio\nasyncio.run(async fn():\n    try:\n        await asyncio.reject(new ValueError(\"fail\"))\n    catch e of ValueError:\n        print(e.message)\n    end\nend())", "expectedOutput": "fail" } },
+      "gather": { "params": [{ "name": "tasks", "type": "Array" }], "returnType": "Task", "description": "Waits for all Tasks/Futures in tasks to complete and returns an Array of results (fails fast on first error).", "example": { "code": "import asyncio\nprint(asyncio.run(asyncio.gather([asyncio.resolve(1), asyncio.resolve(2)])))", "expectedOutput": "[1, 2]" } },
+      "allSettled": { "params": [{ "name": "tasks", "type": "Array" }], "returnType": "Task", "description": "Waits for all Tasks/Futures and returns an Array of {status, value/error} maps without failing fast.", "example": { "code": "import asyncio\nlet res = asyncio.run(asyncio.allSettled([asyncio.resolve(10), asyncio.reject(\"err\")]))\nprint(res[0][\"status\"], res[1][\"status\"])", "expectedOutput": "fulfilled rejected" } },
+      "race": { "params": [{ "name": "tasks", "type": "Array" }], "returnType": "Task", "description": "Settles with the result or error of the first Task/Future in tasks to finish.", "example": { "code": "import asyncio\nprint(asyncio.run(asyncio.race([asyncio.resolve(\"win\"), asyncio.sleep(50)])))", "expectedOutput": "win" } },
+      "withTimeout": { "params": [{ "name": "task", "type": "Task" }, { "name": "ms", "type": "Number" }], "returnType": "Task", "description": "Cancels task and rejects with TimeoutError if it does not settle within ms milliseconds.", "example": { "code": "import asyncio\nasyncio.run(async fn():\n    async fn slow(): await asyncio.sleep(200) end\n    try:\n        await asyncio.withTimeout(slow(), 2)\n    catch e of TimeoutError:\n        print(e.type)\n    end\nend())", "expectedOutput": "TimeoutError" } },
+      "timeOut": { "params": [{ "name": "callback", "type": "Function" }, { "name": "ms", "type": "Number" }], "returnType": "Int", "description": "Schedules callback to run once after ms milliseconds and returns a timer ID.", "example": { "code": "import asyncio\nasyncio.timeOut(fn() => print(\"tick\"), 1)\nasyncio.run()", "expectedOutput": "tick" } },
+      "interval": { "params": [{ "name": "callback", "type": "Function" }, { "name": "ms", "type": "Number" }], "returnType": "Int", "description": "Schedules callback to run repeatedly every ms milliseconds until clearTimer(id) is called.", "example": { "code": "import asyncio\nlet n = 0\nlet id = 0\nid = asyncio.interval(fn():\n    n += 1\n    if n >= 2: asyncio.clearTimer(id) end\nend, 1)\nasyncio.run()\nprint(n)", "expectedOutput": "2" } },
+      "clearTimer": { "params": [{ "name": "timerId", "type": "Int" }], "returnType": "Bool", "description": "Cancels an active timeOut or interval timer by its ID; returns True if cancelled.", "example": { "code": "import asyncio\nlet id = asyncio.timeOut(fn() => print(\"never\"), 50)\nprint(asyncio.clearTimer(id))\nasyncio.run()", "expectedOutput": "True" } },
+      "onError": { "params": [{ "name": "handler", "type": "Function | Null" }], "returnType": "Null", "description": "Registers a global callback fn(error, task) for unhandled background Task failures (or Null to reset).", "example": { "code": "import asyncio\nasyncio.onError(fn(err, task) => print(\"caught:\", err.message))\nasync fn bg(): await asyncio.yield()\nthrow new ValueError(\"bg\") end\nasyncio.run(async fn(): bg()\nawait asyncio.sleep(2) end())\nasyncio.onError(Null)", "expectedOutput": "caught: bg" } }
+    }
+  },
   "datetime": {
     "title": "datetime",
     "summary": "Wall-clock timestamps, monotonic high-resolution timer, sleep, calendar math, and DateTime class.",
@@ -50,8 +77,7 @@
           "second": { "params": [], "returnType": "Int", "description": "Second 0..60." },
           "weekday": { "params": [], "returnType": "Int", "description": "Day of week (0 = Sunday .. 6 = Saturday)." },
           "toMap": { "params": [], "returnType": "Map", "description": "Returns calendar fields as a Map." },
-          "format": { "params": [{ "name": "fmt", "type": "String", "default": "\"%Y-%m-%d %H:%M:%S\"" }], "returnType": "String", "description": "Formats timestamp using strftime pattern." },
-          "toString": { "params": [], "returnType": "String", "description": "Formats using default %Y-%m-%d %H:%M:%S." }
+          "format": { "params": [{ "name": "fmt", "type": "String", "default": "\"%Y-%m-%d %H:%M:%S\"" }], "returnType": "String", "description": "Formats timestamp using strftime pattern." }
         },
         "example": {
           "code": "import datetime\nlet dt = new datetime.DateTime(datetime.fromParts(2026, 1, 15))\nprint(dt.year(), dt.month(), dt.day())",
@@ -121,8 +147,7 @@
           "writeLine": { "params": [{ "name": "text", "type": "String", "default": "\"\"" }], "returnType": "Int", "description": "Writes text followed by newline." },
           "flush": { "params": [], "returnType": "Null", "description": "Flushes buffered output to OS/VFS." },
           "close": { "params": [], "returnType": "Null", "description": "Closes the underlying handle immediately." },
-          "isOpen": { "params": [], "returnType": "Bool", "description": "Returns True while the file handle remains open." },
-          "toString": { "params": [], "returnType": "String", "description": "Returns \"File(<path>, <mode>)\"." }
+          "isOpen": { "params": [], "returnType": "Bool", "description": "Returns True while the file handle remains open." }
         },
         "example": {
           "code": "import fs\nlet f = fs.open(\"/tmp/z_file_cls.txt\", \"w\")\nf.writeLine(\"line1\")\nf.close()\nprint(f.isOpen(), fs.readLines(\"/tmp/z_file_cls.txt\"))",

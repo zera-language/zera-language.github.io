@@ -39,7 +39,7 @@ export const builtinsPages: DocPage[] = [
     slug: 'builtins/exceptions',
     category: 'builtins',
     title: 'Built-in Exceptions',
-    summary: 'All 11 built-in Exception hierarchy classes.',
+    summary: 'All 13 built-in Exception hierarchy classes.',
     sources: [{ file: 'src/vm/zera_builtins.c', line: 479 }],
     sections: [
       {

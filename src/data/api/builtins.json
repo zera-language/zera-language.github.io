@@ -231,7 +231,7 @@
   "exceptions": {
     "Exception": {
       "parent": null,
-      "description": "Base class of all built-in and custom Zera exceptions. Provides properties `type`, `message`, `stack` (populated on throw), and `toString()`.",
+      "description": "Base class of all built-in and custom Zera exceptions. Populates properties `type`, `message`, `stack`, `file`, `source`, `line`, `column`, and `length` when thrown.",
       "example": {
         "code": "try:\n    throw new Exception(\"base error\")\ncatch e of Exception:\n    print(e.type, e.message)\nend",
         "expectedOutput": "Exception base error"
@@ -241,8 +241,8 @@
       "parent": "Exception",
       "description": "Raised on general VM runtime failures such as stack overflow, nested try limit overflow, or OS/runtime failures.",
       "example": {
-        "code": "try:\n    throw new RuntimeError(\"vm failure\")\ncatch e of RuntimeError:\n    print(e.toString())\nend",
-        "expectedOutput": "RuntimeError: vm failure"
+        "code": "try:\n    throw new RuntimeError(\"vm failure\")\ncatch e of RuntimeError:\n    print(e.type, e.message)\nend",
+        "expectedOutput": "RuntimeError vm failure"
       }
     },
     "TypeError": {
@@ -315,6 +315,22 @@
       "example": {
         "code": "try:\n    import \"nonexistent_module_xyz.zera\" as m\ncatch e of ImportError:\n    print(e.type)\nend",
         "expectedOutput": "ImportError"
+      }
+    },
+    "CancelledError": {
+      "parent": "Exception",
+      "description": "Raised inside a suspended async Task when task.cancel() or asyncio.withTimeout() cancels it.",
+      "example": {
+        "code": "import asyncio\nasync fn main():\n    async fn sleeper(): await asyncio.sleep(500) end\n    let t = sleeper()\n    asyncio.timeOut(fn() => t.cancel(\"stop\"), 1)\n    try:\n        await t\n    catch e of CancelledError:\n        print(e.type, e.message)\n    end\nend\nasyncio.run(main())",
+        "expectedOutput": "CancelledError stop"
+      }
+    },
+    "TimeoutError": {
+      "parent": "RuntimeError",
+      "description": "Subclass of RuntimeError raised by asyncio.withTimeout() when a Task does not finish within the specified millisecond limit.",
+      "example": {
+        "code": "import asyncio\nasync fn main():\n    async fn slow(): await asyncio.sleep(500) end\n    try:\n        await asyncio.withTimeout(slow(), 5)\n    catch e of TimeoutError:\n        print(e.type, e instanceof RuntimeError)\n    end\nend\nasyncio.run(main())",
+        "expectedOutput": "TimeoutError True"
       }
     }
   }

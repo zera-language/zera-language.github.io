@@ -89,7 +89,7 @@ export const zeraLanguage = StreamLanguage.define<ZeraStreamState>({
       return 'number';
     }
 
-    if (stream.match(/^(?:\.\.\.|\.\.|\/\/=|\/\/|\+\+|--|<<|>>|==|!=|<=|>=|[+\-*/%]=|[+\-*/%&|^~!<>?:=])/)) {
+    if (stream.match(/^(?:\.\.\.|\.\.|\/\/=|\/\/|\+\+|--|<<|>>|=>|==|!=|<=|>=|[+\-*/%]=|[+\-*/%&|^~!<>?:=])/)) {
       return 'operator';
     }
 

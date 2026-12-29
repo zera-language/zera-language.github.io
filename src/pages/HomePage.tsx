@@ -67,7 +67,7 @@ export function HomePage() {
         {
           icon: <ShieldAlert size={16} color="var(--accent)" />,
           title: 'استثناءات مهيكلة ونظام وحدات',
-          desc: 'كتل `try/catch/finally` ووحدات معزولة ومكتبة قياسية من 11 وحدة وإضافات C وتضمين سهل.',
+          desc: 'كتل `try/catch/finally` ونظام `async/await` مع Event Loop ومكتبة قياسية من 12 وحدة وتضمين سهل.',
           to: '/docs/guide/error-handling',
           linkLabel: 'معالجة الأخطاء ←',
         },
@@ -111,7 +111,7 @@ export function HomePage() {
         {
           icon: <ShieldAlert size={16} color="var(--accent)" />,
           title: 'Exceptions, Modules & C Plugins',
-          desc: 'Structured `try/catch/finally`, isolated modules, an 11-module standard library, native C plugins, and clean C embedding.',
+          desc: 'Structured `try/catch/finally`, Event Loop `async/await`, isolated modules, a 12-module standard library, native C plugins, and clean C embedding.',
           to: '/docs/guide/error-handling',
           linkLabel: 'Error Handling →',
         },

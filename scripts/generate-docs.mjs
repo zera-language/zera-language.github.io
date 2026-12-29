@@ -73,6 +73,7 @@ const staticRoutes = [
   '/docs/guide/objects',
   '/docs/guide/methods',
   '/docs/guide/inheritance',
+  '/docs/guide/async-event-loop',
   '/docs/guide/modules',
   '/docs/guide/imports',
   '/docs/guide/error-handling',

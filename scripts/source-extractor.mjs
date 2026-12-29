@@ -316,6 +316,17 @@ function extractBuiltinsAndExceptions(repoRoot) {
         parent: 'Exception',
         source: { file: builtinsC.relPath, line: i + 1 },
       });
+      continue;
+    }
+    const directM = builtinsC.lines[i].match(/vm->([A-Za-z0-9_]+)\s*=\s*zera_defineExceptionClass\(vm,\s*"([A-Za-z]+Error)",\s*vm->([A-Za-z0-9_]+)\)/);
+    if (directM) {
+      const parentSlot = directM[3];
+      const parentName = parentSlot === 'runtimeErrorClass' ? 'RuntimeError' : 'Exception';
+      exceptions.push({
+        name: directM[2],
+        parent: parentName,
+        source: { file: builtinsC.relPath, line: i + 1 },
+      });
     }
   }
 

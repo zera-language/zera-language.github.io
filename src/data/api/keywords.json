@@ -1,6 +1,8 @@
 {
   "and": { "category": "Logical", "syntax": "a and b", "description": "Short-circuit logical AND; returns the first falsy operand or the last operand." },
   "as": { "category": "Modules", "syntax": "import mod as alias", "description": "Binds an imported module or symbol to a local alias." },
+  "async": { "category": "Async / Concurrency", "syntax": "async fn [name](params): ... end | async fn(params) => expr", "description": "Marks a function, method, or lambda as asynchronous so calling it returns a Task scheduled on the Event Loop." },
+  "await": { "category": "Async / Concurrency", "syntax": "await taskOrFuture", "description": "Suspends the current async Task until the awaited Task or Future settles, returning its result or rethrowing its error." },
   "break": { "category": "Control Flow", "syntax": "break", "description": "Exits the innermost enclosing loop after running active loop try/finally cleanup." },
   "case": { "category": "Control Flow", "syntax": "case pattern1, pattern2: ...", "description": "Defines one or more equality match patterns inside a match statement (no fallthrough)." },
   "catch": { "category": "Exceptions", "syntax": "catch [err] [of Class]: ...", "description": "Catches thrown values or exceptions matching an optional class filter." },
@@ -14,7 +16,7 @@
   "end": { "category": "Blocks", "syntax": "... end", "description": "Terminates block constructs (fn, class, if, while, for, match, try, standalone ':' block)." },
   "False": { "category": "Literals", "syntax": "False", "description": "Boolean false literal." },
   "finally": { "category": "Exceptions", "syntax": "finally: ...", "description": "Guaranteed cleanup block executed on normal completion, return, break, continue, or uncaught throw." },
-  "fn": { "category": "Functions", "syntax": "fn [name](params): ... end", "description": "Declares a named function or an inline anonymous lambda expression." },
+  "fn": { "category": "Functions", "syntax": "fn [name](params): ... end | fn(params) => expr", "description": "Declares a named function, multi-line anonymous function expression, or single-expression arrow lambda." },
   "for": { "category": "Control Flow", "syntax": "for k[, v] in iter: ... end", "description": "Iterates over a Range, Array, Map (key or key, value), or UTF-8 String." },
   "from": { "category": "Modules", "syntax": "from mod import sym [as alias]", "description": "Imports specific exported symbols or wildcard '*' from a module." },
   "if": { "category": "Control Flow", "syntax": "if cond: ... end", "description": "Conditional branching statement." },

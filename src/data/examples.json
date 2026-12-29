@@ -34,6 +34,13 @@
       "title": "Standard Library Pipeline",
       "code": "import json\nimport datetime\nimport math\n\nlet payload = {\n    \"year\": datetime.year(datetime.fromParts(2026, 12, 27)),\n    \"fact\": math.factorial(12),\n    \"tags\": [\"c99\", \"vm\", \"wasm\"]\n}\nlet encoded = json.pretty(payload, 2)\nprint(encoded)\nprint(json.decode(encoded)[\"fact\"])",
       "expectedOutput": "479001600"
+    },
+    {
+      "id": "async-loop",
+      "file": "async_loop.zera",
+      "title": "Async / Await, Event Loop & Arrow Lambdas",
+      "code": "import asyncio\n\nasync fn squareAsync(n):\n    await asyncio.yield()\n    return n * n\nend\n\nasync fn main():\n    let tasks = [1, 2, 3, 4].map(fn(x) => squareAsync(x))\n    let results = await asyncio.gather(tasks)\n    print(results)\nend\n\nasyncio.run(main())",
+      "expectedOutput": "[1, 4, 9, 16]"
     }
   ]
 }

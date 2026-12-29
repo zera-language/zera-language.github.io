@@ -32,6 +32,7 @@
   <url><loc>https://zera-language.github.io/docs/guide/objects</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/methods</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/inheritance</loc></url>
+  <url><loc>https://zera-language.github.io/docs/guide/async-event-loop</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/modules</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/imports</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/error-handling</loc></url>
@@ -55,6 +56,7 @@
   <url><loc>https://zera-language.github.io/docs/embedding/c-api-reference</loc></url>
   <url><loc>https://zera-language.github.io/stdlib</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/assert</loc></url>
+  <url><loc>https://zera-language.github.io/stdlib/asyncio</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/datetime</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/dir</loc></url>
   <url><loc>https://zera-language.github.io/stdlib/fs</loc></url>

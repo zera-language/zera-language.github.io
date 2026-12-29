@@ -63,6 +63,7 @@ export const referencePages: DocPage[] = [
               'Cross-Type Numeric Equality: Int(5) == Float(5.0) == BigInt(5) is True.',
               'Integer Overflow Promotion: Exceeding 48-bit small Int bounds promotes automatically to heap BigInt rather than overflowing.',
               'String & Range Subscripts: Out-of-bounds indices raise IndexError; negative indices count from the end.',
+              'Object String Representation: `str(val)` and `print(val)` format values uniformly as `<class Name>`, `<Name instance>`, `<function name>`, `<anonymous function>`, `<lambda>`, `<native function>`, `<module name>`, `<range start to end>`, and `<task state>` (with Exception instances formatted as `Type: message`).',
             ],
           },
         ],

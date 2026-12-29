@@ -53,11 +53,12 @@ export const introPages: DocPage[] = [
               'Block-delimited syntax using colons (:) and end without semicolons.',
               'Native UTF-8 strings, Unicode identifiers, string interpolation ("${expr}"), and backtick raw strings (`raw ${expr}`).',
               '64-bit NaN-boxed zeraValue representation with automatic promotion between 48-bit small integers and arbitrary-precision base-10^9 BigInt.',
-              'First-class functions, lexical closures with upvalue capture, default parameter values, and trailing ...rest parameters.',
+              'First-class functions, multi-line anonymous function expressions, concise arrow lambdas (fn(x) => expr), closures, defaults, and ...rest.',
+              'Cooperative fiber-based async/await concurrency with an Event Loop, timers, futures, cancellation, and asyncio combinators.',
               'Single-inheritance classes with field initializers and runtime-enforced public, protected, and private visibility.',
-              'Structured exception handling (try / catch / finally / throw) with 11 built-in Exception classes and outer-to-inner stack traces.',
+              'Structured exception handling (try / catch / finally / throw) with 13 built-in Exception classes (including CancelledError & TimeoutError) and outer-to-inner stack traces.',
               'Isolated module system with relative file imports, wildcard/aliased imports, cycle detection, and dynamic C plugin loading (.dll / .so / .dylib).',
-              '11 standard library modules: assert, datetime, dir, fs, io, json, lang, math, os, path, and random.',
+              '12 standard library modules: assert, asyncio, datetime, dir, fs, io, json, lang, math, os, path, and random.',
             ],
           },
           {
@@ -123,7 +124,7 @@ export const introPages: DocPage[] = [
             items: [
               'Embeddable Scripting: Provide a clean C API with opaque native handles (zera_valHandle), GC pinning (zera_pinValue), and C module registration.',
               'Predictable Semantics: Enforce Python 3-style floor division (//) and Euclidean modulo (%), explicit boolean truthiness, and strict constant immutability (const).',
-              'Batteries Included: Ship a compact, consistent 11-module standard library without external C dependencies beyond the C99 standard library and platform OS headers.',
+              'Batteries Included: Ship a compact, consistent 12-module standard library (including asyncio) without external C dependencies beyond the C99 standard library and platform OS headers.',
               'Native Interop: Enable full-featured native bindings such as the modular packages/raylib wrapper.',
             ],
           },
@@ -150,7 +151,7 @@ export const introPages: DocPage[] = [
             type: 'table',
             headers: ['Stage', 'Module', 'Primary Responsibility'],
             rows: [
-              ['1. Lexical Analysis', 'src/compiler/zera_scanner.c', 'Scans UTF-8 text, nested #* ... *# comments, raw/interpolated strings, and 38 keywords into tokens with (line, column).'],
+              ['1. Lexical Analysis', 'src/compiler/zera_scanner.c', 'Scans UTF-8 text, nested #* ... *# comments, raw/interpolated strings, and 40 keywords into tokens with (line, column).'],
               ['2. Parsing', 'src/compiler/zera_parser.c', 'Two-stage Vaughan Pratt expression parser + recursive-descent statements outputting Arena-allocated AST nodes.'],
               ['3. Code Generation', 'src/compiler/zera_compiler.c', 'Single-pass AST walk resolving locals, upvalues, const bindings, try/finally unwinding, and writing zeraBytecode chunks.'],
               ['4. Bytecode VM', 'src/vm/zera_vm.c', 'Stack machine executing opcodes with call frames, exception handlers, module isolation, and mark-sweep GC.'],
@@ -285,7 +286,7 @@ export const introPages: DocPage[] = [
               ['src/vm/', 'Stack VM, built-in functions, native collection methods, and module loader.'],
               ['src/debug/', 'Bytecode disassembler and rich source-context syntax/runtime error formatter.'],
               ['src/repl/', 'Interactive REPL loop with history and multi-line support.'],
-              ['stdlib/', '11 standard library modules combining C primitives and Zera init.zera wrappers.'],
+              ['stdlib/', '12 standard library modules combining C primitives and Zera init.zera wrappers.'],
               ['tools/zpm/', 'Zera Package Manager CLI (zpm) implemented in Zera itself.'],
               ['wasm/', 'Emscripten build and JS WebAssembly API wrapper (zera_web.js / zera_web.wasm).'],
               ['tests/', 'Internal C subsystem tests, embedding C tests, language feature/error tests, stdlib tests, WASM tests.'],
@@ -318,7 +319,9 @@ export const introPages: DocPage[] = [
 declaration    -> classDecl | fnDecl | varDecl | statement ;
 
 varDecl        -> ("let" | "const") IDENT ("," IDENT)* ("=" expr ("," expr)*)? ;
-fnDecl         -> "fn" IDENT "(" paramList? ")" ":" blockBody "end" ;
+fnDecl         -> "async"? "fn" IDENT "(" paramList? ")" (":" blockBody "end" | "=>" expr) ;
+lambdaExpr     -> "async"? "fn" "(" paramList? ")" (":" blockBody "end" | "=>" expr) ;
+awaitExpr      -> "await" expr ;
 paramList      -> ("..." IDENT | IDENT ("=" expr)?) ("," ("..." IDENT | IDENT ("=" expr)?))* ;
 
 classDecl      -> "class" IDENT ("of" IDENT)? ":" classMember* "end" ;
@@ -346,7 +349,7 @@ fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "
     slug: 'intro/keywords',
     category: 'intro',
     title: 'Keywords & Reserved Identifiers',
-    summary: 'All 38 reserved keywords scanned in src/compiler/zera_scanner.c.',
+    summary: 'All 40 reserved keywords scanned in src/compiler/zera_scanner.c.',
     sources: [{ file: 'src/compiler/zera_scanner.c', line: 393 }],
     sections: [
       {

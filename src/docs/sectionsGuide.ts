@@ -300,18 +300,22 @@ export const guidePages: DocPage[] = [
   {
     slug: 'guide/functions',
     category: 'guide',
-    title: 'Functions',
-    summary: 'Named fn declarations, anonymous lambdas, recursion, and first-class callables.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1005 }],
+    title: 'Functions & Arrow Lambdas',
+    summary: 'Named fn declarations, anonymous function expressions, concise => lambdas, recursion, and first-class callables.',
+    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1005 }, { file: 'src/compiler/zera_parser.c', line: 718 }],
     sections: [
       {
         id: 'fn-and-lambda',
-        title: 'Named & Anonymous Functions',
+        title: 'Named Functions, Anonymous Expressions & Arrow Lambdas',
         blocks: [
+          {
+            type: 'p',
+            text: 'Zera distinguishes multi-line anonymous function expressions (`fn(x): ... end`, formatted as `<anonymous function>`) from single-expression arrow lambdas (`fn(x) => expr`, formatted as `<lambda>`). Named functions and class methods also support the `=> expr` shorthand (`fn triple(x) => x * 3`, formatted as `<function triple>`).',
+          },
           {
             type: 'code',
             title: 'functions.zera',
-            code: 'fn applyTwice(f, x):\n    return f(f(x))\nend\n\nlet inc = fn(v): return v + 1 end\nprint(applyTwice(inc, 10))',
+            code: 'fn applyTwice(f, x) => f(f(x))\n\nlet anon = fn(v): return v + 1 end\nlet dbl = fn(v) => v * 2\n\nprint(applyTwice(anon, 10), applyTwice(dbl, 3))\nprint(applyTwice, anon, dbl)',
             runnable: true,
           },
         ],
@@ -567,11 +571,52 @@ export const guidePages: DocPage[] = [
     ],
   },
   {
+    slug: 'guide/async-event-loop',
+    category: 'guide',
+    title: 'Async / Await & Event Loop',
+    summary: 'Cooperative fiber tasks, Event Loop scheduling, timers, futures, cancellation, and error hooks.',
+    sources: [{ file: 'src/vm/zera_eventLoop.c', line: 1 }, { file: 'stdlib/asyncio/asyncio.c', line: 1 }],
+    sections: [
+      {
+        id: 'async-tasks',
+        title: 'Async Functions, Lambdas & Combinators',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Marking a function, method, or arrow lambda with `async` causes calls to return a suspended/pending fiber Task (`<task ...>`). Use `await` inside async contexts and `asyncio.run(...)` at the top level to drive the Event Loop until Tasks, Futures, and timers (`timeOut`, `interval`, `clearTimer`) complete.',
+          },
+          {
+            type: 'code',
+            title: 'async_pipeline.zera',
+            code: 'import asyncio\n\nasync fn fetchPart(id, ms):\n    await asyncio.sleep(ms)\n    return id * 10\nend\n\nasync fn main():\n    let fast = async fn(x) => await fetchPart(x, 2)\n    let res = await asyncio.gather([fast(1), fast(2), fetchPart(3, 1)])\n    print(res)\nend\n\nasyncio.run(main())',
+            runnable: true,
+          },
+        ],
+      },
+      {
+        id: 'cancellation-and-errors',
+        title: 'Timeouts, Cancellation & Unhandled Errors',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Use `task.cancel()` (raises `CancelledError` inside the suspended task so `finally` cleanup runs) or `asyncio.withTimeout(task, ms)` (raises `TimeoutError`). Unhandled background failures are reported automatically or routed to `asyncio.onError(fn(err, task) => ...)`.',
+          },
+          {
+            type: 'code',
+            title: 'async_timeout.zera',
+            code: 'import asyncio\n\nasync fn slowJob():\n    try:\n        await asyncio.sleep(500)\n    finally:\n        print("cleaned up")\n    end\nend\n\nasyncio.run(async fn():\n    try:\n        await asyncio.withTimeout(slowJob(), 5)\n    catch e of TimeoutError:\n        print(e.type)\n    end\nend())',
+            runnable: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'guide/error-handling',
     category: 'guide',
     title: 'Error Handling',
-    summary: 'try / catch / finally, typed catch filters, custom exceptions, and stack unwinding.',
-    sources: [{ file: 'src/debug/zera_error.c', line: 256 }, { file: 'src/compiler/zera_compiler.c', line: 1180 }],
+    summary: 'try / catch / finally, typed catch filters, custom exceptions, and exception location metadata.',
+    sources: [{ file: 'src/debug/zera_error.c', line: 298 }, { file: 'src/compiler/zera_compiler.c', line: 1180 }],
     sections: [
       {
         id: 'try-catch-finally',
@@ -579,12 +624,12 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Use try ... catch [var] [of ErrorClass]: ... finally: ... end to handle errors cleanly. Any subclass of Exception automatically populates type, message, and stack when thrown.',
+            text: 'Use try ... catch [var] [of ErrorClass]: ... finally: ... end to handle errors cleanly. Any subclass of Exception automatically populates public properties `type`, `message`, `stack`, `file`, `source`, `line`, `column`, and `length` when thrown.',
           },
           {
             type: 'code',
             title: 'exceptions.zera',
-            code: 'try:\n    throw new ValueError("bad input")\ncatch e of TypeError:\n    print("type:", e.message)\ncatch e of ValueError:\n    print("value:", e.message)\nfinally:\n    print("cleanup complete")\nend',
+            code: 'try:\n    throw new ValueError("bad input")\ncatch e of TypeError:\n    print("type:", e.message)\ncatch e of ValueError:\n    print(e.type, e.message, "at line", e.line)\nfinally:\n    print("cleanup complete")\nend',
             runnable: true,
           },
         ],
