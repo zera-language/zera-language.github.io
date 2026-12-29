@@ -306,33 +306,33 @@
       "sample": { "params": [{ "name": "items", "type": "Array" }, { "name": "k", "type": "Int", "default": "1" }], "returnType": "Array", "description": "Selects k unique elements without replacement into a new Array.", "example": { "code": "import random\nlet s = random.sample([10, 20, 30, 40], 2)\nprint(len(s), s[0] != s[1])", "expectedOutput": "2 True" } }
     }
   },
-  "sys": {
-    "title": "sys",
+  "lang": {
+    "title": "lang",
     "summary": "Runtime version/platform constants, CLI arguments, script caller introspection, and GC telemetry.",
     "example": {
-      "code": "import sys\nprint(sys.VERSION, sys.PLATFORM, sys.memBytes() > 0)",
+      "code": "import lang\nprint(lang.VERSION, lang.PLATFORM, lang.memBytes() > 0)",
       "expectedOutput": "1.0.0 wasm True"
     },
     "constants": {
-      "VERSION": { "type": "String", "description": "Semantic Zera runtime version string (\"1.0.0\").", "example": { "code": "import sys\nprint(sys.VERSION)", "expectedOutput": "1.0.0" } },
-      "VERSION_MAJOR": { "type": "Int", "description": "Major version integer (1).", "example": { "code": "import sys\nprint(sys.VERSION_MAJOR)", "expectedOutput": "1" } },
-      "VERSION_MINOR": { "type": "Int", "description": "Minor version integer (0).", "example": { "code": "import sys\nprint(sys.VERSION_MINOR)", "expectedOutput": "0" } },
-      "VERSION_PATCH": { "type": "Int", "description": "Patch version integer (0).", "example": { "code": "import sys\nprint(sys.VERSION_PATCH)", "expectedOutput": "0" } },
-      "PLATFORM": { "type": "String", "description": "Host target: \"windows\", \"linux\", \"macos\", \"wasm\", or \"unknown\".", "example": { "code": "import sys\nprint(sys.PLATFORM in [\"windows\", \"linux\", \"macos\", \"wasm\"])", "expectedOutput": "True" } }
+      "VERSION": { "type": "String", "description": "Semantic Zera runtime version string (\"1.0.0\").", "example": { "code": "import lang\nprint(lang.VERSION)", "expectedOutput": "1.0.0" } },
+      "VERSION_MAJOR": { "type": "Int", "description": "Major version integer (1).", "example": { "code": "import lang\nprint(lang.VERSION_MAJOR)", "expectedOutput": "1" } },
+      "VERSION_MINOR": { "type": "Int", "description": "Minor version integer (0).", "example": { "code": "import lang\nprint(lang.VERSION_MINOR)", "expectedOutput": "0" } },
+      "VERSION_PATCH": { "type": "Int", "description": "Patch version integer (0).", "example": { "code": "import lang\nprint(lang.VERSION_PATCH)", "expectedOutput": "0" } },
+      "PLATFORM": { "type": "String", "description": "Host target: \"windows\", \"linux\", \"macos\", \"wasm\", or \"unknown\".", "example": { "code": "import lang\nprint(lang.PLATFORM in [\"windows\", \"linux\", \"macos\", \"wasm\"])", "expectedOutput": "True" } }
     },
     "classes": {},
     "functions": {
-      "argv": { "params": [], "returnType": "Array", "description": "Returns CLI script arguments supplied to the VM.", "example": { "code": "import sys\nprint(isArray(sys.argv()))", "expectedOutput": "True" } },
-      "executable": { "params": [], "returnType": "String", "description": "Returns path to the running Zera executable (empty string in WASM).", "example": { "code": "import sys\nprint(isString(sys.executable()))", "expectedOutput": "True" } },
-      "exit": { "params": [{ "name": "code", "type": "Int", "default": "0" }], "returnType": "Null", "description": "Terminates the process with exit status code.", "example": { "code": "import sys\ntry:\n    sys.exit(\"bad\")\ncatch e of TypeError:\n    print(e.type)\nend", "expectedOutput": "TypeError" } },
-      "scriptFile": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String | Null", "description": "Returns active script source name at call frame depth (0 = caller).", "example": { "code": "import sys\nprint(isString(sys.scriptFile()))", "expectedOutput": "True" } },
-      "scriptDir": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String", "description": "Returns directory of script at call frame depth (or \".\" for REPL/eval/wasm).", "example": { "code": "import sys\nprint(isString(sys.scriptDir()))", "expectedOutput": "True" } },
-      "callStackFiles": { "params": [], "returnType": "Array", "description": "Returns source filenames across the active call stack from innermost to outermost.", "example": { "code": "import sys\nprint(len(sys.callStackFiles()) >= 1)", "expectedOutput": "True" } },
-      "gc": { "params": [], "returnType": "Int", "description": "Triggers a full mark-sweep garbage collection cycle and returns bytes freed.", "example": { "code": "import sys\nprint(sys.gc() >= 0)", "expectedOutput": "True" } },
-      "memBytes": { "params": [], "returnType": "Int", "description": "Returns current tracked heap allocation size in bytes.", "example": { "code": "import sys\nprint(sys.memBytes() > 0)", "expectedOutput": "True" } },
-      "nextGC": { "params": [], "returnType": "Int", "description": "Returns current byte threshold for automatic GC.", "example": { "code": "import sys\nprint(sys.nextGC() > 0)", "expectedOutput": "True" } },
-      "modules": { "params": [], "returnType": "Array", "description": "Returns keys of all cached/loaded modules in the VM.", "example": { "code": "import sys\nprint(\"sys\" in sys.modules())", "expectedOutput": "True" } },
-      "globals": { "params": [], "returnType": "Array", "description": "Returns names currently bound in vm->globals.", "example": { "code": "import sys\nprint(\"print\" in sys.globals())", "expectedOutput": "True" } }
+      "argv": { "params": [], "returnType": "Array", "description": "Returns CLI script arguments supplied to the VM.", "example": { "code": "import lang\nprint(isArray(lang.argv()))", "expectedOutput": "True" } },
+      "executable": { "params": [], "returnType": "String", "description": "Returns path to the running Zera executable (empty string in WASM).", "example": { "code": "import lang\nprint(isString(lang.executable()))", "expectedOutput": "True" } },
+      "exit": { "params": [{ "name": "code", "type": "Int", "default": "0" }], "returnType": "Null", "description": "Terminates the process with exit status code.", "example": { "code": "import lang\ntry:\n    lang.exit(\"bad\")\ncatch e of TypeError:\n    print(e.type)\nend", "expectedOutput": "TypeError" } },
+      "scriptFile": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String | Null", "description": "Returns active script source name at call frame depth (0 = caller).", "example": { "code": "import lang\nprint(isString(lang.scriptFile()))", "expectedOutput": "True" } },
+      "scriptDir": { "params": [{ "name": "depth", "type": "Int", "default": "0" }], "returnType": "String", "description": "Returns directory of script at call frame depth (or \".\" for REPL/eval/wasm).", "example": { "code": "import lang\nprint(isString(lang.scriptDir()))", "expectedOutput": "True" } },
+      "callStackFiles": { "params": [], "returnType": "Array", "description": "Returns source filenames across the active call stack from innermost to outermost.", "example": { "code": "import lang\nprint(len(lang.callStackFiles()) >= 1)", "expectedOutput": "True" } },
+      "gc": { "params": [], "returnType": "Int", "description": "Triggers a full mark-sweep garbage collection cycle and returns bytes freed.", "example": { "code": "import lang\nprint(lang.gc() >= 0)", "expectedOutput": "True" } },
+      "memBytes": { "params": [], "returnType": "Int", "description": "Returns current tracked heap allocation size in bytes.", "example": { "code": "import lang\nprint(lang.memBytes() > 0)", "expectedOutput": "True" } },
+      "nextGC": { "params": [], "returnType": "Int", "description": "Returns current byte threshold for automatic GC.", "example": { "code": "import lang\nprint(lang.nextGC() > 0)", "expectedOutput": "True" } },
+      "modules": { "params": [], "returnType": "Array", "description": "Returns keys of all cached/loaded modules in the VM.", "example": { "code": "import lang\nprint(\"lang\" in lang.modules())", "expectedOutput": "True" } },
+      "globals": { "params": [], "returnType": "Array", "description": "Returns names currently bound in vm->globals.", "example": { "code": "import lang\nprint(\"print\" in lang.globals())", "expectedOutput": "True" } }
     }
   }
 }

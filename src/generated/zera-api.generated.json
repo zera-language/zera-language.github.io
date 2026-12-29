@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-28T21:38:04.580Z"
+    "generatedAt": "2026-12-28T23:00:44.591Z"
   },
   "keywords": [
     {
@@ -2974,7 +2974,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 59
+            "line": 108
           }
         },
         {
@@ -2988,7 +2988,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 65
+            "line": 114
           }
         },
         {
@@ -3002,7 +3002,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 71
+            "line": 120
           }
         },
         {
@@ -3022,7 +3022,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 87
+            "line": 136
           }
         },
         {
@@ -3041,7 +3041,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 231
+            "line": 301
           }
         },
         {
@@ -3060,7 +3060,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 232
+            "line": 302
           }
         },
         {
@@ -3079,7 +3079,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 233
+            "line": 303
           }
         },
         {
@@ -3098,7 +3098,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 234
+            "line": 304
           }
         },
         {
@@ -3117,7 +3117,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 235
+            "line": 305
           }
         },
         {
@@ -3136,7 +3136,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 236
+            "line": 306
           }
         },
         {
@@ -3155,7 +3155,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 237
+            "line": 307
           }
         },
         {
@@ -3174,7 +3174,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 149
+            "line": 198
           }
         },
         {
@@ -3198,7 +3198,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 128
+            "line": 177
           }
         },
         {
@@ -3242,7 +3242,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 177
+            "line": 226
           }
         },
         {
@@ -3267,7 +3267,7 @@
           },
           "cSource": {
             "file": "stdlib/datetime/datetime.c",
-            "line": 217
+            "line": 287
           }
         },
         {
@@ -3457,7 +3457,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 47
+            "line": 93
           }
         },
         {
@@ -3477,7 +3477,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 47
+            "line": 93
           }
         },
         {
@@ -3501,7 +3501,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 55
+            "line": 101
           }
         },
         {
@@ -3525,7 +3525,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 179
+            "line": 228
           }
         },
         {
@@ -3550,7 +3550,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 203
+            "line": 252
           }
         },
         {
@@ -3570,7 +3570,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 229
+            "line": 278
           }
         },
         {
@@ -3590,7 +3590,7 @@
           },
           "cSource": {
             "file": "stdlib/dir/dir.c",
-            "line": 348
+            "line": 398
           }
         }
       ],
@@ -3620,7 +3620,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 47
+            "line": 48
           }
         },
         {
@@ -3680,7 +3680,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 117
+            "line": 118
           }
         },
         {
@@ -3705,7 +3705,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 162
+            "line": 163
           }
         },
         {
@@ -3730,7 +3730,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 167
+            "line": 168
           }
         },
         {
@@ -3755,7 +3755,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 172
+            "line": 173
           }
         },
         {
@@ -3775,7 +3775,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 221
+            "line": 222
           }
         },
         {
@@ -3800,7 +3800,7 @@
           },
           "cSource": {
             "file": "stdlib/fs/fs.c",
-            "line": 242
+            "line": 243
           }
         },
         {
@@ -4242,6 +4242,239 @@
         }
       ],
       "constants": [],
+      "classes": []
+    },
+    {
+      "name": "lang",
+      "headerDesc": "lang - Runtime environment, CLI arguments, and VM/GC introspection.",
+      "initFile": "stdlib/lang/init.zera",
+      "cFile": "stdlib/lang/lang.c",
+      "functions": [
+        {
+          "name": "argv",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 12
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 27
+          }
+        },
+        {
+          "name": "executable",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 13
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 44
+          }
+        },
+        {
+          "name": "exit",
+          "params": [
+            {
+              "name": "code",
+              "isRest": false,
+              "defaultValue": "0"
+            }
+          ],
+          "kind": "zera-fn",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 15
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 59
+          }
+        },
+        {
+          "name": "scriptFile",
+          "params": [
+            {
+              "name": "depth",
+              "isRest": false,
+              "defaultValue": "0"
+            }
+          ],
+          "kind": "zera-fn",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 19
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 107
+          }
+        },
+        {
+          "name": "scriptDir",
+          "params": [
+            {
+              "name": "depth",
+              "isRest": false,
+              "defaultValue": "0"
+            }
+          ],
+          "kind": "zera-fn",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 26
+          },
+          "cSource": null
+        },
+        {
+          "name": "callStackFiles",
+          "params": [],
+          "kind": "zera-fn",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 37
+          },
+          "cSource": null
+        },
+        {
+          "name": "gc",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 49
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 70
+          }
+        },
+        {
+          "name": "memBytes",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 50
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 81
+          }
+        },
+        {
+          "name": "nextGC",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 51
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 88
+          }
+        },
+        {
+          "name": "modules",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 52
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 95
+          }
+        },
+        {
+          "name": "globals",
+          "params": [],
+          "arity": 0,
+          "kind": "native-reexport",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 53
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 101
+          }
+        }
+      ],
+      "constants": [
+        {
+          "name": "VERSION",
+          "valuePreview": "_lang.VERSION",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 6
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 134
+          }
+        },
+        {
+          "name": "VERSION_MAJOR",
+          "valuePreview": "_lang.VERSION_MAJOR",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 7
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 135
+          }
+        },
+        {
+          "name": "VERSION_MINOR",
+          "valuePreview": "_lang.VERSION_MINOR",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 8
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 136
+          }
+        },
+        {
+          "name": "VERSION_PATCH",
+          "valuePreview": "_lang.VERSION_PATCH",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 9
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 137
+          }
+        },
+        {
+          "name": "PLATFORM",
+          "valuePreview": "_lang.PLATFORM",
+          "source": {
+            "file": "stdlib/lang/init.zera",
+            "line": 10
+          },
+          "cSource": {
+            "file": "stdlib/lang/lang.c",
+            "line": 138
+          }
+        }
+      ],
       "classes": []
     },
     {
@@ -5139,7 +5372,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 24
+            "line": 25
           }
         },
         {
@@ -5159,7 +5392,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 39
+            "line": 36
           }
         },
         {
@@ -5173,7 +5406,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 70
+            "line": 77
           }
         },
         {
@@ -5197,7 +5430,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 100
+            "line": 111
           }
         },
         {
@@ -5222,7 +5455,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 113
+            "line": 125
           }
         },
         {
@@ -5242,7 +5475,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 135
+            "line": 158
           }
         },
         {
@@ -5256,7 +5489,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 155
+            "line": 185
           }
         },
         {
@@ -5270,7 +5503,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 166
+            "line": 196
           }
         },
         {
@@ -5284,7 +5517,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 182
+            "line": 212
           }
         },
         {
@@ -5298,7 +5531,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 210
+            "line": 246
           }
         },
         {
@@ -5318,7 +5551,7 @@
           },
           "cSource": {
             "file": "stdlib/os/os.c",
-            "line": 232
+            "line": 279
           }
         }
       ],
@@ -5348,7 +5581,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 172
+            "line": 173
           }
         },
         {
@@ -5368,7 +5601,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 251
+            "line": 252
           }
         },
         {
@@ -5388,7 +5621,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 261
+            "line": 262
           }
         },
         {
@@ -5408,7 +5641,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 311
+            "line": 312
           }
         },
         {
@@ -5428,7 +5661,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 327
+            "line": 328
           }
         },
         {
@@ -5448,7 +5681,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 275
+            "line": 276
           }
         },
         {
@@ -5468,7 +5701,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 339
+            "line": 340
           }
         },
         {
@@ -5488,7 +5721,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 164
+            "line": 165
           }
         },
         {
@@ -5508,7 +5741,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 156
+            "line": 157
           }
         },
         {
@@ -5528,7 +5761,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 369
+            "line": 370
           }
         }
       ],
@@ -5542,7 +5775,7 @@
           },
           "cSource": {
             "file": "stdlib/path/path.c",
-            "line": 412
+            "line": 409
           }
         }
       ],
@@ -5728,239 +5961,6 @@
         }
       ],
       "constants": [],
-      "classes": []
-    },
-    {
-      "name": "sys",
-      "headerDesc": "sys - Runtime environment, CLI arguments, and VM/GC introspection.",
-      "initFile": "stdlib/sys/init.zera",
-      "cFile": "stdlib/sys/sys.c",
-      "functions": [
-        {
-          "name": "argv",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 26
-          }
-        },
-        {
-          "name": "executable",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 43
-          }
-        },
-        {
-          "name": "exit",
-          "params": [
-            {
-              "name": "code",
-              "isRest": false,
-              "defaultValue": "0"
-            }
-          ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 68
-          }
-        },
-        {
-          "name": "scriptFile",
-          "params": [
-            {
-              "name": "depth",
-              "isRest": false,
-              "defaultValue": "0"
-            }
-          ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 19
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 116
-          }
-        },
-        {
-          "name": "scriptDir",
-          "params": [
-            {
-              "name": "depth",
-              "isRest": false,
-              "defaultValue": "0"
-            }
-          ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 26
-          },
-          "cSource": null
-        },
-        {
-          "name": "callStackFiles",
-          "params": [],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 37
-          },
-          "cSource": null
-        },
-        {
-          "name": "gc",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 49
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 79
-          }
-        },
-        {
-          "name": "memBytes",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 50
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 90
-          }
-        },
-        {
-          "name": "nextGC",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 51
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 97
-          }
-        },
-        {
-          "name": "modules",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 52
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 104
-          }
-        },
-        {
-          "name": "globals",
-          "params": [],
-          "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 53
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 110
-          }
-        }
-      ],
-      "constants": [
-        {
-          "name": "VERSION",
-          "valuePreview": "_sys.VERSION",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 143
-          }
-        },
-        {
-          "name": "VERSION_MAJOR",
-          "valuePreview": "_sys.VERSION_MAJOR",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 144
-          }
-        },
-        {
-          "name": "VERSION_MINOR",
-          "valuePreview": "_sys.VERSION_MINOR",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 145
-          }
-        },
-        {
-          "name": "VERSION_PATCH",
-          "valuePreview": "_sys.VERSION_PATCH",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 146
-          }
-        },
-        {
-          "name": "PLATFORM",
-          "valuePreview": "_sys.PLATFORM",
-          "source": {
-            "file": "stdlib/sys/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/sys/sys.c",
-            "line": 147
-          }
-        }
-      ],
       "classes": []
     }
   ]
