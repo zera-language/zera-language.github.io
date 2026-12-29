@@ -91,6 +91,7 @@ const staticRoutes = [
   '/docs/embedding/vm-and-execution',
   '/docs/embedding/values-and-collections',
   '/docs/embedding/modules-gc-and-errors',
+  '/docs/embedding/dynamic-libraries',
   '/docs/embedding/native-plugins-and-packages',
   '/docs/embedding/c-api-reference',
   '/stdlib',

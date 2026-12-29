@@ -16,7 +16,7 @@ export interface DocTableBlock {
 export interface DocCodeBlock {
   type: 'code';
   title?: string;
-  language?: 'zera' | 'c' | 'bash' | 'text';
+  language?: 'zera' | 'c' | 'cpp' | 'bash' | 'json' | 'text';
   code: string;
   runnable?: boolean;
 }

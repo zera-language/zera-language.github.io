@@ -50,6 +50,7 @@
   <url><loc>https://zera-language.github.io/docs/embedding/vm-and-execution</loc></url>
   <url><loc>https://zera-language.github.io/docs/embedding/values-and-collections</loc></url>
   <url><loc>https://zera-language.github.io/docs/embedding/modules-gc-and-errors</loc></url>
+  <url><loc>https://zera-language.github.io/docs/embedding/dynamic-libraries</loc></url>
   <url><loc>https://zera-language.github.io/docs/embedding/native-plugins-and-packages</loc></url>
   <url><loc>https://zera-language.github.io/docs/embedding/c-api-reference</loc></url>
   <url><loc>https://zera-language.github.io/stdlib</loc></url>

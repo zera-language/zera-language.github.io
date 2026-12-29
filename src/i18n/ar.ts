@@ -41,7 +41,7 @@ export const ar: Translations = {
       guide: 'دليل اللغة',
       builtins: 'الدوال المدمجة والتوابع',
       reference: 'مرجع اللغة',
-      embedding: 'التضمين في C وC++',
+      embedding: 'التضمين والمكتبات الأصلية',
     },
   },
   runner: {

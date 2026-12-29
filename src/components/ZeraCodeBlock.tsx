@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Play, RotateCcw, Copy, Check, Terminal } from 'lucide-react';
-import { tokenizeZeraLine } from '../lib/zeraHighlight';
+import { tokenizeCode } from '../lib/zeraHighlight';
 import { zeraWasm, type WasmExecResult } from '../lib/wasmRunner';
 import { useAppContext } from '../i18n/I18nContext';
 
 interface ZeraCodeBlockProps {
   code: string;
   fileName?: string;
-  language?: 'zera' | 'c' | 'bash' | 'text';
+  language?: 'zera' | 'c' | 'cpp' | 'bash' | 'json' | 'text';
   runnable?: boolean;
   lineNumbers?: boolean;
 }
@@ -24,7 +24,7 @@ export function ZeraCodeBlock({
   const [running, setRunning] = useState(false);
   const [execResult, setExecResult] = useState<WasmExecResult | null>(null);
 
-  const lines = code.replace(/\r\n/g, '\n').split('\n');
+  const tokenizedLines = useMemo(() => tokenizeCode(code, language), [code, language]);
 
   async function handleCopy() {
     try {
@@ -83,12 +83,12 @@ export function ZeraCodeBlock({
 
       <pre className="code-pre">
         <code>
-          {lines.map((line, idx) => (
+          {tokenizedLines.map((lineTokens, idx) => (
             <div className="code-line" key={idx}>
               {lineNumbers && <span className="code-ln">{idx + 1}</span>}
               <span>
-                {language === 'zera'
-                  ? tokenizeZeraLine(line).map((tok, tIdx) =>
+                {lineTokens.length > 0 && !(lineTokens.length === 1 && lineTokens[0].text === '')
+                  ? lineTokens.map((tok, tIdx) =>
                       tok.cls ? (
                         <span
                           key={tIdx}
@@ -104,7 +104,7 @@ export function ZeraCodeBlock({
                         <span key={tIdx}>{tok.text}</span>
                       )
                     )
-                  : line || ' '}
+                  : ' '}
               </span>
             </div>
           ))}

@@ -509,21 +509,31 @@ export const guidePages: DocPage[] = [
   {
     slug: 'guide/modules',
     category: 'guide',
-    title: 'Modules & Packages',
-    summary: 'Module caching, isolated exports/consts, bare module lookup order, and native plugins.',
+    title: 'Modules, Libraries & Packages',
+    summary: 'Module caching, isolated scopes, lookup order for stdlib/packages, and loading dynamic C libraries.',
     sources: [{ file: 'src/vm/zera_module.c', line: 1 }],
     sections: [
       {
         id: 'module-resolution',
-        title: 'Resolution & Isolation',
+        title: 'Resolution Order & Scope Isolation',
         blocks: [
           {
             type: 'p',
-            text: 'Each module runs once upon first import, caches its zeraObjModule in vm->modules by canonical path or bare name, and keeps its own exports and consts tables isolated from callers. Circular imports throw ImportError.',
+            text: 'Each module executes once upon first import, caches its zeraObjModule in vm->modules by canonical path or bare name, and keeps its exports and consts tables isolated from callers. Circular imports are detected via importStack and throw ImportError.',
+          },
+          {
+            type: 'table',
+            headers: ['Import Style', 'Resolution Order & Behavior'],
+            rows: [
+              ['Bare name (`import math` / `import raylib`)', '1) Built-in stdlib (`ZERA_STDLIB_PATH` / `stdlib/<name>/init.zera`), 2) Local `./zera_packages/<name>` (walking up parent directories), 3) Global `ZERA_PACKAGES_PATH` / `<exe>/packages/<name>`. Supports both `init.zera` and compiled shared plugins.'],
+              ['Relative file with `.zera` (`import "./utils.zera"`)', 'Resolves relative to the importing script directory (or CWD in REPL/eval) and runs the Zera module once.'],
+              ['Relative file without extension (`import "./mymath"`)', 'Checks `./mymath.zera` first; if not found, automatically checks `./mymath.dll` (Windows), `./mymath.so` (Linux), or `./mymath.dylib` (macOS) and invokes `zera_plugin_init`.'],
+              ['Explicit shared library (`import "./mymath.dll"`)', 'Loads the native shared library directly via LoadLibraryExW / dlopen and exports symbols registered by `zera_plugin_init`.'],
+            ],
           },
           {
             type: 'p',
-            text: 'Bare imports (import name) resolve in order: pre-registered C modules (including stdlib _* modules), stdlib/<name>/init.zera, ./zera_packages/<name>, and packages/<name> (configured or relative to executable). Names starting with "_" are skipped by from mod import *.',
+            text: 'Names beginning with `_` (such as internal native bindings `_math` or private helpers `_state`) are skipped automatically by `from mod import *`.',
           },
         ],
       },
@@ -533,7 +543,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/imports',
     category: 'guide',
     title: 'Imports',
-    summary: 'Syntax forms for import, from ... import, aliases, braced lists, and wildcard imports.',
+    summary: 'Syntax forms for stdlib modules, local files, dynamic libraries, aliases, and selective bindings.',
     sources: [{ file: 'src/compiler/zera_parser.c', line: 1475 }],
     sections: [
       {
@@ -545,6 +555,12 @@ export const guidePages: DocPage[] = [
             title: 'imports.zera',
             code: 'import math\nimport random as rng\nfrom path import join, baseName\nfrom json import { encode, decode } as { toJson, fromJson }\n\nprint(math.gcd(12, 8), baseName("/a/b.zera"), toJson([1, 2]))',
             runnable: true,
+          },
+          {
+            type: 'code',
+            title: 'file_and_plugin_imports.zera',
+            language: 'zera',
+            code: '# Local Zera files\nimport "./helpers.zera" as helpers\nfrom "../shared/config" import VERSION\n\n# Compiled native dynamic libraries (.dll / .so / .dylib)\nimport "./mymath" as mathlib\nimport "./_native.dll" as raw_plugin',
           },
         ],
       },

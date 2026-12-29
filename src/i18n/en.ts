@@ -41,7 +41,7 @@ export const en: Translations = {
       guide: 'Language Guide',
       builtins: 'Builtins & Methods',
       reference: 'Language Reference',
-      embedding: 'Embedding (C / C++)',
+      embedding: 'Embedding & Native Plugins',
     },
   },
   runner: {

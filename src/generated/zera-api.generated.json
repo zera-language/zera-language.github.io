@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-28T23:00:44.591Z"
+    "generatedAt": "2026-12-29T15:26:09.262Z"
   },
   "keywords": [
     {
@@ -587,7 +587,7 @@
         "signature": "static inline double zera_valueToNum(zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 113
+          "line": 127
         }
       },
       {
@@ -595,7 +595,7 @@
         "signature": "static inline int64_t zera_valueToInt(zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 119
+          "line": 133
         }
       },
       {
@@ -603,7 +603,7 @@
         "signature": "static inline zeraValue zera_numToValue(double num)",
         "source": {
           "file": "include/zera.h",
-          "line": 124
+          "line": 138
         }
       },
       {
@@ -611,7 +611,7 @@
         "signature": "static inline bool zera_isObjType(zeraValue value, zeraObjType type)",
         "source": {
           "file": "include/zera.h",
-          "line": 178
+          "line": 192
         }
       },
       {
@@ -619,7 +619,7 @@
         "signature": "static inline zeraValue zera_valNull(void)",
         "source": {
           "file": "include/zera.h",
-          "line": 218
+          "line": 241
         }
       },
       {
@@ -627,7 +627,7 @@
         "signature": "static inline zeraValue zera_valBool(bool b)",
         "source": {
           "file": "include/zera.h",
-          "line": 219
+          "line": 242
         }
       },
       {
@@ -635,7 +635,7 @@
         "signature": "static inline zeraValue zera_valFloat(double f)",
         "source": {
           "file": "include/zera.h",
-          "line": 220
+          "line": 243
         }
       },
       {
@@ -643,7 +643,7 @@
         "signature": "static inline zeraValue zera_valNumber(double n)",
         "source": {
           "file": "include/zera.h",
-          "line": 221
+          "line": 244
         }
       },
       {
@@ -651,7 +651,7 @@
         "signature": "static inline bool zera_isNull(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 223
+          "line": 246
         }
       },
       {
@@ -659,7 +659,7 @@
         "signature": "static inline bool zera_isBool(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 224
+          "line": 247
         }
       },
       {
@@ -667,7 +667,7 @@
         "signature": "static inline bool zera_isInt(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 225
+          "line": 248
         }
       },
       {
@@ -675,7 +675,7 @@
         "signature": "static inline bool zera_isFloat(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 226
+          "line": 249
         }
       },
       {
@@ -683,7 +683,7 @@
         "signature": "static inline bool zera_isNumber(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 227
+          "line": 250
         }
       },
       {
@@ -691,7 +691,7 @@
         "signature": "static inline bool zera_isString(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 230
+          "line": 253
         }
       },
       {
@@ -699,7 +699,7 @@
         "signature": "static inline bool zera_isArray(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 231
+          "line": 254
         }
       },
       {
@@ -707,7 +707,7 @@
         "signature": "static inline bool zera_isMap(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 232
+          "line": 255
         }
       },
       {
@@ -715,7 +715,7 @@
         "signature": "static inline bool zera_isRange(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 233
+          "line": 256
         }
       },
       {
@@ -723,7 +723,7 @@
         "signature": "static inline bool zera_isModule(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 234
+          "line": 257
         }
       },
       {
@@ -731,7 +731,7 @@
         "signature": "static inline bool zera_asBool(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 236
+          "line": 259
         }
       },
       {
@@ -739,7 +739,7 @@
         "signature": "static inline double zera_asFloat(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 237
+          "line": 260
         }
       },
       {
@@ -747,7 +747,7 @@
         "signature": "ZERA_API zeraValue zera_valInt(zeraVM* vm, int64_t i64)",
         "source": {
           "file": "include/zera.h",
-          "line": 241
+          "line": 268
         }
       },
       {
@@ -755,7 +755,7 @@
         "signature": "ZERA_API zeraValue zera_valString(zeraVM* vm, const char* s, int len)",
         "source": {
           "file": "include/zera.h",
-          "line": 242
+          "line": 269
         }
       },
       {
@@ -763,7 +763,7 @@
         "signature": "ZERA_API zeraValue zera_valCString(zeraVM* vm, const char* s)",
         "source": {
           "file": "include/zera.h",
-          "line": 243
+          "line": 270
         }
       },
       {
@@ -771,7 +771,7 @@
         "signature": "ZERA_API zeraValue zera_valHandle(zeraVM* vm, void* data, const char* tag, zeraFinalizerFn fn)",
         "source": {
           "file": "include/zera.h",
-          "line": 244
+          "line": 271
         }
       },
       {
@@ -779,7 +779,7 @@
         "signature": "ZERA_API zeraValue zera_valBigInt(zeraVM* vm, int64_t i64)",
         "source": {
           "file": "include/zera.h",
-          "line": 245
+          "line": 272
         }
       },
       {
@@ -787,7 +787,7 @@
         "signature": "ZERA_API zeraValue zera_valArray(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 246
+          "line": 273
         }
       },
       {
@@ -795,7 +795,7 @@
         "signature": "ZERA_API zeraValue zera_valMap(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 247
+          "line": 274
         }
       },
       {
@@ -803,7 +803,7 @@
         "signature": "ZERA_API zeraValue zera_valIntRange(zeraVM* vm, int64_t start, int64_t end, bool inclusive)",
         "source": {
           "file": "include/zera.h",
-          "line": 248
+          "line": 275
         }
       },
       {
@@ -811,7 +811,7 @@
         "signature": "ZERA_API zeraValue zera_valFloatRange(zeraVM* vm, double start, double end, bool inclusive)",
         "source": {
           "file": "include/zera.h",
-          "line": 249
+          "line": 276
         }
       },
       {
@@ -819,7 +819,7 @@
         "signature": "ZERA_API bool zera_isHandle(zeraValue v, const char* tag)",
         "source": {
           "file": "include/zera.h",
-          "line": 250
+          "line": 277
         }
       },
       {
@@ -827,7 +827,7 @@
         "signature": "ZERA_API bool zera_tryAsInt(zeraValue v, int64_t* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 251
+          "line": 278
         }
       },
       {
@@ -835,7 +835,7 @@
         "signature": "ZERA_API int64_t zera_asInt(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 252
+          "line": 279
         }
       },
       {
@@ -843,7 +843,7 @@
         "signature": "ZERA_API double zera_asNumber(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 253
+          "line": 280
         }
       },
       {
@@ -851,7 +851,7 @@
         "signature": "ZERA_API const char* zera_asCString(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 254
+          "line": 281
         }
       },
       {
@@ -859,7 +859,7 @@
         "signature": "ZERA_API void* zera_asHandleData(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 255
+          "line": 282
         }
       },
       {
@@ -867,7 +867,7 @@
         "signature": "ZERA_API void zera_closeHandleValue(zeraVM* vm, zeraValue handle)",
         "source": {
           "file": "include/zera.h",
-          "line": 256
+          "line": 283
         }
       },
       {
@@ -875,7 +875,7 @@
         "signature": "ZERA_API int zera_stringLength(zeraValue str)",
         "source": {
           "file": "include/zera.h",
-          "line": 257
+          "line": 284
         }
       },
       {
@@ -883,7 +883,7 @@
         "signature": "ZERA_API int zera_stringUtf8Length(zeraValue str)",
         "source": {
           "file": "include/zera.h",
-          "line": 258
+          "line": 285
         }
       },
       {
@@ -891,7 +891,7 @@
         "signature": "ZERA_API bool zera_stringEquals(zeraValue a, zeraValue b)",
         "source": {
           "file": "include/zera.h",
-          "line": 259
+          "line": 286
         }
       },
       {
@@ -899,7 +899,7 @@
         "signature": "ZERA_API zeraValue zera_stringConcat(zeraVM* vm, zeraValue a, zeraValue b)",
         "source": {
           "file": "include/zera.h",
-          "line": 260
+          "line": 287
         }
       },
       {
@@ -907,7 +907,7 @@
         "signature": "ZERA_API int zera_arrayLength(zeraValue array)",
         "source": {
           "file": "include/zera.h",
-          "line": 261
+          "line": 288
         }
       },
       {
@@ -915,7 +915,7 @@
         "signature": "ZERA_API zeraValue zera_arrayGet(zeraValue array, int index)",
         "source": {
           "file": "include/zera.h",
-          "line": 262
+          "line": 289
         }
       },
       {
@@ -923,7 +923,7 @@
         "signature": "ZERA_API bool zera_arrayAppend(zeraVM* vm, zeraValue array, zeraValue val)",
         "source": {
           "file": "include/zera.h",
-          "line": 263
+          "line": 290
         }
       },
       {
@@ -931,7 +931,7 @@
         "signature": "ZERA_API bool zera_arrayPop(zeraValue array, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 264
+          "line": 291
         }
       },
       {
@@ -939,7 +939,7 @@
         "signature": "ZERA_API bool zera_arrayClear(zeraValue array)",
         "source": {
           "file": "include/zera.h",
-          "line": 265
+          "line": 292
         }
       },
       {
@@ -947,7 +947,7 @@
         "signature": "ZERA_API int64_t zera_rangeLength(zeraValue range)",
         "source": {
           "file": "include/zera.h",
-          "line": 266
+          "line": 293
         }
       },
       {
@@ -955,7 +955,7 @@
         "signature": "ZERA_API zeraValue zera_rangeToArray(zeraVM* vm, zeraValue range)",
         "source": {
           "file": "include/zera.h",
-          "line": 267
+          "line": 294
         }
       },
       {
@@ -963,7 +963,7 @@
         "signature": "ZERA_API zeraVM* zera_newVM(void)",
         "source": {
           "file": "include/zera.h",
-          "line": 270
+          "line": 301
         }
       },
       {
@@ -971,7 +971,7 @@
         "signature": "ZERA_API void zera_freeVM(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 271
+          "line": 302
         }
       },
       {
@@ -979,7 +979,7 @@
         "signature": "ZERA_API zeraResult zera_interpret(zeraVM* vm, const char* sourceName, const char* source)",
         "source": {
           "file": "include/zera.h",
-          "line": 272
+          "line": 303
         }
       },
       {
@@ -987,7 +987,7 @@
         "signature": "ZERA_API zeraResult zera_interpretFile(zeraVM* vm, const char* path)",
         "source": {
           "file": "include/zera.h",
-          "line": 273
+          "line": 304
         }
       },
       {
@@ -995,7 +995,7 @@
         "signature": "ZERA_API bool zera_callGlobal(zeraVM* vm, const char* name, int argCount, zeraValue* args, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 274
+          "line": 305
         }
       },
       {
@@ -1003,7 +1003,7 @@
         "signature": "ZERA_API bool zera_callFromC(zeraVM* vm, zeraValue callee, int argCount, zeraValue* args, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 276
+          "line": 307
         }
       },
       {
@@ -1011,7 +1011,7 @@
         "signature": "ZERA_API void zera_push(zeraVM* vm, zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 278
+          "line": 309
         }
       },
       {
@@ -1019,7 +1019,7 @@
         "signature": "ZERA_API zeraValue zera_pop(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 279
+          "line": 310
         }
       },
       {
@@ -1027,7 +1027,7 @@
         "signature": "ZERA_API void zera_defineBuiltin(zeraVM* vm, const char* name, int arity, zeraBuiltinFn function)",
         "source": {
           "file": "include/zera.h",
-          "line": 280
+          "line": 311
         }
       },
       {
@@ -1035,7 +1035,7 @@
         "signature": "ZERA_API void zera_setGlobal(zeraVM* vm, const char* name, zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 281
+          "line": 312
         }
       },
       {
@@ -1043,7 +1043,7 @@
         "signature": "ZERA_API bool zera_getGlobal(zeraVM* vm, const char* name, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 282
+          "line": 313
         }
       },
       {
@@ -1051,7 +1051,7 @@
         "signature": "ZERA_API bool zera_raiseError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)",
         "source": {
           "file": "include/zera.h",
-          "line": 283
+          "line": 314
         }
       },
       {
@@ -1059,7 +1059,7 @@
         "signature": "ZERA_API const char* zera_version(void)",
         "source": {
           "file": "include/zera.h",
-          "line": 284
+          "line": 315
         }
       },
       {
@@ -1067,7 +1067,7 @@
         "signature": "ZERA_API void zera_setDebugFlags(zeraVM* vm, bool printCode, bool trace, bool stressGC, bool logGC)",
         "source": {
           "file": "include/zera.h",
-          "line": 285
+          "line": 316
         }
       },
       {
@@ -1075,7 +1075,7 @@
         "signature": "ZERA_API void zera_setArgs(zeraVM* vm, int argc, const char* const* argv)",
         "source": {
           "file": "include/zera.h",
-          "line": 286
+          "line": 317
         }
       },
       {
@@ -1083,7 +1083,7 @@
         "signature": "ZERA_API zeraObjModule* zera_registerCModule(zeraVM* vm, const char* name, const zeraModuleEntry* entries, int count)",
         "source": {
           "file": "include/zera.h",
-          "line": 289
+          "line": 322
         }
       },
       {
@@ -1091,7 +1091,7 @@
         "signature": "ZERA_API void zera_registerStdModules(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 291
+          "line": 324
         }
       },
       {
@@ -1099,7 +1099,7 @@
         "signature": "ZERA_API bool zera_moduleExportFn(zeraVM* vm, zeraObjModule* mod, const char* name, zeraBuiltinFn fn, int arity)",
         "source": {
           "file": "include/zera.h",
-          "line": 292
+          "line": 325
         }
       },
       {
@@ -1107,7 +1107,7 @@
         "signature": "ZERA_API bool zera_moduleExportVal(zeraVM* vm, zeraObjModule* mod, const char* name, zeraValue val)",
         "source": {
           "file": "include/zera.h",
-          "line": 294
+          "line": 327
         }
       },
       {
@@ -1115,7 +1115,7 @@
         "signature": "ZERA_API bool zera_moduleExportEntries(zeraVM* vm, zeraObjModule* mod, const zeraModuleEntry* entries, int count)",
         "source": {
           "file": "include/zera.h",
-          "line": 295
+          "line": 328
         }
       },
       {
@@ -1123,7 +1123,7 @@
         "signature": "ZERA_API bool zera_isCallable(zeraValue v)",
         "source": {
           "file": "include/zera.h",
-          "line": 299
+          "line": 333
         }
       },
       {
@@ -1131,7 +1131,7 @@
         "signature": "ZERA_API bool zera_mapSetStr(zeraVM* vm, zeraValue map, const char* key, zeraValue val)",
         "source": {
           "file": "include/zera.h",
-          "line": 300
+          "line": 334
         }
       },
       {
@@ -1139,7 +1139,7 @@
         "signature": "ZERA_API bool zera_mapGetStr(zeraValue map, const char* key, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 301
+          "line": 335
         }
       },
       {
@@ -1147,7 +1147,7 @@
         "signature": "ZERA_API bool zera_mapSetVal(zeraVM* vm, zeraValue map, zeraValue key, zeraValue val)",
         "source": {
           "file": "include/zera.h",
-          "line": 303
+          "line": 337
         }
       },
       {
@@ -1155,7 +1155,7 @@
         "signature": "ZERA_API bool zera_mapGetVal(zeraValue map, zeraValue key, zeraValue* out)",
         "source": {
           "file": "include/zera.h",
-          "line": 304
+          "line": 338
         }
       },
       {
@@ -1163,7 +1163,7 @@
         "signature": "ZERA_API bool zera_mapHasVal(zeraValue map, zeraValue key)",
         "source": {
           "file": "include/zera.h",
-          "line": 305
+          "line": 339
         }
       },
       {
@@ -1171,7 +1171,7 @@
         "signature": "ZERA_API bool zera_mapDeleteVal(zeraValue map, zeraValue key)",
         "source": {
           "file": "include/zera.h",
-          "line": 306
+          "line": 340
         }
       },
       {
@@ -1179,7 +1179,7 @@
         "signature": "ZERA_API bool zera_mapClearVal(zeraValue map)",
         "source": {
           "file": "include/zera.h",
-          "line": 307
+          "line": 341
         }
       },
       {
@@ -1187,7 +1187,7 @@
         "signature": "ZERA_API int zera_pinValue(zeraVM* vm, zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 308
+          "line": 342
         }
       },
       {
@@ -1195,7 +1195,7 @@
         "signature": "ZERA_API void zera_unpinValue(zeraVM* vm, int refId)",
         "source": {
           "file": "include/zera.h",
-          "line": 309
+          "line": 343
         }
       },
       {
@@ -1203,7 +1203,7 @@
         "signature": "ZERA_API zeraValue zera_getPinnedValue(zeraVM* vm, int refId)",
         "source": {
           "file": "include/zera.h",
-          "line": 310
+          "line": 344
         }
       },
       {
@@ -1211,7 +1211,7 @@
         "signature": "ZERA_API void zera_setStdlibDir(zeraVM* vm, const char* dir)",
         "source": {
           "file": "include/zera.h",
-          "line": 314
+          "line": 350
         }
       },
       {
@@ -1219,7 +1219,7 @@
         "signature": "ZERA_API void zera_setPackagesDir(zeraVM* vm, const char* dir)",
         "source": {
           "file": "include/zera.h",
-          "line": 315
+          "line": 351
         }
       },
       {
@@ -1227,7 +1227,7 @@
         "signature": "ZERA_API char* zera_readFileBytes(const char* path, char* errBuf, size_t errCap)",
         "source": {
           "file": "include/zera.h",
-          "line": 316
+          "line": 352
         }
       },
       {
@@ -1235,7 +1235,7 @@
         "signature": "ZERA_API void zera_freeFileBytes(char* buffer)",
         "source": {
           "file": "include/zera.h",
-          "line": 317
+          "line": 353
         }
       },
       {
@@ -1243,7 +1243,7 @@
         "signature": "ZERA_API void zera_collectGarbage(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 318
+          "line": 354
         }
       },
       {
@@ -1251,7 +1251,7 @@
         "signature": "ZERA_API void zera_printValue(zeraValue value)",
         "source": {
           "file": "include/zera.h",
-          "line": 319
+          "line": 355
         }
       },
       {
@@ -1259,7 +1259,7 @@
         "signature": "ZERA_API void zera_repl(zeraVM* vm)",
         "source": {
           "file": "include/zera.h",
-          "line": 320
+          "line": 356
         }
       }
     ]

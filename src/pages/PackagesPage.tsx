@@ -652,7 +652,7 @@ export function PackagesPage() {
                 </summary>
                 <div style={{ marginTop: '12px' }}>
                   <ZeraCodeBlock
-                    language="text"
+                    language="json"
                     fileName="zpm.json"
                     code={JSON.stringify(
                       {
