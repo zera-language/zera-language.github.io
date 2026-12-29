@@ -15,7 +15,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-29T15:26:09.262Z"
+    "generatedAt": "2026-12-29T17:07:29.698Z"
   },
   "keywords": [
     {
@@ -1047,8 +1047,8 @@
         }
       },
       {
-        "name": "zera_raiseError",
-        "signature": "ZERA_API bool zera_raiseError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)",
+        "name": "zera_throwError",
+        "signature": "ZERA_API bool zera_throwError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)",
         "source": {
           "file": "include/zera.h",
           "line": 314

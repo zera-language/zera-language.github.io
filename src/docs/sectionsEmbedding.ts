@@ -341,11 +341,11 @@ zera_pop(vm);`,
 static bool host_div(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
     (void)argc;
     if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "div() expects two numbers.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "div() expects two numbers.");
     }
     double denom = zera_asNumber(args[1]);
     if (denom == 0.0) {
-        return zera_raiseError(vm, ZERA_ERR_ZERO_DIVISION, "Division by zero.");
+        return zera_throwError(vm, ZERA_ERR_ZERO_DIVISION, "Division by zero.");
     }
     *out = zera_valFloat(zera_asNumber(args[0]) / denom);
     return true;
@@ -407,11 +407,11 @@ zera_unpinValue(vm, pinId);`,
       },
       {
         id: 'error-kinds-table',
-        title: 'Step 3 — Raising Typed Zera Exceptions (`zera_raiseError`)',
+        title: 'Step 3 — Raising Typed Zera Exceptions (`zera_throwError`)',
         blocks: [
           {
             type: 'p',
-            text: '`zera_raiseError(vm, kind, fmt, ...)` constructs a real Zera exception with stack trace and always returns `false`, allowing native functions to exit cleanly with `return zera_raiseError(...);`.',
+            text: '`zera_throwError(vm, kind, fmt, ...)` constructs a real Zera exception with stack trace and always returns `false`, allowing native functions to exit cleanly with `return zera_throwError(...);`.',
           },
           {
             type: 'table',
@@ -462,7 +462,7 @@ zera_unpinValue(vm, pinId);`,
 static bool native_add(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
     (void)argc;
     if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "add() expects two numbers.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "add() expects two numbers.");
     }
     if (zera_isFloat(args[0]) || zera_isFloat(args[1])) {
         *out = zera_valFloat(zera_asNumber(args[0]) + zera_asNumber(args[1]));
@@ -502,7 +502,7 @@ ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
 static bool cpp_mul(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
     (void)argc;
     if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "mul() expects two numbers.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "mul() expects two numbers.");
     }
     *out = zera_valFloat(zera_asNumber(args[0]) * zera_asNumber(args[1]));
     return true;
@@ -609,11 +609,11 @@ static bool pkg_newCounter(zeraVM* vm, int argCount, zeraValue* args, zeraValue*
     (void)argCount;
     int64_t initial = 0;
     if (!zera_tryAsInt(args[0], &initial)) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "Counter initial value must be an Int.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Counter initial value must be an Int.");
     }
     CounterState* st = (CounterState*)malloc(sizeof(CounterState));
     if (st == NULL) {
-        return zera_raiseError(vm, ZERA_ERR_RUNTIME, "Out of memory allocating Counter.");
+        return zera_throwError(vm, ZERA_ERR_RUNTIME, "Out of memory allocating Counter.");
     }
     st->value = initial;
     *out = zera_valHandle(vm, st, "Counter", counter_free);
@@ -623,15 +623,15 @@ static bool pkg_newCounter(zeraVM* vm, int argCount, zeraValue* args, zeraValue*
 static bool pkg_add(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out) {
     (void)argCount;
     if (!zera_isHandle(args[0], "Counter")) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "Expected a Counter handle.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Expected a Counter handle.");
     }
     int64_t delta = 0;
     if (!zera_tryAsInt(args[1], &delta)) {
-        return zera_raiseError(vm, ZERA_ERR_TYPE, "Delta must be an Int.");
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Delta must be an Int.");
     }
     CounterState* st = (CounterState*)zera_asHandleData(args[0]);
     if (st == NULL) {
-        return zera_raiseError(vm, ZERA_ERR_VALUE, "Counter handle is closed.");
+        return zera_throwError(vm, ZERA_ERR_VALUE, "Counter handle is closed.");
     }
     st->value += delta;
     *out = zera_valInt(vm, st->value);
