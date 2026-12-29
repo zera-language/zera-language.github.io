@@ -131,7 +131,7 @@ end
 
 ## Running Programs & CLI (https://zera-language.github.io/docs/intro/running-programs)
 
-Command-line flags, exit codes, inline evaluation, disassembly, and REPL mode.
+Command-line flags, exit codes, syntax checking, JSON diagnostics, inline evaluation, and REPL mode.
 
 ### CLI Options
 
@@ -139,12 +139,14 @@ Command-line flags, exit codes, inline evaluation, disassembly, and REPL mode.
 Usage: zera [options] [script.zera [args...]]
 
 Options:
-  -e, --eval code  Evaluate inline Zera source code and exit
-  -d, --dis        Disassemble compiled bytecode chunks
-  -trace, --trace  Trace VM stack and instructions during execution
-  -gc, --gc        Enable stress GC and GC telemetry logging
-  -v, --version    Show Zera version and exit
-  -h, --help       Show this help message and exit
+  -c, --check           Parse without executing (syntax check)
+  --json                Emit structured JSON diagnostics array to stdout
+  -e, --eval code       Evaluate inline Zera source code and exit
+  -d, --dis             Disassemble compiled bytecode chunks
+  -trace, --trace       Trace VM stack and instructions during execution
+  -gc, --gc             Enable stress GC and GC telemetry logging
+  -v, --version         Show Zera version and exit
+  -h, --help            Show this help message and exit
 ```
 
 ### Exit Codes
@@ -156,6 +158,38 @@ Options:
 | 65 | Lexical, syntax, or compile-time semantic error | ZERA_COMPILE_ERROR |
 | 70 | Uncaught runtime exception or file read error | ZERA_RUNTIME_ERROR |
 
+## Editor Extensions (VS Code & Antigravity) (https://zera-language.github.io/docs/intro/editors)
+
+Official editor integration for .zera files with syntax highlighting, snippets, runner, and live parser diagnostics.
+
+### Included Features (v1.1.0)
+
+The official zera-language extension (github.com/zera-language/editors) supports both Visual Studio Code and Antigravity IDE.
+
+- Full TextMate grammar covering async/await, arrow lambdas (=>), ranges (../...), raw/interpolated strings, nested #* ... *# comments, all built-ins, exception classes, and all 12 stdlib modules.
+- Automatic bracket closing, indentation rules, and block folding for : ... end, do ... while, and public/protected/private async methods.
+- Live parser diagnostics powered by `zera --check --json <file>` while typing (with debouncing and automatic cancellation of stale checks).
+- Built-in snippets (`fn`, `afn`, `lam`, `class`, `if`, `ife`, `for`, `while`, `do`, `match`, `try`) plus `Zera: Run Current File` and `Zera: Check Current File` commands.
+
+### Installation
+
+```bash
+git clone https://github.com/zera-language/editors.git
+cd editors/vscode
+
+# Install packaged extension into VS Code or Antigravity IDE
+code --install-extension zera-language-1.1.0.vsix --force
+antigravity-ide --install-extension zera-language-1.1.0.vsix --force
+```
+
+### Extension Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| zera.executablePath | "zera" | Path to the Zera CLI binary; automatically checks workspace build/bin/zera when left as "zera". |
+| zera.diagnostics.enable | true | Enable live parser syntax diagnostics via `zera --check --json`. |
+| zera.diagnostics.delayMs | 250 | Debounce delay (ms) before checking unsaved edits while typing. |
+
 ## Project Structure (https://zera-language.github.io/docs/intro/project-structure)
 
 Directory layout of the Zera repository and each subsystem.
@@ -165,6 +199,7 @@ Directory layout of the Zera repository and each subsystem.
 | Directory / File | Contents |
 | --- | --- |
 | include/zera.h | Self-contained public C99 API for embedding Zera and writing native plugins. |
+| src/cli/ | CLI entrypoint (`main.c`) and `--check` / `--json` editor diagnostic tooling (`zera_cli_check.c`). |
 | src/core/ | NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC. |
 | src/compiler/ | Scanner, Pratt parser, AST definitions, and bytecode compiler. |
 | src/bytecode/ | Opcode enum and dynamic bytecode chunk writer. |
@@ -1897,6 +1932,9 @@ Per-VM deterministic xorshift64* PRNG with uniform, integer range, choice, shuff
 - `ZERA_API void zera_freeVM(zeraVM* vm)`
 - `ZERA_API zeraResult zera_interpret(zeraVM* vm, const char* sourceName, const char* source)`
 - `ZERA_API zeraResult zera_interpretFile(zeraVM* vm, const char* path)`
+- `ZERA_API zeraResult zera_checkSource(zeraVM* vm, const char* sourceName, const char* source)`
+- `ZERA_API zeraResult zera_checkFile(zeraVM* vm, const char* path)`
+- `ZERA_API void zera_setDiagnosticHandler(zeraVM* vm, zeraDiagnosticFn fn, void* userData, bool suppressStderr)`
 - `ZERA_API bool zera_callGlobal(zeraVM* vm, const char* name, int argCount, zeraValue* args, zeraValue* out)`
 - `ZERA_API bool zera_callFromC(zeraVM* vm, zeraValue callee, int argCount, zeraValue* args, zeraValue* out)`
 - `ZERA_API void zera_push(zeraVM* vm, zeraValue value)`

@@ -5,9 +5,12 @@ import {
   Boxes,
   Braces,
   Code2,
+  Cpu,
+  ExternalLink,
   Languages,
   Lock,
   Package,
+  Puzzle,
   ShieldAlert,
   Sparkles,
   Terminal,
@@ -147,6 +150,20 @@ export function HomePage() {
           to: '/packages',
           linkLabel: 'استعراض الحزم ←',
         },
+        {
+          icon: <Puzzle size={16} color="var(--accent)" />,
+          title: 'إضافات المحررات (VS Code و Antigravity)',
+          desc: 'إضافة رسمية لتلوين الشيفرة والمقتطفات وتشغيل الملفات والتشخيص الفوري أثناء الكتابة.',
+          to: '/docs/intro/editors',
+          linkLabel: 'دليل المحررات ←',
+        },
+        {
+          icon: <Cpu size={16} color="var(--accent)" />,
+          title: 'التضمين عبر C99 والإضافات الأصلية',
+          desc: 'ترويسة C واحدة (`include/zera.h`) لتضمين الآلة الافتراضية وبناء مكتبات أصلية سريعة.',
+          to: '/docs/embedding/c-api-overview',
+          linkLabel: 'دليل التضمين ←',
+        },
       ]
     : [
         {
@@ -176,6 +193,20 @@ export function HomePage() {
           desc: 'Built-in zpm CLI to fetch packages into zera_packages/ and build native extensions.',
           to: '/packages',
           linkLabel: 'Browse Packages →',
+        },
+        {
+          icon: <Puzzle size={16} color="var(--accent)" />,
+          title: 'Editor Extensions (VS Code & Antigravity)',
+          desc: 'Syntax highlighting, async/lambda snippets, file runner, and live parser diagnostics.',
+          to: '/docs/intro/editors',
+          linkLabel: 'Editor Setup →',
+        },
+        {
+          icon: <Cpu size={16} color="var(--accent)" />,
+          title: 'C99 Embedding & Plugins',
+          desc: 'Single-header C99 API (`include/zera.h`) to embed the VM or build native shared plugins.',
+          to: '/docs/embedding/c-api-overview',
+          linkLabel: 'Embedding API →',
         },
       ];
 
@@ -348,7 +379,7 @@ export function HomePage() {
                 : 'Everything you need to learn, explore, and run Zera.'}
             </p>
           </div>
-          <div className="card-grid-2">
+          <div className="card-grid-3">
             {ecosystem.map((item) => (
               <div key={item.title} className="card">
                 <h3>
@@ -361,6 +392,42 @@ export function HomePage() {
                 </Link>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editor Extensions Showcase */}
+      <section className="section">
+        <div className="container">
+          <div className="quickstart-panel">
+            <div>
+              <h2>
+                {isAr
+                  ? 'إضافات المحررات (VS Code & Antigravity IDE)'
+                  : 'Editor Extensions (VS Code & Antigravity IDE)'}
+              </h2>
+              <p>
+                {isAr
+                  ? 'تلوين كامل لبنية Zera (async/await، دوال السهم =>، السلاسل النصية وتداخلها، الأصناف والاستثناءات)، مع مقتطفات ذكية، تشغيل مباشر، وفحص فوري للأخطاء النحوية عبر `zera --check --json`.'
+                  : 'Full TextMate grammar (async/await, arrow lambdas =>, string interpolation, classes, exceptions), snippets, one-click runner, and live parser diagnostics powered by `zera --check --json`.'}
+              </p>
+              <div className="hero-cta" style={{ marginBottom: 0 }}>
+                <Link to="/docs/intro/editors" className="btn btn-primary">
+                  <Puzzle size={15} />
+                  <span>{isAr ? 'دليل إعداد المحررات' : 'Editor Setup Guide'}</span>
+                </Link>
+                <a
+                  href="https://github.com/zera-language/editors"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn"
+                >
+                  <span>{isAr ? 'مستودع الإضافات' : 'Editors Repository'}</span>
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+            </div>
+            <pre className="quickstart-command"><code>{`git clone https://github.com/zera-language/editors.git\ncd editors/vscode\ncode --install-extension zera-language-1.1.0.vsix\nantigravity-ide --install-extension zera-language-1.1.0.vsix`}</code></pre>
           </div>
         </div>
       </section>

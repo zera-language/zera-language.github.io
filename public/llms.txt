@@ -14,7 +14,8 @@
 - [Architecture Overview](https://zera-language.github.io/docs/intro/architecture): End-to-end compilation and execution pipeline from UTF-8 source to bytecode VM.
 - [Installation & Building](https://zera-language.github.io/docs/intro/installation): Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAssembly.
 - [First Program](https://zera-language.github.io/docs/intro/first-program): Writing and running your first Zera script with functions, loops, and string interpolation.
-- [Running Programs & CLI](https://zera-language.github.io/docs/intro/running-programs): Command-line flags, exit codes, inline evaluation, disassembly, and REPL mode.
+- [Running Programs & CLI](https://zera-language.github.io/docs/intro/running-programs): Command-line flags, exit codes, syntax checking, JSON diagnostics, inline evaluation, and REPL mode.
+- [Editor Extensions (VS Code & Antigravity)](https://zera-language.github.io/docs/intro/editors): Official editor integration for .zera files with syntax highlighting, snippets, runner, and live parser diagnostics.
 - [Project Structure](https://zera-language.github.io/docs/intro/project-structure): Directory layout of the Zera repository and each subsystem.
 - [Complete Grammar](https://zera-language.github.io/docs/intro/grammar): Formal EBNF summary derived directly from zera_parser.c.
 - [Keywords & Reserved Identifiers](https://zera-language.github.io/docs/intro/keywords): All 40 reserved keywords scanned in src/compiler/zera_scanner.c.

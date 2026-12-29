@@ -207,7 +207,7 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'First Program',
     summary: 'Writing and running your first Zera script with functions, loops, and string interpolation.',
-    sources: [{ file: 'src/main.c', line: 1 }],
+    sources: [{ file: 'src/cli/main.c', line: 1 }],
     sections: [
       {
         id: 'hello-world',
@@ -231,8 +231,8 @@ export const introPages: DocPage[] = [
     slug: 'intro/running-programs',
     category: 'intro',
     title: 'Running Programs & CLI',
-    summary: 'Command-line flags, exit codes, inline evaluation, disassembly, and REPL mode.',
-    sources: [{ file: 'src/main.c', line: 22 }],
+    summary: 'Command-line flags, exit codes, syntax checking, JSON diagnostics, inline evaluation, and REPL mode.',
+    sources: [{ file: 'src/cli/main.c', line: 28 }, { file: 'src/cli/zera_cli_check.c', line: 1 }],
     sections: [
       {
         id: 'cli-usage',
@@ -242,7 +242,7 @@ export const introPages: DocPage[] = [
             type: 'code',
             title: 'zera --help',
             language: 'text',
-            code: 'Usage: zera [options] [script.zera [args...]]\n\nOptions:\n  -e, --eval code  Evaluate inline Zera source code and exit\n  -d, --dis        Disassemble compiled bytecode chunks\n  -trace, --trace  Trace VM stack and instructions during execution\n  -gc, --gc        Enable stress GC and GC telemetry logging\n  -v, --version    Show Zera version and exit\n  -h, --help       Show this help message and exit',
+            code: 'Usage: zera [options] [script.zera [args...]]\n\nOptions:\n  -c, --check           Parse without executing (syntax check)\n  --json                Emit structured JSON diagnostics array to stdout\n  -e, --eval code       Evaluate inline Zera source code and exit\n  -d, --dis             Disassemble compiled bytecode chunks\n  -trace, --trace       Trace VM stack and instructions during execution\n  -gc, --gc             Enable stress GC and GC telemetry logging\n  -v, --version         Show Zera version and exit\n  -h, --help            Show this help message and exit',
           },
         ],
       },
@@ -265,6 +265,61 @@ export const introPages: DocPage[] = [
     ],
   },
   {
+    slug: 'intro/editors',
+    category: 'intro',
+    title: 'Editor Extensions (VS Code & Antigravity)',
+    summary: 'Official editor integration for .zera files with syntax highlighting, snippets, runner, and live parser diagnostics.',
+    sources: [{ file: 'src/cli/zera_cli_check.c', line: 1 }],
+    sections: [
+      {
+        id: 'editor-features',
+        title: 'Included Features (v1.1.0)',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The official zera-language extension (github.com/zera-language/editors) supports both Visual Studio Code and Antigravity IDE.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Full TextMate grammar covering async/await, arrow lambdas (=>), ranges (../...), raw/interpolated strings, nested #* ... *# comments, all built-ins, exception classes, and all 12 stdlib modules.',
+              'Automatic bracket closing, indentation rules, and block folding for : ... end, do ... while, and public/protected/private async methods.',
+              'Live parser diagnostics powered by `zera --check --json <file>` while typing (with debouncing and automatic cancellation of stale checks).',
+              'Built-in snippets (`fn`, `afn`, `lam`, `class`, `if`, `ife`, `for`, `while`, `do`, `match`, `try`) plus `Zera: Run Current File` and `Zera: Check Current File` commands.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'editor-install',
+        title: 'Installation',
+        blocks: [
+          {
+            type: 'code',
+            title: 'terminal',
+            language: 'bash',
+            code: 'git clone https://github.com/zera-language/editors.git\ncd editors/vscode\n\n# Install packaged extension into VS Code or Antigravity IDE\ncode --install-extension zera-language-1.1.0.vsix --force\nantigravity-ide --install-extension zera-language-1.1.0.vsix --force',
+          },
+        ],
+      },
+      {
+        id: 'editor-settings',
+        title: 'Extension Settings',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Setting', 'Default', 'Description'],
+            rows: [
+              ['zera.executablePath', '"zera"', 'Path to the Zera CLI binary; automatically checks workspace build/bin/zera when left as "zera".'],
+              ['zera.diagnostics.enable', 'true', 'Enable live parser syntax diagnostics via `zera --check --json`.'],
+              ['zera.diagnostics.delayMs', '250', 'Debounce delay (ms) before checking unsaved edits while typing.'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'intro/project-structure',
     category: 'intro',
     title: 'Project Structure',
@@ -280,6 +335,7 @@ export const introPages: DocPage[] = [
             headers: ['Directory / File', 'Contents'],
             rows: [
               ['include/zera.h', 'Self-contained public C99 API for embedding Zera and writing native plugins.'],
+              ['src/cli/', 'CLI entrypoint (`main.c`) and `--check` / `--json` editor diagnostic tooling (`zera_cli_check.c`).'],
               ['src/core/', 'NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC.'],
               ['src/compiler/', 'Scanner, Pratt parser, AST definitions, and bytecode compiler.'],
               ['src/bytecode/', 'Opcode enum and dynamic bytecode chunk writer.'],
