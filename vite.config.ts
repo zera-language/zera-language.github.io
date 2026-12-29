@@ -20,24 +20,26 @@ function githubPagesSpaFallback(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   const rawBase = process.env.VITE_BASE_PATH || '/';
   const base = rawBase.replace(/\/+$/, '') + '/';
 
   return {
     base,
-    plugins: [react(), githubPagesSpaFallback()],
+    plugins: isSsrBuild ? [react()] : [react(), githubPagesSpaFallback()],
     build: {
-      outDir: 'dist',
+      outDir: isSsrBuild ? 'dist-ssr' : 'dist',
       sourcemap: false,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            react: ['react', 'react-dom', 'react-router-dom'],
-            codemirror: ['@codemirror/view', '@codemirror/state', '@codemirror/language', '@lezer/highlight'],
+      rollupOptions: isSsrBuild
+        ? undefined
+        : {
+            output: {
+              manualChunks: {
+                react: ['react', 'react-dom', 'react-router-dom'],
+                codemirror: ['@codemirror/view', '@codemirror/state', '@codemirror/language', '@lezer/highlight'],
+              },
+            },
           },
-        },
-      },
     },
   };
 });

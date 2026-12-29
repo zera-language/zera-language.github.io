@@ -1,9 +1,10 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppProvider } from './i18n/I18nContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { getRouteSeoMeta } from './lib/routeMeta';
 
 const DocsPage = lazy(() => import('./pages/DocsPage').then((m) => ({ default: m.DocsPage })));
 const StdlibPage = lazy(() => import('./pages/StdlibPage').then((m) => ({ default: m.StdlibPage })));
@@ -22,12 +23,22 @@ function RouteLoading() {
   );
 }
 
+function DocumentTitleSync() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const meta = getRouteSeoMeta(pathname);
+    document.title = meta.title;
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
   return (
     <AppProvider>
       <BrowserRouter basename={basename}>
+        <DocumentTitleSync />
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
           <Header />
           <div style={{ flex: 1 }}>

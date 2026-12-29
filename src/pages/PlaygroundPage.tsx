@@ -17,7 +17,10 @@ export function PlaygroundPage() {
   const [result, setResult] = useState<WasmExecResult | null>(null);
   const [statusNote, setStatusNote] = useState<string | null>(null);
 
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    setMounted(true);
     let cancelled = false;
     zeraWasm
       .ensureReady()
@@ -157,7 +160,13 @@ export function PlaygroundPage() {
             <span>editor.zera</span>
             <span>UTF-8 · Zera</span>
           </div>
-          <ZeraEditor value={code} onChange={setCode} onRunShortcut={handleRun} />
+          {mounted ? (
+            <ZeraEditor value={code} onChange={setCode} onRunShortcut={handleRun} />
+          ) : (
+            <pre className="code-pre" style={{ margin: 0, padding: '12px 16px' }}>
+              <code>{code}</code>
+            </pre>
+          )}
         </div>
 
         <div className="playground-pane">

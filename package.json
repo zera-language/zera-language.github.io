@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run sync:wasm && npm run docs:generate && vite",
-    "build": "npm run sync:wasm && npm run docs:generate && tsc -b && vite build",
+    "build": "npm run sync:wasm && npm run docs:generate && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "sync:wasm": "node scripts/sync-wasm.mjs",
     "docs:generate": "node scripts/generate-docs.mjs",

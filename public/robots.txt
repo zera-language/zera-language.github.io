@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zera-language.github.io/sitemap.xml
+# LLM index: https://zera-language.github.io/llms.txt
+# Full docs: https://zera-language.github.io/llms-full.txt

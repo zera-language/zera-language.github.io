@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 import { extractRepositoryApi, extractRepositoryPackages, resolvePackagesRepoRoot, resolveZeraRepoRoot } from './source-extractor.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -112,8 +113,135 @@ fs.mkdirSync(path.join(websiteRoot, 'public'), { recursive: true });
 fs.writeFileSync(path.join(websiteRoot, 'public', 'sitemap.xml'), sitemapXml);
 fs.writeFileSync(
   path.join(websiteRoot, 'public', 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+  `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n# LLM index: ${baseUrl}/llms.txt\n# Full docs: ${baseUrl}/llms-full.txt\n`
 );
+fs.writeFileSync(path.join(genDir, 'routes.generated.json'), JSON.stringify(staticRoutes, null, 2) + '\n');
+
+// Load manual sections & API docs to emit llms.txt and llms-full.txt for AI crawlers & search engines
+const apiDocsDir = path.join(websiteRoot, 'src', 'data', 'api');
+const kwDocs = JSON.parse(fs.readFileSync(path.join(apiDocsDir, 'keywords.json'), 'utf8'));
+const builtinDocs = JSON.parse(fs.readFileSync(path.join(apiDocsDir, 'builtins.json'), 'utf8'));
+const methodDocs = JSON.parse(fs.readFileSync(path.join(apiDocsDir, 'methods.json'), 'utf8'));
+const stdlibDocs = JSON.parse(fs.readFileSync(path.join(apiDocsDir, 'stdlib.json'), 'utf8'));
+
+const docPages = [];
+for (const file of ['sectionsIntro.ts', 'sectionsGuide.ts', 'sectionsReference.ts', 'sectionsBuiltins.ts', 'sectionsEmbedding.ts']) {
+  const src = fs.readFileSync(path.join(websiteRoot, 'src', 'docs', file), 'utf8');
+  const transpiled = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(transpiled, 'utf8').toString('base64')}`);
+  for (const val of Object.values(mod)) {
+    if (Array.isArray(val)) docPages.push(...val);
+  }
+}
+
+const llmsIndex = [
+  `# Zera Programming Language (v${api.meta.version})`,
+  '',
+  '> Embeddable C99 bytecode programming language with native UTF-8, arbitrary-precision BigInt, OOP visibility controls, cooperative async/await Event Loop, 12-module standard library, C plugins, and WebAssembly support.',
+  '',
+  `- Full Markdown documentation: [llms-full.txt](${baseUrl}/llms-full.txt)`,
+  `- Interactive WebAssembly Playground: ${baseUrl}/playground`,
+  `- Official Repository: ${api.meta.repoUrl}`,
+  `- Packages Registry (zpm): ${baseUrl}/packages`,
+  '',
+  '## Language Documentation',
+  ...docPages.map((p) => `- [${p.title}](${baseUrl}/docs/${p.slug}): ${p.summary}`),
+  '',
+  '## Standard Library Modules',
+  ...api.stdlib.map((m) => `- [import ${m.name}](${baseUrl}/stdlib/${m.name}): ${stdlibDocs[m.name]?.summary || m.headerDesc}`),
+  '',
+].join('\n');
+fs.writeFileSync(path.join(websiteRoot, 'public', 'llms.txt'), llmsIndex);
+
+const fullLines = [
+  `# Zera Programming Language — Complete Documentation (v${api.meta.version})`,
+  '',
+  `Repository: ${api.meta.repoUrl}`,
+  `Website: ${baseUrl}`,
+  '',
+];
+
+for (const page of docPages) {
+  fullLines.push(`## ${page.title} (${baseUrl}/docs/${page.slug})`, '', page.summary, '');
+  for (const sec of page.sections || []) {
+    fullLines.push(`### ${sec.title}`, '');
+    for (const blk of sec.blocks || []) {
+      if (blk.type === 'p') {
+        fullLines.push(blk.text, '');
+      } else if (blk.type === 'callout') {
+        fullLines.push(`> **${blk.title || 'Note'}:** ${blk.text}`, '');
+      } else if (blk.type === 'list') {
+        blk.items.forEach((it, idx) => fullLines.push(blk.ordered ? `${idx + 1}. ${it}` : `- ${it}`));
+        fullLines.push('');
+      } else if (blk.type === 'table') {
+        fullLines.push(`| ${blk.headers.join(' | ')} |`);
+        fullLines.push(`| ${blk.headers.map(() => '---').join(' | ')} |`);
+        for (const r of blk.rows) fullLines.push(`| ${r.join(' | ')} |`);
+        fullLines.push('');
+      } else if (blk.type === 'code') {
+        fullLines.push('```' + (blk.language || 'zera'), blk.code, '```', '');
+      }
+    }
+  }
+}
+
+fullLines.push('## Keywords Reference', '');
+for (const k of api.keywords) {
+  const d = kwDocs[k.keyword] || {};
+  fullLines.push(`- \`${k.keyword}\` (${d.category || 'Keyword'}): \`${d.syntax || k.keyword}\` — ${d.description || ''}`);
+}
+fullLines.push('', '## Built-in Functions', '');
+for (const b of api.builtins) {
+  const d = builtinDocs.builtins?.[b.name] || {};
+  const sig = (d.params || []).map((p) => (p.rest ? `...${p.name}` : p.default ? `${p.name} = ${p.default}` : p.name)).join(', ');
+  fullLines.push(`- \`${b.name}(${sig})\` -> \`${d.returnType || 'Any'}\`: ${d.description || ''}`);
+}
+fullLines.push('', '## Built-in Exceptions', '');
+for (const e of api.exceptions) {
+  const d = builtinDocs.exceptions?.[e.name] || {};
+  fullLines.push(`- \`${e.name}\`${e.parent ? ` (of ${e.parent})` : ''}: ${d.description || ''}`);
+}
+fullLines.push('', '## Standard Library Reference', '');
+for (const mod of api.stdlib) {
+  const dMod = stdlibDocs[mod.name] || {};
+  fullLines.push(`### Module \`${mod.name}\` (${baseUrl}/stdlib/${mod.name})`, '', dMod.summary || mod.headerDesc, '');
+  for (const c of mod.constants) {
+    const dc = dMod.constants?.[c.name] || {};
+    fullLines.push(`- \`${mod.name}.${c.name}\`: ${dc.description || c.valuePreview}`);
+  }
+  for (const fn of mod.functions) {
+    const df = dMod.functions?.[fn.name] || {};
+    const sig = (df.params || fn.params || []).map((p) => (p.rest || p.isRest ? `...${p.name}` : (p.default ?? p.defaultValue) ? `${p.name} = ${p.default ?? p.defaultValue}` : p.name)).join(', ');
+    fullLines.push(`- \`${mod.name}.${fn.name}(${sig})\` -> \`${df.returnType || 'Any'}\`: ${df.description || ''}`);
+  }
+  for (const cls of mod.classes) {
+    const dc = dMod.classes?.[cls.name] || {};
+    fullLines.push(`- \`class ${mod.name}.${cls.name}\`: ${dc.description || ''}`);
+    for (const m of cls.methods) {
+      const dm = dc.methods?.[m.name] || {};
+      const sig = (dm.params || m.params || []).map((p) => p.name).join(', ');
+      fullLines.push(`  - \`.${m.name}(${sig})\`: ${dm.description || ''}`);
+    }
+  }
+  fullLines.push('');
+}
+fullLines.push('## Native Collection Methods', '');
+for (const [typeName, table] of Object.entries(methodDocs)) {
+  fullLines.push(`### ${typeName} Methods`, '');
+  for (const [mName, dm] of Object.entries(table)) {
+    const sig = (dm.params || []).map((p) => (p.rest ? `...${p.name}` : p.default ? `${p.name} = ${p.default}` : p.name)).join(', ');
+    fullLines.push(`- \`${typeName}.${mName}(${sig})\` -> \`${dm.returnType || 'Any'}\`: ${dm.description || ''}`);
+  }
+  fullLines.push('');
+}
+fullLines.push('## C Embedding API (`include/zera.h`)', '');
+for (const fn of api.internals.cApiFunctions || []) {
+  fullLines.push(`- \`${fn.signature}\``);
+}
+fullLines.push('');
+fs.writeFileSync(path.join(websiteRoot, 'public', 'llms-full.txt'), fullLines.join('\n'));
 
 console.log(
   `[docs:generate] Zera ${api.meta.version} | ${api.keywords.length} keywords | ` +

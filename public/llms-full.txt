@@ -1,0 +1,1943 @@
+# Zera Programming Language — Complete Documentation (v1.0.0)
+
+Repository: https://github.com/zera-language/zera
+Website: https://zera-language.github.io
+
+## What is Zera? (https://zera-language.github.io/docs/intro/what-is-zera)
+
+Overview of the Zera programming language, its C99 VM implementation, and primary use cases.
+
+### Recommended path for new users
+
+1. Use the Playground to validate the language without installing a local toolchain.
+2. For native development, install a C99 compiler and GNU Make, then build the repository with make.
+3. Create a file such as hello.zera, run it with the zera CLI, and continue with Running Programs & CLI for flags and exit codes.
+
+> **Windows note:** The native build emits build/bin/zera.exe and zera.dll. Use a developer shell with GCC or Clang available on PATH, or follow the repository setup notes for your preferred toolchain.
+
+### Overview
+
+Zera is a dynamically typed, object-oriented, bytecode-compiled programming language implemented in portable C99. It can run standalone scripts from the command line, execute interactively in a REPL, run inside browsers via WebAssembly, or be embedded directly into C and C++ applications through a single public header (include/zera.h).
+
+> **Zero Global Mutable State:** Every Zera runtime instance is isolated in an independent zeraVM* struct created with zera_newVM(), allowing multiple VMs to coexist cleanly inside a single host process.
+
+### Verified Capabilities (v1.0.0)
+
+- Block-delimited syntax using colons (:) and end without semicolons.
+- Native UTF-8 strings, Unicode identifiers, string interpolation ("${expr}"), and backtick raw strings (`raw ${expr}`).
+- 64-bit NaN-boxed zeraValue representation with automatic promotion between 48-bit small integers and arbitrary-precision base-10^9 BigInt.
+- First-class functions, multi-line anonymous function expressions, concise arrow lambdas (fn(x) => expr), closures, defaults, and ...rest.
+- Cooperative fiber-based async/await concurrency with an Event Loop, timers, futures, cancellation, and asyncio combinators.
+- Single-inheritance classes with field initializers and runtime-enforced public, protected, and private visibility.
+- Structured exception handling (try / catch / finally / throw) with 13 built-in Exception classes (including CancelledError & TimeoutError) and outer-to-inner stack traces.
+- Isolated module system with relative file imports, wildcard/aliased imports, cycle detection, and dynamic C plugin loading (.dll / .so / .dylib).
+- 12 standard library modules: assert, asyncio, datetime, dir, fs, io, json, lang, math, os, path, and random.
+
+```zera
+import lang
+
+let name = "Zera"
+print("Hello from ${name} ${lang.VERSION} on ${lang.PLATFORM}!")
+```
+
+## Design Philosophy (https://zera-language.github.io/docs/intro/design-philosophy)
+
+Core engineering principles guiding Zera syntax, runtime safety, and C99 portability.
+
+### Clarity Over Ceremony
+
+Zera separates statement headers with a colon and closes blocks explicitly with end. Semicolons are intentionally rejected at the lexical level so line boundaries remain unambiguous without whitespace sensitivity traps.
+
+Built-in collections (Array, Map, String, Range) provide consistent, explicit method APIs without implicit type coercion between incompatible types such as String + Int.
+
+### Pragmatic Runtime Architecture
+
+- C99 Portability: Core VM and stdlib compile cleanly under -Wall -Wextra -std=c99 across GCC, Clang, MinGW, and Emscripten.
+- Safe Numeric Semantics: Exact integer arithmetic automatically promotes on overflow instead of wrapping silently.
+- Hybrid Stdlib: Performance-sensitive primitives live in C while ergonomic wrappers (default args, RAII helpers like fs.withFile) are written in Zera itself.
+
+## Language Goals (https://zera-language.github.io/docs/intro/language-goals)
+
+What Zera targets as a general-purpose scripting and embedded runtime.
+
+### Primary Goals
+
+- Embeddable Scripting: Provide a clean C API with opaque native handles (zera_valHandle), GC pinning (zera_pinValue), and C module registration.
+- Predictable Semantics: Enforce Python 3-style floor division (//) and Euclidean modulo (%), explicit boolean truthiness, and strict constant immutability (const).
+- Batteries Included: Ship a compact, consistent 12-module standard library (including asyncio) without external C dependencies beyond the C99 standard library and platform OS headers.
+- Native Interop: Enable full-featured native bindings such as the modular packages/raylib wrapper.
+
+## Architecture Overview (https://zera-language.github.io/docs/intro/architecture)
+
+End-to-end compilation and execution pipeline from UTF-8 source to bytecode VM.
+
+### Compilation & Execution Pipeline
+
+Zera executes programs in two explicit phases inside zera_interpret(): compile-time AST construction in an arena followed by direct bytecode emission, and runtime execution on a stack-based virtual machine.
+
+| Stage | Module | Primary Responsibility |
+| --- | --- | --- |
+| 1. Lexical Analysis | src/compiler/zera_scanner.c | Scans UTF-8 text, nested #* ... *# comments, raw/interpolated strings, and 40 keywords into tokens with (line, column). |
+| 2. Parsing | src/compiler/zera_parser.c | Two-stage Vaughan Pratt expression parser + recursive-descent statements outputting Arena-allocated AST nodes. |
+| 3. Code Generation | src/compiler/zera_compiler.c | Single-pass AST walk resolving locals, upvalues, const bindings, try/finally unwinding, and writing zeraBytecode chunks. |
+| 4. Bytecode VM | src/vm/zera_vm.c | Stack machine executing opcodes with call frames, exception handlers, module isolation, and mark-sweep GC. |
+
+## Installation & Building (https://zera-language.github.io/docs/intro/installation)
+
+Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAssembly.
+
+### Building Native Zera
+
+Zera requires a C99 compiler (GCC or Clang) and GNU Make. Clone the repository and run make:
+
+```bash
+git clone https://github.com/zera-language/zera.git
+cd zera
+make              # Builds shared library, zera CLI, and zpm launcher in build/bin/
+make env          # Builds and registers build/bin + ZERA_HOME in OS environment variables
+make CC=clang     # Optional Clang build
+```
+
+Outputs are written to build/bin/zera.exe and zera.dll on Windows, or build/bin/zera and libzera.so / libzera.dylib on Linux and macOS.
+
+### Building WebAssembly & Packages
+
+```bash
+make -C wasm      # Builds CLI and ES6 web runtime via Emscripten (emcc)
+zpm install raylib # Installs official packages via zpm (https://github.com/zera-language/packages)
+```
+
+## First Program (https://zera-language.github.io/docs/intro/first-program)
+
+Writing and running your first Zera script with functions, loops, and string interpolation.
+
+### Hello World & Functions
+
+Save the code below as greet.zera and run it with the Zera interpreter, or test it directly in the browser below:
+
+```zera
+fn factorial(n):
+    let acc = 1
+    for i in 2..n:
+        acc *= i
+    end
+    return acc
+end
+
+for n in [1, 5, 10, 20]:
+    print("${n}! = ${factorial(n)}")
+end
+```
+
+## Running Programs & CLI (https://zera-language.github.io/docs/intro/running-programs)
+
+Command-line flags, exit codes, inline evaluation, disassembly, and REPL mode.
+
+### CLI Options
+
+```text
+Usage: zera [options] [script.zera [args...]]
+
+Options:
+  -e, --eval code  Evaluate inline Zera source code and exit
+  -d, --dis        Disassemble compiled bytecode chunks
+  -trace, --trace  Trace VM stack and instructions during execution
+  -gc, --gc        Enable stress GC and GC telemetry logging
+  -v, --version    Show Zera version and exit
+  -h, --help       Show this help message and exit
+```
+
+### Exit Codes
+
+| Code | Condition | Constant in zera.h |
+| --- | --- | --- |
+| 0 | Program succeeded without uncaught errors | ZERA_SUCCESS |
+| 64 | Invalid CLI flags or missing argument | — |
+| 65 | Lexical, syntax, or compile-time semantic error | ZERA_COMPILE_ERROR |
+| 70 | Uncaught runtime exception or file read error | ZERA_RUNTIME_ERROR |
+
+## Project Structure (https://zera-language.github.io/docs/intro/project-structure)
+
+Directory layout of the Zera repository and each subsystem.
+
+### Repository Layout
+
+| Directory / File | Contents |
+| --- | --- |
+| include/zera.h | Self-contained public C99 API for embedding Zera and writing native plugins. |
+| src/core/ | NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC. |
+| src/compiler/ | Scanner, Pratt parser, AST definitions, and bytecode compiler. |
+| src/bytecode/ | Opcode enum and dynamic bytecode chunk writer. |
+| src/vm/ | Stack VM, built-in functions, native collection methods, and module loader. |
+| src/debug/ | Bytecode disassembler and rich source-context syntax/runtime error formatter. |
+| src/repl/ | Interactive REPL loop with history and multi-line support. |
+| stdlib/ | 12 standard library modules combining C primitives and Zera init.zera wrappers. |
+| tools/zpm/ | Zera Package Manager CLI (zpm) implemented in Zera itself. |
+| wasm/ | Emscripten build and JS WebAssembly API wrapper (zera_web.js / zera_web.wasm). |
+| tests/ | Internal C subsystem tests, embedding C tests, language feature/error tests, stdlib tests, WASM tests. |
+
+Official packages and editor extensions are maintained in separate organization repositories: https://github.com/zera-language/packages and https://github.com/zera-language/editors.
+
+## Complete Grammar (https://zera-language.github.io/docs/intro/grammar)
+
+Formal EBNF summary derived directly from zera_parser.c.
+
+### Grammar Specification
+
+```text
+program        -> declaration* EOF ;
+declaration    -> classDecl | fnDecl | varDecl | statement ;
+
+varDecl        -> ("let" | "const") IDENT ("," IDENT)* ("=" expr ("," expr)*)? ;
+fnDecl         -> "async"? "fn" IDENT "(" paramList? ")" (":" blockBody "end" | "=>" expr) ;
+lambdaExpr     -> "async"? "fn" "(" paramList? ")" (":" blockBody "end" | "=>" expr) ;
+awaitExpr      -> "await" expr ;
+paramList      -> ("..." IDENT | IDENT ("=" expr)?) ("," ("..." IDENT | IDENT ("=" expr)?))* ;
+
+classDecl      -> "class" IDENT ("of" IDENT)? ":" classMember* "end" ;
+classMember    -> ("public" | "protected" | "private")?
+                  (IDENT "(" paramList? ")" ":" blockBody "end" | IDENT ("," IDENT)* ("=" expr ...)? ) ;
+
+statement      -> forStmt | ifStmt | importStmt | fromImportStmt | "break" | "continue"
+                | "return" expr? | "throw" expr | tryStmt | doWhileStmt
+                | matchStmt | whileStmt | ":" blockBody "end" | multiOrExprStmt ;
+
+ifStmt         -> "if" expr ":" stmt* ("elif" ifTail | "else" (ifTail | ":" blockBody "end") | "end") ;
+whileStmt      -> "while" expr ":" blockBody "end" ;
+doWhileStmt    -> "do" ":" stmt* "while" expr ;
+matchStmt      -> "match" expr ":" ("case" expr ("," expr)* ":" stmt*)* ("default" ":" stmt*)? "end" ;
+forStmt        -> "for" IDENT ("," IDENT)? "in" expr ":" blockBody "end" ;
+tryStmt        -> "try" ":" stmt* ("catch" IDENT? ("of" expr)? ":" stmt*)* ("finally" ":" stmt*)? "end" ;
+importStmt     -> "import" (STRING | IDENT) ("as" IDENT)? ;
+fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "{" idList "}")? | aliasList) ;
+```
+
+## Keywords & Reserved Identifiers (https://zera-language.github.io/docs/intro/keywords)
+
+All 40 reserved keywords scanned in src/compiler/zera_scanner.c.
+
+### Keyword Reference (Source-Synchronized)
+
+Zera keywords are case-sensitive (for example True, False, and Null are capitalized while fn, let, and self are lowercase). self and super are also reserved tokens.
+
+## Operators, Precedence & Associativity (https://zera-language.github.io/docs/intro/operators-precedence)
+
+Pratt parser binding levels from assignment to primary expressions.
+
+### Precedence Hierarchy (Lowest to Highest)
+
+## Variables (https://zera-language.github.io/docs/guide/variables)
+
+Declaring mutable variables, multiple declarations, and parallel assignment/swaps.
+
+### let Declarations & Multi-Declaration
+
+Declare mutable variables with let. Omitting an initializer defaults the variable to Null. Multiple comma-separated variables can be declared or assigned simultaneously:
+
+```zera
+let x = 10
+let empty
+let a, b, c = 1, 2, 3
+
+# Parallel swap evaluated right-hand-side first
+a, b = b, a
+print(x, empty, a, b, c)
+```
+
+## Constants (https://zera-language.github.io/docs/guide/constants)
+
+Immutable const bindings enforced at compile time and runtime.
+
+### const Declarations
+
+Constants declared with const require an explicit initializer and cannot be reassigned, mutated via compound assignment (+=, ++), or redefined inside the same scope. Wildcard imports (from mod import *) also check const guards at runtime.
+
+```zera
+const MAX_RETRIES = 3
+const HOST, PORT = "127.0.0.1", 8080
+print(MAX_RETRIES, HOST, PORT)
+```
+
+## Data Types (https://zera-language.github.io/docs/guide/data-types)
+
+Complete overview of Zera primitive and heap-allocated value types.
+
+### Dynamic Runtime Types
+
+| type(x) Name | Description | Example | Predicate |
+| --- | --- | --- | --- |
+| Null | Singleton absence of value | Null | isNull(x) |
+| Bool | Boolean truth literal | True, False | isBool(x) |
+| Int | 48-bit inline signed integer or arbitrary-precision BigInt | 42, 0xFF, 10**50 | isInt(x) |
+| Float | 64-bit IEEE-754 double precision | 3.14, 1e-5 | isFloat(x) |
+| String | Immutable UTF-8 string | "hello", `raw` | isString(x) |
+| Array | Mutable dynamic ordered list | [1, "two", True] | isArray(x) |
+| Map | Insertion-ordered hash dictionary | {"a": 1} | isMap(x) |
+| Range | Lazy arithmetic progression | 1..5, 0...10 | isRange(x) |
+| Function | Closure, lambda, bound method, or native function | fn(x): return x end | isFunction(x) / isCallable(x) |
+| Class | User-defined or built-in class blueprint | class Vec2: end | isClass(x) |
+| Instance | Instantiated class object | new Vec2() | isInstance(x) |
+| Module | Imported module namespace | import math | isModule(x) |
+| Handle | Opaque native C resource handle with GC finalizer | fs.open(...).handle | isHandle(x) |
+
+## Numbers (https://zera-language.github.io/docs/guide/numbers)
+
+Exact arbitrary-precision integers (Int + BigInt) and IEEE-754 Float behavior.
+
+### Int, BigInt & Float
+
+Integers in [-140737488355328, 140737488355327] (48-bit signed range) are stored unboxed directly inside the 64-bit NaN-boxed zeraValue. When any integer literal or calculation exceeds that range, Zera seamlessly promotes it to an arbitrary-precision base-10^9 BigInt and normalizes results back when small.
+
+Standard division (/) always yields a Float (like Python 3), whereas floor division (//) performs floor division toward negative infinity and modulo (%) returns a remainder with the sign of the divisor.
+
+```zera
+let big = 100_000_000_000_000_000_000 + 42
+print(big, type(big), isInt(big))
+print(7 / 2, 7 // 2, -7 // 2, -7 % 3, 0xFF)
+```
+
+## Strings (https://zera-language.github.io/docs/guide/strings)
+
+Immutable UTF-8 strings, escapes, interpolation, and backtick raw strings.
+
+### Escaped, Raw & Interpolated Strings
+
+- Double-quoted "..." strings support escapes (\n, \r, \t, \\, \", \', \$, \xHH, \uXXXX, \u{...}) and ${expr} interpolation.
+- Single-quoted '...' strings support escapes without ${...} interpolation.
+- Backtick `...` raw strings disable backslash escapes while preserving ${expr} interpolation.
+- len(s) and indexing s[i] operate on UTF-8 Unicode codepoints rather than raw bytes.
+
+```zera
+let lang = "Zera"
+let raw = `C:\Users\${lang}`
+let uni = "مرحبا 🌍"
+print(raw)
+print(len(uni), uni[0], "zera".upper())
+```
+
+## Booleans & Truthiness (https://zera-language.github.io/docs/guide/booleans)
+
+True, False, logical operators, and truthiness evaluation rules.
+
+### Truthiness Semantics
+
+The values False, Null, 0, 0.0, "" (empty string), [] (empty array), {} (empty map), an empty Range (count == 0), and BigInt(0) are falsy. Every other value is truthy.
+
+```zera
+print(bool(Null), bool(0), bool(""), bool([]), bool({}))
+print(bool(1), bool("a"), bool([0]), (False or "fallback"))
+```
+
+## Operators (https://zera-language.github.io/docs/guide/operators)
+
+Arithmetic, bitwise, comparison, logical, membership, update, and ternary operators.
+
+### Supported Operators
+
+- Arithmetic: +, -, *, /, // (floor div), % (modulo), ** (right-associative power)
+- Bitwise (32-bit integer): &, |, ^, ~
+- Bit Shifts (48-bit Int & BigInt): <<, >>
+- Comparison & Equality: ==, != (strict type equality across distinct non-numeric types), <, <=, >, >=
+- Logical & Conditional: and, or, !, cond ? thenExpr else elseExpr
+- Membership & Type: item in container, obj instanceof Class
+- Assignment & Update: =, +=, -=, *=, /=, //=, %=, **=, &=, |=, ^=, <<=, >>=, prefix/postfix ++ and --
+- Ranges: a..b (inclusive), a...b (exclusive)
+
+```zera
+let n = 5
+print(++n, n++)
+print((n > 5) ? "big" else "small")
+print("er" in "Zera", (1 & 3) | 4)
+```
+
+## Expressions (https://zera-language.github.io/docs/guide/expressions)
+
+Expression evaluation order, short-circuiting, ternary ? else, and indexing.
+
+### Evaluation Semantics
+
+Expressions evaluate left-to-right. Logical and / or short-circuit and return the deciding operand value rather than coercing to Bool. Ternary expressions use ? and the keyword else: condition ? whenTrue else whenFalse.
+
+## Statements & Blocks (https://zera-language.github.io/docs/guide/statements)
+
+Statement forms, explicit : ... end blocks, and line-oriented structure.
+
+### Explicit Block Syntax
+
+Zera uses : to open a block and end to close it. Standalone lexical scopes can also be opened directly with : ... end.
+
+```zera
+let x = "outer"
+:
+    let x = "inner"
+    print(x)
+end
+print(x)
+```
+
+## Conditions & Match (https://zera-language.github.io/docs/guide/conditions)
+
+if / elif / else if / else branching and structured match / case / default statements.
+
+### if / elif / else and match
+
+Zera supports both elif and else if inside conditionals. match statements evaluate the subject expression once, compare patterns using == without automatic fallthrough, allow multi-pattern cases (case a, b:), allow empty case bodies that exit cleanly, and support an optional final default: clause.
+
+```zera
+fn grade(score):
+    if score >= 90: return "A"
+    elif score >= 75: return "B"
+    else: return "C" end
+end
+
+fn handle(cmd):
+    match cmd:
+        case "start", "run":
+            return "running"
+        case "noop":
+        default:
+            return "idle"
+    end
+end
+print(grade(92), handle("run"), handle("other"))
+```
+
+## Loops (https://zera-language.github.io/docs/guide/loops)
+
+while, do ... while, for ... in loops, break, and continue.
+
+### while, do-while & for-in
+
+for loops support 1 or 2 loop variables over Ranges, Arrays, Maps (key or key, value), and UTF-8 Strings ([index,] char). In do: ... while (cond), continue jumps directly to the post-body condition.
+
+```zera
+let sum = 0
+for i in 1..5:
+    if i == 3: continue end
+    sum += i
+end
+
+let items = []
+for k, v in {"x": 10, "y": 20}:
+    items.append("${k}=${v}")
+end
+
+let n = 0
+do:
+    n++
+while (n < 3)
+print(sum, items, n)
+```
+
+## Functions & Arrow Lambdas (https://zera-language.github.io/docs/guide/functions)
+
+Named fn declarations, anonymous function expressions, concise => lambdas, recursion, and first-class callables.
+
+### Named Functions, Anonymous Expressions & Arrow Lambdas
+
+Zera distinguishes multi-line anonymous function expressions (`fn(x): ... end`, formatted as `<anonymous function>`) from single-expression arrow lambdas (`fn(x) => expr`, formatted as `<lambda>`). Named functions and class methods also support the `=> expr` shorthand (`fn triple(x) => x * 3`, formatted as `<function triple>`).
+
+```zera
+fn applyTwice(f, x) => f(f(x))
+
+let anon = fn(v): return v + 1 end
+let dbl = fn(v) => v * 2
+
+print(applyTwice(anon, 10), applyTwice(dbl, 3))
+print(applyTwice, anon, dbl)
+```
+
+## Parameters (Defaults & Rest) (https://zera-language.github.io/docs/guide/parameters)
+
+Required parameters, left-to-right default expressions, and trailing ...rest arrays.
+
+### Default Values & ...rest
+
+Default parameter expressions are evaluated at call time only when the corresponding argument is omitted, and later defaults may reference earlier parameters. A trailing ...rest parameter collects any extra arguments into an Array.
+
+```zera
+fn formatLine(prefix = "[", suffix = "]", ...items):
+    return prefix + items.join(", ") + suffix
+end
+
+print(formatLine("<", ">", "a", "b", "c"))
+print(formatLine())
+```
+
+## Return Values (https://zera-language.github.io/docs/guide/return-values)
+
+Implicit Null returns, early return, and interaction with finally.
+
+### Returning from Functions & Initializers
+
+Functions without an explicit return value implicitly return Null. Executing return inside a try block evaluates the return expression first, runs any enclosing finally cleanup blocks, and then returns the saved value. Bare return; inside init() is permitted for early exit, whereas returning a value from init() is a compile error.
+
+## Closures (https://zera-language.github.io/docs/guide/closures)
+
+Lexical upvalue capture, per-iteration for-loop bindings, and upvalue closing.
+
+### Upvalues & Loop Closures
+
+Inner functions capture enclosing locals by reference via zeraObjUpvalue. When stack frames unwind or scopes exit, OP_CLOSE_UPVALUE moves captured values onto the heap. for ... in opens a fresh lexical scope per iteration so lambdas inside loops capture distinct iteration variables.
+
+```zera
+let fns = []
+for i in 1..3:
+    fns.append(fn(): return i * 10 end)
+end
+print(fns[0](), fns[1](), fns[2]())
+```
+
+## Structs & Structured Data (https://zera-language.github.io/docs/guide/structs)
+
+How structured records are represented in Zera using Classes and Maps.
+
+### Classes & Maps Instead of a Separate struct Keyword
+
+Zera does not have a separate struct keyword. Use class declarations with typed or default-initialized fields for structured records with methods and visibility control, or Map literals ({...}) for lightweight key-value records.
+
+```zera
+class Point:
+    x = 0
+    y = 0
+    init(x = 0, y = 0):
+        self.x = x
+        self.y = y
+    end
+end
+
+let p = new Point(3, 4)
+print(p.x, p.y)
+```
+
+## Classes & Visibility (https://zera-language.github.io/docs/guide/classes)
+
+Class declarations, field defaults, init constructors, and public/protected/private modifiers.
+
+### Visibility Modifiers & Field Initializers
+
+Class members default to public. Prefixing fields or methods with protected restricts access to the declaring class and its subclasses; private restricts access strictly to methods owned by the declaring class. Violations throw AccessError at runtime.
+
+```zera
+class Counter:
+    private value = 0
+    init(start = 0): self.value = start end
+    inc(step = 1):
+        self.value += step
+        return self.value
+    end
+end
+
+let c = new Counter(10)
+print(c.inc(5))
+```
+
+## Objects & Instantiation (https://zera-language.github.io/docs/guide/objects)
+
+Creating instances with new, field initialization order, and init() constructors.
+
+### Instantiation Lifecycle
+
+Calling new Class(args...) verifies the target is a Class, creates a zeraObjInstance, runs declared field initializers in declaration order (including inherited fields), and invokes init(args...) if defined—always returning the new instance.
+
+## Methods (https://zera-language.github.io/docs/guide/methods)
+
+Instance methods, bound methods, and self binding.
+
+### Method Dispatch & Bound References
+
+Inside methods, self binds to the receiver instance. Reading obj.method without calling it returns a bound method object whose receiver stays attached when invoked later.
+
+```zera
+class Greeter:
+    init(prefix): self.prefix = prefix end
+    greet(name): return "${self.prefix}, ${name}!" end
+end
+
+let g = new Greeter("Hello")
+let fnRef = g.greet
+print(fnRef("Zera"), g.greet("World"))
+```
+
+## Inheritance (https://zera-language.github.io/docs/guide/inheritance)
+
+Single inheritance with of, super calls, instanceof, and inherited visibility.
+
+### class Sub of Base
+
+Subclasses inherit all fields, methods, member visibility metadata, and exception status (isException) from their superclass. Use super.method(...) to call an overridden superclass method.
+
+```zera
+class Animal:
+    init(name): self.name = name end
+    speak(): return "${self.name} makes a sound" end
+end
+
+class Dog of Animal:
+    speak(): return super.speak() + " (woof)" end
+end
+
+let d = new Dog("Rex")
+print(d.speak(), d instanceof Animal)
+```
+
+## Modules, Libraries & Packages (https://zera-language.github.io/docs/guide/modules)
+
+Module caching, isolated scopes, lookup order for stdlib/packages, and loading dynamic C libraries.
+
+### Resolution Order & Scope Isolation
+
+Each module executes once upon first import, caches its zeraObjModule in vm->modules by canonical path or bare name, and keeps its exports and consts tables isolated from callers. Circular imports are detected via importStack and throw ImportError.
+
+| Import Style | Resolution Order & Behavior |
+| --- | --- |
+| Bare name (`import math` / `import raylib`) | 1) Built-in stdlib (`ZERA_STDLIB_PATH` / `stdlib/<name>/init.zera`), 2) Local `./zera_packages/<name>` (walking up parent directories), 3) Global `ZERA_PACKAGES_PATH` / `<exe>/packages/<name>`. Supports both `init.zera` and compiled shared plugins. |
+| Relative file with `.zera` (`import "./utils.zera"`) | Resolves relative to the importing script directory (or CWD in REPL/eval) and runs the Zera module once. |
+| Relative file without extension (`import "./mymath"`) | Checks `./mymath.zera` first; if not found, automatically checks `./mymath.dll` (Windows), `./mymath.so` (Linux), or `./mymath.dylib` (macOS) and invokes `zera_plugin_init`. |
+| Explicit shared library (`import "./mymath.dll"`) | Loads the native shared library directly via LoadLibraryExW / dlopen and exports symbols registered by `zera_plugin_init`. |
+
+Names beginning with `_` (such as internal native bindings `_math` or private helpers `_state`) are skipped automatically by `from mod import *`.
+
+## Imports (https://zera-language.github.io/docs/guide/imports)
+
+Syntax forms for stdlib modules, local files, dynamic libraries, aliases, and selective bindings.
+
+### Supported Import Forms
+
+```zera
+import math
+import random as rng
+from path import join, baseName
+from json import { encode, decode } as { toJson, fromJson }
+
+print(math.gcd(12, 8), baseName("/a/b.zera"), toJson([1, 2]))
+```
+
+```zera
+# Local Zera files
+import "./helpers.zera" as helpers
+from "../shared/config" import VERSION
+
+# Compiled native dynamic libraries (.dll / .so / .dylib)
+import "./mymath" as mathlib
+import "./_native.dll" as raw_plugin
+```
+
+## Async / Await & Event Loop (https://zera-language.github.io/docs/guide/async-event-loop)
+
+Cooperative fiber tasks, Event Loop scheduling, timers, futures, cancellation, and error hooks.
+
+### Async Functions, Lambdas & Combinators
+
+Marking a function, method, or arrow lambda with `async` causes calls to return a suspended/pending fiber Task (`<task ...>`). Use `await` inside async contexts and `asyncio.run(...)` at the top level to drive the Event Loop until Tasks, Futures, and timers (`timeOut`, `interval`, `clearTimer`) complete.
+
+```zera
+import asyncio
+
+async fn fetchPart(id, ms):
+    await asyncio.sleep(ms)
+    return id * 10
+end
+
+async fn main():
+    let fast = async fn(x) => await fetchPart(x, 2)
+    let res = await asyncio.gather([fast(1), fast(2), fetchPart(3, 1)])
+    print(res)
+end
+
+asyncio.run(main())
+```
+
+### Timeouts, Cancellation & Unhandled Errors
+
+Use `task.cancel()` (raises `CancelledError` inside the suspended task so `finally` cleanup runs) or `asyncio.withTimeout(task, ms)` (raises `TimeoutError`). Unhandled background failures are reported automatically or routed to `asyncio.onError(fn(err, task) => ...)`.
+
+```zera
+import asyncio
+
+async fn slowJob():
+    try:
+        await asyncio.sleep(500)
+    finally:
+        print("cleaned up")
+    end
+end
+
+asyncio.run(async fn():
+    try:
+        await asyncio.withTimeout(slowJob(), 5)
+    catch e of TimeoutError:
+        print(e.type)
+    end
+end())
+```
+
+## Error Handling (https://zera-language.github.io/docs/guide/error-handling)
+
+try / catch / finally, typed catch filters, custom exceptions, and exception location metadata.
+
+### Exceptions & Deterministic Cleanup
+
+Use try ... catch [var] [of ErrorClass]: ... finally: ... end to handle errors cleanly. Any subclass of Exception automatically populates public properties `type`, `message`, `stack`, `file`, `source`, `line`, `column`, and `length` when thrown.
+
+```zera
+try:
+    throw new ValueError("bad input")
+catch e of TypeError:
+    print("type:", e.message)
+catch e of ValueError:
+    print(e.type, e.message, "at line", e.line)
+finally:
+    print("cleanup complete")
+end
+```
+
+## Scope & Lifetime (https://zera-language.github.io/docs/guide/scope-and-lifetime)
+
+Lexical block scoping, module vs global fallback, and GC object lifetime.
+
+### Lexical Block Scope & GC Lifetime
+
+Local variables declared inside functions, blocks, if branches, catch clauses, or loops live only for that block scope unless captured by a closure (upvalue), in which case they survive on the heap as long as the closure remains reachable by the mark-sweep garbage collector.
+
+## Types & Value Representation (https://zera-language.github.io/docs/reference/types)
+
+64-bit NaN-boxing layout, fallback struct mode, and heap object tags.
+
+### NaN-Boxing Layout (ZERA_NAN_BOXING)
+
+By default include/zera.h enables ZERA_NAN_BOXING so every zeraValue fits in 64 bits (uint64_t): IEEE-754 doubles occupy non-quiet-NaN encodings, 48-bit small integers set (QNAN | TAG_INT_BIT), Null/False/True use low tags 1/2/3, and heap zeraObj* pointers set (SIGN_BIT | QNAN). When compiled without ZERA_NAN_BOXING, a tagged union struct is used.
+
+## Syntax Rules (https://zera-language.github.io/docs/reference/syntax-rules)
+
+Lexical rules, comment nesting, semicolons, and same-line postfix constraints.
+
+### Lexical & Parsing Rules
+
+- Semicolons (";") are disallowed everywhere and immediately produce a lexical error.
+- Block comments #* ... *# can be nested arbitrarily deep and must be balanced.
+- Call (, index [, and postfix ++/-- tokens must appear on the same source line as the target expression.
+- Numeric literals support optional single underscores between digits (e.g. 1_000_000, 0xFF_00) but forbid leading, trailing, or consecutive underscores.
+
+## Runtime Semantics (https://zera-language.github.io/docs/reference/runtime-semantics)
+
+Equality rules, hashing, integer overflow promotion, and exception diagnostics.
+
+### Key Runtime Rules
+
+- Structural Equality: Arrays and Maps compare deeply with cycle protection.
+- Map Key Hashing: Arrays and Maps are unhashable and raise TypeError when used as Map keys.
+- Cross-Type Numeric Equality: Int(5) == Float(5.0) == BigInt(5) is True.
+- Integer Overflow Promotion: Exceeding 48-bit small Int bounds promotes automatically to heap BigInt rather than overflowing.
+- String & Range Subscripts: Out-of-bounds indices raise IndexError; negative indices count from the end.
+- Object String Representation: `str(val)` and `print(val)` format values uniformly as `<class Name>`, `<Name instance>`, `<function name>`, `<anonymous function>`, `<lambda>`, `<native function>`, `<module name>`, `<range start to end>`, and `<task state>` (with Exception instances formatted as `Type: message`).
+
+## Builtins & Methods Overview (https://zera-language.github.io/docs/builtins/overview)
+
+Summary of global built-in functions, exception classes, and native collection/string methods.
+
+### Inventory
+
+All built-ins, exception types, and collection methods below are synchronized directly with src/vm/zera_builtins.c and src/vm/zera_methods.c. Every entry links to its exact registration line and includes a runnable WebAssembly example.
+
+## Global Built-in Functions (https://zera-language.github.io/docs/builtins/global-functions)
+
+All 25 global built-in functions registered into vm->globals on startup.
+
+### Built-in Functions
+
+## Built-in Exceptions (https://zera-language.github.io/docs/builtins/exceptions)
+
+All 13 built-in Exception hierarchy classes.
+
+### Exception Hierarchy
+
+## Array Methods (https://zera-language.github.io/docs/builtins/array-methods)
+
+All 31 native methods available on Array values.
+
+### Array API Reference
+
+## Map Methods (https://zera-language.github.io/docs/builtins/map-methods)
+
+All 11 native methods available on Map dictionaries.
+
+### Map API Reference
+
+## String Methods (https://zera-language.github.io/docs/builtins/string-methods)
+
+All 42 native UTF-8 String methods and aliases.
+
+### String API Reference
+
+## Range Methods (https://zera-language.github.io/docs/builtins/range-methods)
+
+All 4 native methods available on Range objects.
+
+### Range API Reference
+
+## 1. Setup, Linking & C ABI (https://zera-language.github.io/docs/embedding/setup-and-toolchain)
+
+Chapter 1 — Embed Zera in C, C++, or any C-ABI host, understand shared vs static linking, and choose the right integration path.
+
+### Step 1 — Choose Your Integration Model
+
+Zera exposes its entire embedding and plugin ABI through one self-contained C99 header (`include/zera.h`) wrapped in `extern "C"`. Any language capable of calling standard C shared libraries (C, C++, Zig via `@cImport`, Rust via `extern "C"`) can host Zera or build native extensions for it.
+
+| Model | Who Owns main() | Best For | Primary APIs |
+| --- | --- | --- | --- |
+| Host Embedding | Your C / C++ app | Scripting engines, game/app modding, sandboxed rule runners | zera_newVM, zera_interpret, zera_callGlobal |
+| Host Builtins & C Modules | Your C / C++ app | Exposing host-only APIs (`import game`, global hooks) to embedded scripts | zera_defineBuiltin, zera_registerCModule, zera_moduleExportEntries |
+| Standalone Dynamic Library | zera CLI | Fast native `.dll` / `.so` / `.dylib` libraries imported directly via `import "./lib"` | ZERA_EXPORT zera_plugin_init, zera_valHandle |
+| zpm Native Package | zera CLI + zpm | Distributable cross-platform addons with `Makefile`, `init.zera` wrappers, and semver | zpm create --type native, zpm.json |
+
+- Zero global mutable state: every runtime lives inside an isolated `zeraVM*`, so multiple VMs can coexist safely in one host process.
+- 64-bit NaN-boxed `zeraValue`: fast inline 48-bit `Int`, IEEE-754 `Float`, `Bool`, `Null`, plus GC-managed heap objects (`OBJ_STRING`, `OBJ_ARRAY`, `OBJ_MAP`, `OBJ_RANGE`, `OBJ_HANDLE`, `OBJ_BIGINT`).
+- Shared library macro discipline: compile Zera itself with `-DZERA_BUILD_SHARED`, and compile host applications and dynamic plugins with `-DZERA_SHARED`.
+
+### Step 2 — Build Zera Shared Library & Tooling
+
+Building Zera produces the CLI (`build/bin/zera`), package manager (`build/bin/zpm`), and platform shared library (`zera.dll` + `libzera.dll.a` on Windows, `libzera.so` on Linux, `libzera.dylib` on macOS):
+
+```bash
+git clone https://github.com/zera-language/zera.git
+cd zera
+make            # Builds build/bin/zera, zpm, and shared library
+make env        # Optional: registers PATH, ZERA_HOME, and library paths
+```
+
+### Step 3 — Compile & Link Host Applications (C, C++, Zig)
+
+```bash
+gcc -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o build\bin\app.exe -Lbuild\bin -lzera -lm
+.\build\bin\app.exe
+```
+
+```bash
+cl /nologo /O2 /DZERA_SHARED /Iinclude app.c /Fe:build\bin\app.exe /link /LIBPATH:build\bin zera.lib
+```
+
+```bash
+gcc -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'
+./app
+```
+
+```bash
+clang -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,@executable_path/build/bin
+./app
+```
+
+```bash
+g++ -Iinclude -std=c++17 -O2 -DZERA_SHARED app.cpp -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'
+```
+
+```bash
+zig cc -Iinclude -std=c99 -O2 -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'
+```
+
+## 2. VM Lifecycle & Execution (https://zera-language.github.io/docs/embedding/vm-and-execution)
+
+Chapter 2 — Initialize zeraVM, configure module roots and CLI args, execute scripts, and invoke Zera functions from C or C++.
+
+### Step 1 — Create, Configure, Run & Destroy a VM
+
+Follow a consistent initialization order: allocate the VM with `zera_newVM()`, set optional search paths (`zera_setStdlibDir`, `zera_setPackagesDir`), pass CLI arguments (`zera_setArgs`) and debug flags (`zera_setDebugFlags`), bind built-in standard library modules (`zera_registerStdModules`), execute code, and release everything with `zera_freeVM()`.
+
+```c
+#include <stdio.h>
+#include "zera.h"
+
+int main(int argc, const char** argv) {
+    zeraVM* vm = zera_newVM();
+    if (vm == NULL) return 1;
+
+    zera_setStdlibDir(vm, "stdlib");
+    zera_setPackagesDir(vm, "zera_packages");
+    zera_setArgs(vm, argc, argv);
+    zera_setDebugFlags(vm, false, false, false, false);
+    zera_registerStdModules(vm);
+
+    zeraResult st = zera_interpret(vm, "<host>",
+        "import math
+"
+        "fn square(n): return math.pow(n, 2) end
+");
+
+    if (st == ZERA_SUCCESS) {
+        zeraValue arg = zera_valInt(vm, 9);
+        zeraValue out = zera_valNull();
+        if (zera_callGlobal(vm, "square", 1, &arg, &out)) {
+            printf("9^2 = %.0f\n", zera_asNumber(out));
+        }
+    }
+
+    zera_freeVM(vm);
+    return st == ZERA_SUCCESS ? 0 : 1;
+}
+```
+
+### Step 2 — Globals, Scripts & First-Class Callables
+
+| Function | Purpose |
+| --- | --- |
+| zera_interpret(vm, sourceName, source) | Compiles and executes inline UTF-8 source; returns ZERA_SUCCESS, ZERA_COMPILE_ERROR, or ZERA_RUNTIME_ERROR. |
+| zera_interpretFile(vm, path) | Reads a UTF-8 `.zera` script file from disk and executes it inside `vm`. |
+| zera_setGlobal / zera_getGlobal | Writes or reads top-level variables in `vm` (`zera_getGlobal` returns `false` if undefined). |
+| zera_callGlobal(vm, name, argc, argv, &out) | Looks up a global Zera callable by name and invokes it; returns `false` if missing or if an exception occurs. |
+| zera_callFromC(vm, fnVal, argc, argv, &out) | Invokes any closure, lambda, or bound method validated with `zera_isCallable(fnVal)`. |
+| zera_repl(vm) | Starts Zera interactive REPL loop against `stdin` / `stdout`. |
+
+```c
+/* Script defined: let onTick = fn(dt): return dt * 2.0 end */
+zeraValue cb = zera_valNull();
+if (zera_getGlobal(vm, "onTick", &cb) && zera_isCallable(cb)) {
+    zeraValue dt = zera_valFloat(0.016);
+    zeraValue res = zera_valNull();
+    if (zera_callFromC(vm, cb, 1, &dt, &res)) {
+        printf("Result: %.4f\n", zera_asNumber(res));
+    }
+}
+```
+
+### Step 3 — Clean RAII Wrapper in C++17
+
+```cpp
+#include <memory>
+#include <stdexcept>
+#include "zera.h"
+
+struct ZeraVmDeleter {
+    void operator()(zeraVM* vm) const noexcept { zera_freeVM(vm); }
+};
+
+using UniqueZeraVM = std::unique_ptr<zeraVM, ZeraVmDeleter>;
+
+inline UniqueZeraVM make_zera_vm(const char* stdlibDir = "stdlib") {
+    UniqueZeraVM vm(zera_newVM());
+    if (!vm) throw std::runtime_error("Failed to create zeraVM");
+    zera_setStdlibDir(vm.get(), stdlibDir);
+    zera_registerStdModules(vm.get());
+    return vm;
+}
+```
+
+## 3. Values, Collections & Ranges (https://zera-language.github.io/docs/embedding/values-and-collections)
+
+Chapter 3 — Create, inspect, and mutate Numbers, BigInt, UTF-8 Strings, Arrays, Maps, and Ranges via zera.h.
+
+### Step 1 — Numbers, Booleans & Safe Extraction
+
+| Type | Constructors | Checkers & Readers |
+| --- | --- | --- |
+| Null / Bool | zera_valNull(), zera_valBool(b) | zera_isNull(v), zera_isBool(v), zera_asBool(v) |
+| Int / BigInt | zera_valInt(vm, i64), zera_valBigInt(vm, i64) | zera_isInt(v), zera_tryAsInt(v, &out), zera_asInt(v) |
+| Float / Number | zera_valFloat(f), zera_valNumber(n) | zera_isFloat(v), zera_isNumber(v), zera_asFloat(v), zera_asNumber(v) |
+
+> **Automatic BigInt Promotion:** `zera_valInt(vm, i64)` creates an inline 48-bit integer inside `[-140737488355328, 140737488355327]` and promotes automatically to heap `BigInt` outside that range. Always prefer `zera_tryAsInt(v, &out)` when checking exact 64-bit integer bounds.
+
+### Step 2 — Working with UTF-8 Strings
+
+```c
+/* Both constructors validate UTF-8 input. */
+zeraValue a = zera_valCString(vm, "مرحبا");
+zera_push(vm, a);
+zeraValue b = zera_valString(vm, " Zera", 5);
+zera_push(vm, b);
+
+int bytes = zera_stringLength(a);      /* 10 UTF-8 bytes */
+int chars = zera_stringUtf8Length(a);  /* 5 Unicode codepoints */
+bool same = zera_stringEquals(a, b);   /* false */
+
+zeraValue joined = zera_stringConcat(vm, a, b);
+printf("%s (%d bytes, %d chars)\n",
+       zera_asCString(joined),
+       zera_stringLength(joined),
+       zera_stringUtf8Length(joined));
+
+zera_pop(vm);
+zera_pop(vm);
+```
+
+### Step 3 — Mutating Arrays, Maps & Ranges
+
+```c
+/* 1. Arrays: append, length, get, pop, clear */
+zeraValue arr = zera_valArray(vm);
+zera_push(vm, arr);
+zera_arrayAppend(vm, arr, zera_valInt(vm, 10));
+zera_arrayAppend(vm, arr, zera_valInt(vm, 20));
+
+zeraValue first = zera_arrayGet(arr, 0); /* 10 (returns Null if out of bounds) */
+zeraValue popped = zera_valNull();
+if (zera_arrayPop(arr, &popped)) { /* 20 */ }
+int n = zera_arrayLength(arr);     /* 1 */
+zera_arrayClear(arr);              /* length == 0 */
+zera_pop(vm);
+
+/* 2. Maps: string keys & arbitrary hashable zeraValue keys */
+zeraValue map = zera_valMap(vm);
+zera_push(vm, map);
+zera_mapSetStr(vm, map, "port", zera_valInt(vm, 8080));
+zera_mapSetVal(vm, map, zera_valInt(vm, 1), zera_valCString(vm, "one"));
+if (zera_mapHasVal(map, zera_valInt(vm, 1))) {
+    zeraValue v = zera_valNull();
+    zera_mapGetVal(map, zera_valInt(vm, 1), &v);
+}
+zera_mapDeleteVal(map, zera_valInt(vm, 1));
+zera_mapClearVal(map);
+zera_pop(vm);
+
+/* 3. Ranges: inclusive (..), exclusive (...), float ranges & toArray */
+zeraValue rng = zera_valIntRange(vm, 1, 5, true);
+zera_push(vm, rng);
+int64_t count = zera_rangeLength(rng);        /* 5 */
+zeraValue items = zera_rangeToArray(vm, rng); /* [1, 2, 3, 4, 5] */
+zera_pop(vm);
+```
+
+## 4. Host Builtins, C Modules, GC & Errors (https://zera-language.github.io/docs/embedding/modules-gc-and-errors)
+
+Chapter 4 — Add global builtins and C modules from host applications, protect values from GC, wrap C pointers in Handles, and raise typed exceptions.
+
+### Step 1 — Add Global Builtins & Host C Modules
+
+An embedded host can expose native functionality in two ways: global built-in functions via `zera_defineBuiltin()`, or namespaced modules via `zera_registerCModule()` that scripts import with `import <name>`. Every native callback follows `bool fn(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out)` (`arity >= 0` checks exact arity; `arity = -1` accepts variadic arguments).
+
+```c
+static bool host_log(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
+    for (int i = 0; i < argc; i++) {
+        zera_printValue(args[i]);
+        if (i + 1 < argc) printf(" ");
+    }
+    printf("\n");
+    *out = zera_valNull();
+    return true;
+}
+
+static bool host_div(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
+    (void)argc;
+    if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "div() expects two numbers.");
+    }
+    double denom = zera_asNumber(args[1]);
+    if (denom == 0.0) {
+        return zera_throwError(vm, ZERA_ERR_ZERO_DIVISION, "Division by zero.");
+    }
+    *out = zera_valFloat(zera_asNumber(args[0]) / denom);
+    return true;
+}
+
+void register_host_apis(zeraVM* vm) {
+    /* 1. Global variadic builtin callable without import */
+    zera_defineBuiltin(vm, "hostLog", -1, host_log);
+
+    /* 2. Namespaced module: import engine */
+    zeraValue ver = zera_valInt(vm, 1);
+    const zeraModuleEntry entries[] = {
+        ZERA_MODULE_FN("div", host_div, 2),
+        ZERA_MODULE_VAL("API_VERSION", ver),
+    };
+    zeraObjModule* mod = zera_registerCModule(vm, "engine", entries, 2);
+
+    /* 3. Incremental exports (useful when building dynamic plugins or splitting init) */
+    zera_moduleExportVal(vm, mod, "DEBUG", zera_valBool(false));
+}
+```
+
+### Step 2 — Native Handles, Finalizers & GC Pinning Rules
+
+1. Wrap host C/C++ pointers in `zera_valHandle(vm, ptr, "TagName", myFinalizer)`. When garbage-collected, the runtime calls `myFinalizer(vm, ptr)`.
+2. Validate handles with `zera_isHandle(val, "TagName")` and extract via `zera_asHandleData(val)`. Call `zera_closeHandleValue(vm, val)` for explicit early cleanup (sets internal pointer to `NULL`).
+3. Temporary stack rooting: whenever your C function allocates multiple heap values (`zera_valString`, `zera_valArray`, `zera_valMap`, `zera_valHandle`), push live values onto the VM stack with `zera_push(vm, val)` and balance every push with `zera_pop(vm)`.
+4. Long-lived rooting: if C retains a `zeraValue` across callbacks or frames, pin it with `int id = zera_pinValue(vm, val)`, read it via `zera_getPinnedValue(vm, id)`, and release with `zera_unpinValue(vm, id)`.
+
+```c
+static void box_free(zeraVM* vm, void* ptr) {
+    (void)vm;
+    free(ptr);
+}
+
+/* Allocate and wrap safely */
+int* box = (int*)malloc(sizeof(int));
+*box = 42;
+zeraValue handle = zera_valHandle(vm, box, "HostBox", box_free);
+
+/* Long-lived pin across GC cycles */
+int pinId = zera_pinValue(vm, handle);
+zera_collectGarbage(vm); /* handle stays alive because it is pinned */
+assert(zera_isHandle(zera_getPinnedValue(vm, pinId), "HostBox"));
+zera_unpinValue(vm, pinId);
+```
+
+### Step 3 — Raising Typed Zera Exceptions (`zera_throwError`)
+
+`zera_throwError(vm, kind, fmt, ...)` constructs a real Zera exception with stack trace and always returns `false`, allowing native functions to exit cleanly with `return zera_throwError(...);`.
+
+| zeraErrorKind Constant | Zera Exception Class |
+| --- | --- |
+| ZERA_ERR_RUNTIME | RuntimeError |
+| ZERA_ERR_TYPE | TypeError |
+| ZERA_ERR_VALUE | ValueError |
+| ZERA_ERR_ZERO_DIVISION | ZeroDivisionError |
+| ZERA_ERR_INDEX | IndexError |
+| ZERA_ERR_KEY | KeyError |
+| ZERA_ERR_NAME | NameError |
+| ZERA_ERR_ATTRIBUTE | AttributeError |
+| ZERA_ERR_ACCESS | AccessError |
+| ZERA_ERR_IMPORT | ImportError |
+
+## 5. Dynamic Libraries (.dll / .so / .dylib) (https://zera-language.github.io/docs/embedding/dynamic-libraries)
+
+Chapter 5 — Build standalone dynamic libraries in C, C++, or Zig, and import and call them directly from Zera scripts without zpm.
+
+### Step 1 — Write a Standalone Dynamic Library (C or C++)
+
+Zera can load any C99, C++, or Zig shared library directly at runtime without recompiling the Zera binary or creating a `zpm` package. Your library only needs to include `include/zera.h`, link against Zera (`-DZERA_SHARED -lzera`), and export one entry point with `ZERA_EXPORT`: `bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`.
+
+```c
+#include "zera.h"
+
+static bool native_add(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
+    (void)argc;
+    if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "add() expects two numbers.");
+    }
+    if (zera_isFloat(args[0]) || zera_isFloat(args[1])) {
+        *out = zera_valFloat(zera_asNumber(args[0]) + zera_asNumber(args[1]));
+    } else {
+        int64_t a = 0, b = 0;
+        if (!zera_tryAsInt(args[0], &a) || !zera_tryAsInt(args[1], &b)) {
+            *out = zera_valFloat(zera_asNumber(args[0]) + zera_asNumber(args[1]));
+        } else {
+            *out = zera_valInt(vm, a + b);
+        }
+    }
+    return true;
+}
+
+ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
+    zeraValue ver = zera_valCString(vm, "1.0.0");
+    zera_push(vm, ver);
+    zera_moduleExportVal(vm, mod, "VERSION", ver);
+    zera_pop(vm);
+
+    const zeraModuleEntry entries[] = {
+        ZERA_MODULE_FN("add", native_add, 2),
+    };
+    return zera_moduleExportEntries(vm, mod, entries, 1);
+}
+```
+
+If you author the plugin in C++, wrap `zera_plugin_init` inside `extern "C"` so C++ name mangling never hides the symbol (`zera.h` already wraps declarations, but your definition needs `extern "C"`):
+
+```cpp
+#include "zera.h"
+
+static bool cpp_mul(zeraVM* vm, int argc, zeraValue* args, zeraValue* out) {
+    (void)argc;
+    if (!zera_isNumber(args[0]) || !zera_isNumber(args[1])) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "mul() expects two numbers.");
+    }
+    *out = zera_valFloat(zera_asNumber(args[0]) * zera_asNumber(args[1]));
+    return true;
+}
+
+extern "C" ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
+    return zera_moduleExportFn(vm, mod, "mul", cpp_mul, 2);
+}
+```
+
+### Step 2 — Compile to .dll / .so / .dylib Directly
+
+Compile your C, C++, or Zig file straight into a shared library. Replace `<ZERA>` with your Zera directory (`%ZERA_HOME%` on Windows, `$ZERA_HOME` on Linux/macOS):
+
+```bash
+gcc -shared -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I"<ZERA>\include" mymath.c -o mymath.dll -L"<ZERA>\build\bin" -lzera -lm
+```
+
+```bash
+cl /nologo /LD /O2 /DZERA_SHARED /I"<ZERA>\include" mymath.c /Fe:mymath.dll /link /LIBPATH:"<ZERA>\build\bin" zera.lib
+```
+
+```bash
+gcc -shared -fPIC -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I"<ZERA>/include" mymath.c -o mymath.so -L"<ZERA>/build/bin" -lzera -lm -Wl,-rpath,'$ORIGIN'
+```
+
+```bash
+clang -shared -fPIC -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I"<ZERA>/include" mymath.c -o mymath.dylib -L"<ZERA>/build/bin" -lzera -lm -Wl,-rpath,@loader_path
+```
+
+```bash
+# C++ plugin
+g++ -shared -fPIC -O2 -std=c++17 -DZERA_SHARED -I"<ZERA>/include" mymath_cpp.cpp -o mymath_cpp.so -L"<ZERA>/build/bin" -lzera -lm
+
+# Zig C-ABI compiler (`zig cc`)
+zig cc -shared -fPIC -O2 -std=c99 -DZERA_SHARED -I"<ZERA>/include" mymath.c -o mymath.so -L"<ZERA>/build/bin" -lzera -lm
+```
+
+### Step 3 — Import & Call the Dynamic Library in Zera
+
+Place the compiled library next to your script (or in a relative subfolder) and import it with a file path (`./...` or `../...`). When you omit the file extension (`import "./mymath"`), Zera checks `./mymath.zera` first and automatically falls back to `./mymath.dll` (Windows), `./mymath.so` (Linux), or `./mymath.dylib` (macOS). You can also pass the extension explicitly (`import "./mymath.dll"`) or destructure functions (`from "./mymath" import add`).
+
+```zera
+import "./mymath" as mathlib
+from "./mymath" import add
+
+print(mathlib.VERSION)
+print(mathlib.add(10, 32))
+print(add(1.5, 2.25))
+```
+
+```bash
+zera main.zera
+# Output:
+# 1.0.0
+# 42
+# 3.75
+```
+
+### Step 4 — Stateful Plugins, Loader Internals & Troubleshooting
+
+For C structs or native resources (graphics contexts, sockets, files) that outlive a single call, wrap the allocated pointer in `zera_valHandle()` with a GC finalizer:
+
+```c
+#include <stdlib.h>
+#include "zera.h"
+
+typedef struct {
+    int64_t value;
+} CounterState;
+
+static void counter_free(zeraVM* vm, void* data) {
+    (void)vm;
+    free(data);
+}
+
+static bool pkg_newCounter(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out) {
+    (void)argCount;
+    int64_t initial = 0;
+    if (!zera_tryAsInt(args[0], &initial)) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Counter initial value must be an Int.");
+    }
+    CounterState* st = (CounterState*)malloc(sizeof(CounterState));
+    if (st == NULL) {
+        return zera_throwError(vm, ZERA_ERR_RUNTIME, "Out of memory allocating Counter.");
+    }
+    st->value = initial;
+    *out = zera_valHandle(vm, st, "Counter", counter_free);
+    return true;
+}
+
+static bool pkg_add(zeraVM* vm, int argCount, zeraValue* args, zeraValue* out) {
+    (void)argCount;
+    if (!zera_isHandle(args[0], "Counter")) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Expected a Counter handle.");
+    }
+    int64_t delta = 0;
+    if (!zera_tryAsInt(args[1], &delta)) {
+        return zera_throwError(vm, ZERA_ERR_TYPE, "Delta must be an Int.");
+    }
+    CounterState* st = (CounterState*)zera_asHandleData(args[0]);
+    if (st == NULL) {
+        return zera_throwError(vm, ZERA_ERR_VALUE, "Counter handle is closed.");
+    }
+    st->value += delta;
+    *out = zera_valInt(vm, st->value);
+    return true;
+}
+
+ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
+    const zeraModuleEntry entries[] = {
+        ZERA_MODULE_FN("newCounter", pkg_newCounter, 1),
+        ZERA_MODULE_FN("add",        pkg_add,        2),
+    };
+    return zera_moduleExportEntries(vm, mod, entries, 2);
+}
+```
+
+| Symptom / Error | Cause & Solution |
+| --- | --- |
+| ImportError: Missing 'zera_plugin_init' symbol | Forgot `ZERA_EXPORT`, forgot `extern "C"` in C++, or misspelled `zera_plugin_init`. |
+| LoadLibraryExW failed (Win32 error 126) | Windows could not find `zera.dll` or a dependent DLL. Put `zera/build/bin` on `PATH` (via `make env`) or copy dependent DLLs next to your plugin. |
+| dlopen: libzera.so: cannot open shared object file | Add `-Wl,-rpath,<ZERA>/build/bin` when linking or export `LD_LIBRARY_PATH=<ZERA>/build/bin`. |
+| Dynamic native plugins are disabled in this build | WebAssembly (`__EMSCRIPTEN__`) cannot `dlopen` native binaries; keep browser-compatible fallback in pure Zera if targeting WASM. |
+
+> **Caching & Cleanup Lifecycle:** Zera resolves canonical paths, loads the library via LoadLibraryExW (Windows) or dlopen (POSIX), caches the module in vm->modules so zera_plugin_init runs once, and unloads all library handles in reverse order during zera_freeVM().
+
+## 6. Creating & Publishing Packages (zpm) (https://zera-language.github.io/docs/embedding/native-plugins-and-packages)
+
+Chapter 6 — Create Pure Zera or Native C/C++ packages with zpm, structure init.zera wrappers and zpm.json manifests, and publish to the official registry.
+
+### Step 1 — Package Types (`zera` vs `native`)
+
+Zera packages come in two explicit types declared in `zpm.json`: pure Zera packages (`type: "zera"`) that require zero compilation, and native addon packages (`type: "native"`) that compile a dynamic C/C++ library (`_name.dll` / `_name.so` / `_name.dylib`) and wrap it in clean Zera classes.
+
+| Property | Pure Zera (`"type": "zera"`) | Native Addon (`"type": "native"`) |
+| --- | --- | --- |
+| Build step needed? | No — ready immediately after install | Yes — runs `build.command` and checks `build.output[PLATFORM]` |
+| Typical files | `zpm.json`, `init.zera`, optional submodules | `zpm.json`, `init.zera`, `Makefile`, `src/_name.c` |
+| WebAssembly compatible? | Yes (pure Zera modules) | No (native dynamic libraries require OS host) |
+| Scaffold command | `zpm create my-utils --type zera` | `zpm create my-addon --type native` |
+
+### Step 2 — Pure Zera Package Structure
+
+```json
+{
+  "name": "my_utils",
+  "version": "1.0.0",
+  "type": "zera",
+  "description": "Reusable helper utilities written in pure Zera.",
+  "author": { "name": "Your Name", "email": "you@example.com" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/your-user/my_utils.git" },
+  "zera": { "version": ">=1.0.0" },
+  "dependencies": {}
+}
+```
+
+```zera
+fn clamp(val, low, high):
+    if val < low: return low end
+    if val > high: return high end
+    return val
+end
+```
+
+### Step 3 — Native C/C++ Package (`Makefile`, `init.zera` & `zpm.json`)
+
+During `zpm install` or `zpm build`, `zpm` verifies all dependencies first (if any dependency fails, installation rolls back cleanly), exports `ZERA_HOME`, `ZERA_INCLUDE_DIR`, and `ZERA_LIB_DIR`, runs your build command, and verifies that the expected platform shared library was produced.
+
+```bash
+CC       = gcc
+ZERA_INC ?= $(ZERA_INCLUDE_DIR)
+ZERA_LIB ?= $(ZERA_LIB_DIR)
+CFLAGS   = -Wall -Wextra -std=c99 -O2 -DZERA_SHARED -I"$(ZERA_INC)"
+
+ifeq ($(OS),Windows_NT)
+  OUT     = _my_pkg.dll
+  LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm
+  RM_OUT  = @if exist $(OUT) del /f /q $(OUT)
+else
+  CFLAGS += -fPIC
+  ifeq ($(shell uname -s),Darwin)
+    OUT     = _my_pkg.dylib
+    LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm -Wl,-rpath,"$(ZERA_LIB)"
+  else
+    OUT     = _my_pkg.so
+    LDFLAGS = -L"$(ZERA_LIB)" -lzera -lm -Wl,-rpath,'$(ZERA_LIB)'
+  endif
+  RM_OUT = @rm -f $(OUT)
+endif
+
+all: $(OUT)
+
+$(OUT): src/_my_pkg.c
+	$(CC) -shared $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+clean:
+	$(RM_OUT)
+```
+
+```zera
+import "./_my_pkg" as _native
+
+class Counter:
+    private handle
+
+    init(initial = 0):
+        self.handle = _native.newCounter(initial)
+    end
+
+    add(delta = 1):
+        return _native.add(self.handle, delta)
+    end
+end
+```
+
+```json
+{
+  "name": "my_pkg",
+  "version": "1.0.0",
+  "type": "native",
+  "description": "Counter utility with native C acceleration.",
+  "author": { "name": "Your Name", "email": "you@example.com" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/your-user/my_pkg.git" },
+  "zera": { "version": ">=1.0.0" },
+  "build": {
+    "command": "make",
+    "clean": "make clean",
+    "output": { "windows": "_my_pkg.dll", "linux": "_my_pkg.so", "macos": "_my_pkg.dylib" }
+  },
+  "dependencies": {}
+}
+```
+
+### Step 4 — Module Lookup Order, Local vs Global (`-g`) & CLI
+
+When a script executes `import my_pkg`, Zera searches in strict order: 1) `stdlib/<name>/init.zera`, 2) project-local `./zera_packages/<name>` (walking up parent folders), and 3) global packages (`ZERA_PACKAGES_PATH` or `<zera>/packages/<name>`). Use `-g` with `zpm install`, `zpm remove`, `zpm update`, or `zpm list` to manage global packages.
+
+```bash
+# Local project workflow (installs into ./zera_packages/)
+zpm init my_app
+zpm install raylib
+zpm build
+
+# Global workflow (installs into ZERA_PACKAGES_PATH / <zera>/packages/)
+zpm install -g raylib
+zpm list -g
+
+# Validate, build, and test a local package directly
+cd my_pkg
+zpm validate .
+zpm build .
+```
+
+### Step 5 — Local Registry Testing & Publishing
+
+```bash
+# 1. Test against a local directory containing multiple packages
+ZERA_REGISTRY_URL=/path/to/local-packages zpm install my_pkg
+
+# 2. Test installing directly from a Git repository URL
+zpm install https://github.com/your-user/my_pkg.git
+```
+
+> **Publishing to the Official Registry:** Open a Pull Request against github.com/zera-language/packages adding your package folder with a valid zpm.json. Once merged, GitHub Actions validates manifests and updates index.json automatically.
+
+## 7. Complete C API Reference (https://zera-language.github.io/docs/embedding/c-api-reference)
+
+Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by include/zera.h.
+
+### Exported C Functions & Macros (include/zera.h)
+
+## Keywords Reference
+
+- `and` (Logical): `a and b` — Short-circuit logical AND; returns the first falsy operand or the last operand.
+- `as` (Modules): `import mod as alias` — Binds an imported module or symbol to a local alias.
+- `async` (Async / Concurrency): `async fn [name](params): ... end | async fn(params) => expr` — Marks a function, method, or lambda as asynchronous so calling it returns a Task scheduled on the Event Loop.
+- `await` (Async / Concurrency): `await taskOrFuture` — Suspends the current async Task until the awaited Task or Future settles, returning its result or rethrowing its error.
+- `break` (Control Flow): `break` — Exits the innermost enclosing loop after running active loop try/finally cleanup.
+- `case` (Control Flow): `case pattern1, pattern2: ...` — Defines one or more equality match patterns inside a match statement (no fallthrough).
+- `catch` (Exceptions): `catch [err] [of Class]: ...` — Catches thrown values or exceptions matching an optional class filter.
+- `class` (OOP): `class Name [of Super]: ... end` — Declares a class with optional single inheritance, fields, visibility, and methods.
+- `const` (Variables): `const X = expr` — Declares an immutable block-scoped or module-scoped constant that must be initialized.
+- `continue` (Control Flow): `continue` — Skips to the next iteration of the enclosing loop after running active loop try/finally cleanup.
+- `default` (Control Flow): `default: ...` — Optional fallback branch at the end of a match statement when no case matches.
+- `do` (Control Flow): `do: ... while (cond)` — Executes the loop body at least once before evaluating the post-condition.
+- `elif` (Control Flow): `elif cond: ...` — Chained conditional branch inside an if statement.
+- `else` (Control Flow): `else: ... | a ? b else c` — Fallback branch in an if statement or false branch in a ternary expression.
+- `end` (Blocks): `... end` — Terminates block constructs (fn, class, if, while, for, match, try, standalone ':' block).
+- `False` (Literals): `False` — Boolean false literal.
+- `finally` (Exceptions): `finally: ...` — Guaranteed cleanup block executed on normal completion, return, break, continue, or uncaught throw.
+- `fn` (Functions): `fn [name](params): ... end | fn(params) => expr` — Declares a named function, multi-line anonymous function expression, or single-expression arrow lambda.
+- `for` (Control Flow): `for k[, v] in iter: ... end` — Iterates over a Range, Array, Map (key or key, value), or UTF-8 String.
+- `from` (Modules): `from mod import sym [as alias]` — Imports specific exported symbols or wildcard '*' from a module.
+- `if` (Control Flow): `if cond: ... end` — Conditional branching statement.
+- `import` (Modules): `import mod | "path.zera" [as alias]` — Loads and caches a standard library, package, or relative file/plugin module.
+- `in` (Operators): `item in container` — Membership check on Array, Map keys, String substrings, or numeric Ranges; also used in for loops.
+- `instanceof` (Operators): `obj instanceof Class` — Checks whether an object is an instance of Class or any subclass of Class.
+- `let` (Variables): `let name [= expr]` — Declares one or more mutable variables (defaults to Null if omitted).
+- `match` (Control Flow): `match subject: case ...: end` — Structured value matching statement against ordered case patterns and optional default.
+- `new` (OOP): `new Class(args...)` — Allocates an instance, initializes fields, and invokes init() if defined.
+- `Null` (Literals): `Null` — The null singleton value representing absence of a value.
+- `of` (OOP / Exceptions): `class Child of Base | catch e of Err` — Specifies superclass inheritance in class declarations or error type filter in catch clauses.
+- `or` (Logical): `a or b` — Short-circuit logical OR; returns the first truthy operand or the last operand.
+- `private` (OOP): `private member` — Restricts class field or method access to methods defined on the declaring class itself.
+- `protected` (OOP): `protected member` — Restricts class field or method access to the declaring class and its subclasses.
+- `public` (OOP): `public member` — Default unrestricted visibility for class fields and methods.
+- `return` (Functions): `return [expr]` — Returns a value (or Null) from the current function after running enclosing finally blocks.
+- `self` (OOP): `self.field` — Refers to the receiver instance inside a class method or field initializer.
+- `super` (OOP): `super.method(args...)` — Accesses or invokes an overridden method on the superclass.
+- `throw` (Exceptions): `throw expr` — Raises an exception value (typically an Exception subclass instance) and unwinds the stack.
+- `True` (Literals): `True` — Boolean true literal.
+- `try` (Exceptions): `try: ... catch ... finally ... end` — Establishes an exception-handling and deterministic cleanup scope.
+- `while` (Control Flow): `while cond: ... end | do: ... while cond` — Condition-controlled loop (or closing condition for do ... while).
+
+## Built-in Functions
+
+- `print(...args)` -> `Null`: Prints space-separated representations of all arguments to stdout followed by a newline.
+- `type(value)` -> `String`: Returns the canonical runtime type name (e.g. 'Null', 'Bool', 'Int', 'Float', 'String', 'Array', 'Map', 'Range', 'Function', 'Class', 'Instance', 'Module', 'Handle').
+- `len(collection)` -> `Int`: Returns the UTF-8 character count for String, element count for Array, entry count for Map, or item count for Range.
+- `str(value)` -> `String`: Converts any Zera value to its string representation.
+- `int(value)` -> `Int`: Converts numbers (truncating Float), Booleans, or base-prefixed/underscored Strings to Int or BigInt. Accepts optional second base argument (0 or 2..36) when value is a String.
+- `float(value)` -> `Float`: Converts Int, BigInt, Bool, or numeric String (including 'inf', '-inf', 'nan', and underscore separators) to IEEE-754 double Float.
+- `bool(value)` -> `Bool`: Converts a value to Bool using Zera truthiness (Null, False, 0, 0.0, "", empty Array/Map/Range are False; all other values are True).
+- `ord(ch)` -> `Int`: Returns the Unicode codepoint integer of a single-character string.
+- `chr(codepoint)` -> `String`: Encodes an integer Unicode codepoint into a single-character UTF-8 String.
+- `isNull(value)` -> `Bool`: Returns True if value is Null.
+- `isBool(value)` -> `Bool`: Returns True if value is True or False.
+- `isNumber(value)` -> `Bool`: Returns True if value is Int, BigInt, or Float.
+- `isInt(value)` -> `Bool`: Returns True for both small 48-bit Int values and arbitrary-precision BigInt integers.
+- `isFloat(value)` -> `Bool`: Returns True if value is an IEEE-754 Float.
+- `isString(value)` -> `Bool`: Returns True if value is a String.
+- `isArray(value)` -> `Bool`: Returns True if value is an Array.
+- `isMap(value)` -> `Bool`: Returns True if value is a Map.
+- `isRange(value)` -> `Bool`: Returns True if value is a Range (.. or ...).
+- `isFunction(value)` -> `Bool`: Returns True if value is a callable closure, bound method, native function, or native method.
+- `isClass(value)` -> `Bool`: Returns True if value is a class object.
+- `isHandle(value)` -> `Bool`: Returns True if value is an opaque native C handle object (OBJ_HANDLE).
+- `isInstance(value)` -> `Bool`: Returns True if value is a class instance.
+- `isObject(value)` -> `Bool`: Returns True if value is heap-allocated (String, Array, Map, BigInt, Function, Class, Instance, Module, Range, Handle).
+- `isModule(value)` -> `Bool`: Returns True if value is an imported module namespace object.
+- `isCallable(value)` -> `Bool`: Alias for isFunction(); returns True if value can be invoked directly with parentheses.
+
+## Built-in Exceptions
+
+- `Exception`: Base class of all built-in and custom Zera exceptions. Populates properties `type`, `message`, `stack`, `file`, `source`, `line`, `column`, and `length` when thrown.
+- `RuntimeError` (of Exception): Raised on general VM runtime failures such as stack overflow, nested try limit overflow, or OS/runtime failures.
+- `TypeError` (of Exception): Raised on incompatible operand types, invalid call targets, argument count mismatches, or constant reassignment.
+- `ValueError` (of Exception): Raised when an argument has the right type but an invalid value (e.g. negative sqrt, invalid JSON, bad int conversion).
+- `ZeroDivisionError` (of Exception): Raised on division, floor division, modulo by zero, or raising zero to a negative power.
+- `IndexError` (of Exception): Raised when indexing an Array, String, or Range out of valid bounds.
+- `KeyError` (of Exception): Raised when reading or popping a missing key from a Map without a fallback value.
+- `NameError` (of Exception): Raised when reading or assigning to an undefined global variable.
+- `AttributeError` (of Exception): Raised when accessing an undefined property or method on an instance, built-in value, or module.
+- `AccessError` (of Exception): Raised when reading, writing, or invoking a private or protected class member from outside its permitted scope.
+- `ImportError` (of Exception): Raised when a module cannot be found, fails to compile, contains an unsafe path spec, or triggers a circular import.
+- `CancelledError` (of Exception): Raised inside a suspended async Task when task.cancel() or asyncio.withTimeout() cancels it.
+- `TimeoutError` (of RuntimeError): Subclass of RuntimeError raised by asyncio.withTimeout() when a Task does not finish within the specified millisecond limit.
+
+## Standard Library Reference
+
+### Module `assert` (https://zera-language.github.io/stdlib/assert)
+
+Descriptive assertion helpers and the AssertionError exception class.
+
+- `assert.isTrue(value, message = Null)` -> `Bool`: Asserts that value is truthy; throws AssertionError otherwise.
+- `assert.isFalse(value, message = Null)` -> `Bool`: Asserts that value is falsy.
+- `assert.isNull(value, message = Null)` -> `Bool`: Asserts that value == Null.
+- `assert.notNull(value, message = Null)` -> `Bool`: Asserts that value != Null.
+- `assert.equal(actual, expected, message = Null)` -> `Bool`: Asserts deep structural value equality between actual and expected.
+- `assert.notEqual(actual, expected, message = Null)` -> `Bool`: Asserts that actual and expected are not equal.
+- `assert.throws(action, expected = Null, message = Null)` -> `Any`: Invokes action() and asserts that it raises an exception (optionally matching expected Class or type name), returning the caught exception.
+- `class assert.AssertionError`: Exception subclass raised when an assertion helper fails.
+
+### Module `asyncio` (https://zera-language.github.io/stdlib/asyncio)
+
+Cooperative Event Loop, fiber-backed async/await Tasks, Futures, timers, cancellation, and combinators.
+
+- `asyncio.run(...target)` -> `Any`: Runs the Event Loop until the given Task/Future settles (or until all timers/tasks finish with 0 arguments).
+- `asyncio.sleep(ms)` -> `Task`: Returns a Future that completes after at least ms milliseconds.
+- `asyncio.yield()` -> `Task`: Yields execution of the current async Task back to the Event Loop for one tick.
+- `asyncio.spawn(...fnAndArgs)` -> `Task`: Schedules an async callable with optional arguments concurrently on the Event Loop and returns its Task.
+- `asyncio.future()` -> `Task`: Creates a pending manual Future (Task) that can be settled via .resolve(value) or .reject(err).
+- `asyncio.resolve(...value)` -> `Task`: Creates an already-completed Future holding value (defaults to Null).
+- `asyncio.reject(error)` -> `Task`: Creates an already-failed Future holding error.
+- `asyncio.gather(tasks)` -> `Task`: Waits for all Tasks/Futures in tasks to complete and returns an Array of results (fails fast on first error).
+- `asyncio.allSettled(tasks)` -> `Task`: Waits for all Tasks/Futures and returns an Array of {status, value/error} maps without failing fast.
+- `asyncio.race(tasks)` -> `Task`: Settles with the result or error of the first Task/Future in tasks to finish.
+- `asyncio.withTimeout(task, ms)` -> `Task`: Cancels task and rejects with TimeoutError if it does not settle within ms milliseconds.
+- `asyncio.timeOut(callback, ms)` -> `Int`: Schedules callback to run once after ms milliseconds and returns a timer ID.
+- `asyncio.interval(callback, ms)` -> `Int`: Schedules callback to run repeatedly every ms milliseconds until clearTimer(id) is called.
+- `asyncio.clearTimer(timerId)` -> `Bool`: Cancels an active timeOut or interval timer by its ID; returns True if cancelled.
+- `asyncio.onError(handler)` -> `Null`: Registers a global callback fn(error, task) for unhandled background Task failures (or Null to reset).
+
+### Module `datetime` (https://zera-language.github.io/stdlib/datetime)
+
+Wall-clock timestamps, monotonic high-resolution timer, sleep, calendar math, and DateTime class.
+
+- `datetime.now()` -> `Float`: Current Unix epoch time in fractional seconds.
+- `datetime.nowMs()` -> `Int`: Current Unix epoch time in milliseconds.
+- `datetime.monotonic()` -> `Float`: Monotonic clock in seconds for elapsed-time measurements.
+- `datetime.sleep(seconds)` -> `Null`: Suspends execution for the given non-negative duration in seconds.
+- `datetime.year(ts = Null)` -> `Int`: Local 4-digit year for timestamp (defaults to now).
+- `datetime.month(ts = Null)` -> `Int`: Local month (1..12).
+- `datetime.day(ts = Null)` -> `Int`: Local day of month (1..31).
+- `datetime.hour(ts = Null)` -> `Int`: Local hour (0..23).
+- `datetime.minute(ts = Null)` -> `Int`: Local minute (0..59).
+- `datetime.second(ts = Null)` -> `Int`: Local second (0..60).
+- `datetime.weekday(ts = Null)` -> `Int`: Day of week (0 = Sunday .. 6 = Saturday).
+- `datetime.toMap(ts = Null)` -> `Map`: Returns a Map with year, month, day, hour, minute, second, weekday.
+- `datetime.format(ts = Null, fmt = "%Y-%m-%d %H:%M:%S")` -> `String`: Formats local calendar time using strftime format string.
+- `datetime.fromParts(y, m, d, h = 0, min = 0, s = 0)` -> `Float`: Constructs a local timestamp from calendar parts.
+- `datetime.diffSeconds(a, b)` -> `Float`: Returns a - b as Float seconds.
+- `datetime.isLeapYear(y)` -> `Bool`: Returns True for Gregorian leap years.
+- `datetime.daysInMonth(y, m)` -> `Int`: Returns number of days in month m (1..12) of year y.
+- `class datetime.DateTime`: Object wrapper around a Unix epoch timestamp (defaults to current time).
+  - `.init(ts)`: Creates a DateTime from ts or current time.
+  - `.year()`: 4-digit local year.
+  - `.month()`: Month 1..12.
+  - `.day()`: Day of month 1..31.
+  - `.hour()`: Hour 0..23.
+  - `.minute()`: Minute 0..59.
+  - `.second()`: Second 0..60.
+  - `.weekday()`: Day of week (0 = Sunday .. 6 = Saturday).
+  - `.toMap()`: Returns calendar fields as a Map.
+  - `.format(fmt)`: Formats timestamp using strftime pattern.
+
+### Module `dir` (https://zera-language.github.io/stdlib/dir)
+
+Directory inspection, recursive creation, listing, walking, and removal.
+
+- `dir.exists(dirPath)` -> `Bool`: Returns True if dirPath exists and is a directory.
+- `dir.isDir(dirPath)` -> `Bool`: Returns True if dirPath is an existing directory.
+- `dir.create(dirPath, recursive = False)` -> `Null`: Creates a directory (and parent directories when recursive is True).
+- `dir.remove(dirPath, recursive = False)` -> `Null`: Removes an empty directory, or removes recursively when recursive is True.
+- `dir.rename(src, dst)` -> `Null`: Renames or moves a directory.
+- `dir.list(dirPath)` -> `Array`: Lists immediate child entry names (excluding '.' and '..').
+- `dir.walk(dirPath)` -> `Array`: Recursively walks dirPath and returns relative/joined paths for all entries.
+
+### Module `fs` (https://zera-language.github.io/stdlib/fs)
+
+File I/O primitives, line utilities, withFile() RAII helper, and OOP File handle class.
+
+- `fs.exists(filePath)` -> `Bool`: Returns True if path exists.
+- `fs.isFile(filePath)` -> `Bool`: Returns True if path exists and is a regular file.
+- `fs.size(filePath)` -> `Int`: Returns regular file size in bytes.
+- `fs.read(filePath)` -> `String`: Reads entire file contents into a String.
+- `fs.write(filePath, content)` -> `Null`: Writes (or overwrites) content to filePath in binary mode.
+- `fs.append(filePath, content)` -> `Null`: Appends content to filePath.
+- `fs.copy(src, dst)` -> `Null`: Copies regular file src to dst.
+- `fs.remove(filePath)` -> `Null`: Deletes regular file filePath.
+- `fs.rename(src, dst)` -> `Null`: Renames or moves file src to dst.
+- `fs.readLines(filePath)` -> `Array`: Reads all lines as an Array with CR/LF endings stripped.
+- `fs.open(filePath, mode = "r")` -> `File`: Opens and returns a new File handle object.
+- `fs.withFile(filePath, action, mode = "r")` -> `Any`: Opens filePath, passes the File to action(f), and guarantees f.close() in finally.
+- `fs.writeLines(filePath, lines, lineEnd = "\n")` -> `Any`: Writes an Array of string lines to filePath separated by lineEnd.
+- `class fs.File`: GC-safe buffered file stream wrapping a native FILE* handle.
+  - `.init(filePath, mode)`: Opens a file stream.
+  - `.read(count)`: Reads entire remaining stream or up to count bytes.
+  - `.readLine()`: Reads one line without trailing newline, or Null at EOF.
+  - `.write(text)`: Writes text and returns byte count written.
+  - `.writeLine(text)`: Writes text followed by newline.
+  - `.flush()`: Flushes buffered output to OS/VFS.
+  - `.close()`: Closes the underlying handle immediately.
+  - `.isOpen()`: Returns True while the file handle remains open.
+
+### Module `io` (https://zera-language.github.io/stdlib/io)
+
+Console stdout/stderr stream writers, flusher, and interactive stdin reader.
+
+- `io.write(...args)` -> `Null`: Writes converted arguments to stdout without spaces or newline.
+- `io.writeLine(...args)` -> `Null`: Writes arguments to stdout followed by a newline.
+- `io.writeErr(...args)` -> `Null`: Writes arguments to stderr without newline.
+- `io.writeErrLine(...args)` -> `Null`: Writes arguments to stderr followed by a newline.
+- `io.readLine(prompt = "")` -> `String | Null`: Displays optional prompt and reads one line from stdin (returns Null on EOF).
+- `io.input(prompt = "")` -> `String | Null`: Alias for io.readLine(prompt).
+- `io.flush()` -> `Null`: Flushes stdout and stderr buffers.
+
+### Module `json` (https://zera-language.github.io/stdlib/json)
+
+RFC 8259 compliant JSON encoder, pretty-printer, and decoder.
+
+- `json.encode(value)` -> `String`: Serializes Null, Bool, Int, BigInt, finite Float, String, Array, or string-keyed Map to compact JSON.
+- `json.decode(text)` -> `Any`: Parses an RFC 8259 JSON string into Zera values (throws ValueError on invalid JSON).
+- `json.pretty(value, indent = 2)` -> `String`: Serializes value to indented multi-line JSON (0..16 spaces or custom indent string).
+
+### Module `lang` (https://zera-language.github.io/stdlib/lang)
+
+Runtime version/platform constants, CLI arguments, script caller introspection, and GC telemetry.
+
+- `lang.VERSION`: Semantic Zera runtime version string ("1.0.0").
+- `lang.VERSION_MAJOR`: Major version integer (1).
+- `lang.VERSION_MINOR`: Minor version integer (0).
+- `lang.VERSION_PATCH`: Patch version integer (0).
+- `lang.PLATFORM`: Host target: "windows", "linux", "macos", "wasm", or "unknown".
+- `lang.argv()` -> `Array`: Returns CLI script arguments supplied to the VM.
+- `lang.executable()` -> `String`: Returns path to the running Zera executable (empty string in WASM).
+- `lang.exit(code = 0)` -> `Null`: Terminates the process with exit status code.
+- `lang.scriptFile(depth = 0)` -> `String | Null`: Returns active script source name at call frame depth (0 = caller).
+- `lang.scriptDir(depth = 0)` -> `String`: Returns directory of script at call frame depth (or "." for REPL/eval/wasm).
+- `lang.callStackFiles()` -> `Array`: Returns source filenames across the active call stack from innermost to outermost.
+- `lang.gc()` -> `Int`: Triggers a full mark-sweep garbage collection cycle and returns bytes freed.
+- `lang.memBytes()` -> `Int`: Returns current tracked heap allocation size in bytes.
+- `lang.nextGC()` -> `Int`: Returns current byte threshold for automatic GC.
+- `lang.modules()` -> `Array`: Returns keys of all cached/loaded modules in the VM.
+- `lang.globals()` -> `Array`: Returns names currently bound in vm->globals.
+
+### Module `math` (https://zera-language.github.io/stdlib/math)
+
+Mathematical constants and Python 3-aligned numeric, trigonometric, and BigInt helpers.
+
+- `math.PI`: Archimedes' constant pi (~3.141592653589793).
+- `math.E`: Euler's number e (~2.718281828459045).
+- `math.TAU`: Circle constant 2*PI (~6.283185307179586).
+- `math.INF`: Positive floating-point infinity.
+- `math.NAN`: IEEE-754 quiet Not-a-Number.
+- `math.abs(x)` -> `Number`: Exact absolute value preserving Int/BigInt/Float.
+- `math.sign(x)` -> `Int | Float`: Returns -1, 0, or 1 (or NaN for NaN).
+- `math.floor(x)` -> `Int`: Largest integer <= x.
+- `math.ceil(x)` -> `Int`: Smallest integer >= x.
+- `math.round(x, ndigits = Null)` -> `Int | Float`: Banker's round-half-to-even rounding; returns Int when ndigits is Null.
+- `math.trunc(x)` -> `Int`: Truncates fractional digits toward zero.
+- `math.sqrt(x)` -> `Float`: Square root (throws ValueError for x < 0).
+- `math.cbrt(x)` -> `Float`: Real cube root.
+- `math.pow(a, b)` -> `Float`: Computes a raised to power b.
+- `math.exp(x)` -> `Float`: Returns e^x.
+- `math.log(x, base = Null)` -> `Float`: Natural logarithm, or logarithm in optional base.
+- `math.log2(x)` -> `Float`: Base-2 logarithm.
+- `math.log10(x)` -> `Float`: Base-10 logarithm.
+- `math.sin(x)` -> `Float`: Sine of x (radians).
+- `math.cos(x)` -> `Float`: Cosine of x (radians).
+- `math.tan(x)` -> `Float`: Tangent of x (radians).
+- `math.asin(x)` -> `Float`: Arc sine in [-pi/2, pi/2] for x in [-1, 1].
+- `math.acos(x)` -> `Float`: Arc cosine in [0, pi] for x in [-1, 1].
+- `math.atan(x)` -> `Float`: Arc tangent in [-pi/2, pi/2].
+- `math.atan2(y, x)` -> `Float`: Two-argument quadrant-aware arc tangent.
+- `math.hypot(a, b)` -> `Float`: Euclidean norm sqrt(a^2 + b^2).
+- `math.sinh(x)` -> `Float`: Hyperbolic sine.
+- `math.cosh(x)` -> `Float`: Hyperbolic cosine.
+- `math.tanh(x)` -> `Float`: Hyperbolic tangent.
+- `math.fmod(a, b)` -> `Float`: C IEEE remainder of a / b (throws ValueError on b == 0).
+- `math.gcd(a, b)` -> `Int`: Greatest common divisor supporting BigInt values.
+- `math.factorial(n)` -> `Int`: Exact factorial n! using BigInt (0 <= n <= 10000).
+- `math.min(...values)` -> `Number`: Minimum across numeric arguments, a single Array, or a single Range.
+- `math.max(...values)` -> `Number`: Maximum across numeric arguments, a single Array, or a single Range.
+- `math.isNan(x)` -> `Bool`: Returns True if x is NaN.
+- `math.isInf(x)` -> `Bool`: Returns True if x is positive or negative infinity.
+- `math.isFinite(x)` -> `Bool`: Returns True if x is neither NaN nor Infinity.
+- `math.clamp(x, lo = 0, hi = 1)` -> `Number`: Clamps x into [lo, hi] (throws ValueError if lo > hi).
+- `math.sum(...values)` -> `Number`: Sums variadic numbers, a single Array, or a single Range.
+- `math.prod(...values)` -> `Number`: Multiplies variadic numbers, a single Array, or a single Range.
+- `math.degToRad(deg)` -> `Float`: Converts degrees to radians.
+- `math.radToDeg(rad)` -> `Float`: Converts radians to degrees.
+- `math.lcm(a, b)` -> `Int`: Least common multiple of integers a and b.
+- `math.isEven(n)` -> `Bool`: Returns True if Int n % 2 == 0 (throws TypeError for non-Int).
+- `math.isOdd(n)` -> `Bool`: Returns True if Int n % 2 != 0 (throws TypeError for non-Int).
+
+### Module `os` (https://zera-language.github.io/stdlib/os)
+
+Operating system environment variables, working directory, process info, and shell execution.
+
+- `os.cwd()` -> `String`: Returns current working directory path.
+- `os.chdir(dirPath)` -> `Null`: Changes current working directory.
+- `os.env()` -> `Map`: Returns a Map of all environment variables.
+- `os.getEnv(name, fallback = Null)` -> `Any`: Reads environment variable name or returns fallback if unset.
+- `os.setEnv(name, value)` -> `Null`: Sets environment variable name to value.
+- `os.unsetEnv(name)` -> `Null`: Unsets environment variable name.
+- `os.pid()` -> `Int`: Returns current process ID.
+- `os.cpuCount()` -> `Int`: Returns logical CPU count (native/POSIX) or 1 fallback.
+- `os.homeDir()` -> `String`: Returns user home directory path.
+- `os.tempDir()` -> `String`: Returns system temporary directory path.
+- `os.exec(command)` -> `Int`: Executes a shell command and returns exit status (throws RuntimeError in WebAssembly).
+
+### Module `path` (https://zera-language.github.io/stdlib/path)
+
+Cross-platform filesystem path joining, normalization, splitting, and extension helpers.
+
+- `path.SEP`: Platform directory separator ('/' on POSIX/WASM, '\\' on Windows).
+- `path.join(...parts)` -> `String`: Joins path segments and normalizes separators.
+- `path.baseName(p)` -> `String`: Returns the final path component.
+- `path.dirName(p)` -> `String`: Returns the parent directory portion ('.' if none).
+- `path.extName(p)` -> `String`: Returns the extension including leading '.', or ''.
+- `path.stem(p)` -> `String`: Returns the base filename without its final extension.
+- `path.split(p)` -> `Array`: Splits path into [dirName, baseName].
+- `path.splitExt(p)` -> `Array`: Splits path into [root, extName].
+- `path.normalize(p)` -> `String`: Collapses '.' and '..' segments and redundant separators.
+- `path.isAbs(p)` -> `Bool`: Returns True if path is absolute.
+- `path.resolve(...parts)` -> `String`: Resolves segments against the current working directory into an absolute normalized path.
+
+### Module `random` (https://zera-language.github.io/stdlib/random)
+
+Per-VM deterministic xorshift64* PRNG with uniform, integer range, choice, shuffle, and sampling.
+
+- `random.seed(value = Null)` -> `Null`: Seeds the VM's PRNG state (uses entropy when Null).
+- `random.random()` -> `Float`: Returns a uniform Float in [0.0, 1.0).
+- `random.uniform(low = 0.0, high = 1.0)` -> `Float`: Returns a Float uniformly distributed between finite bounds low and high (throws ValueError on NaN/Infinity).
+- `random.randInt(low, high)` -> `Int`: Returns a random integer in the inclusive interval [low, high].
+- `random.randRange(start, stop = Null, step = 1)` -> `Int`: Returns a random element from range [start, stop) stepping by step (or [0, start) if stop is Null).
+- `random.choice(items)` -> `Any`: Picks one random element from a non-empty Array.
+- `random.shuffle(items)` -> `Array`: Shuffles an Array in place via Fisher-Yates and returns it.
+- `random.sample(items, k = 1)` -> `Array`: Selects k unique elements without replacement into a new Array.
+
+## Native Collection Methods
+
+### Array Methods
+
+- `Array.len()` -> `Int`: Returns the number of elements in the array.
+- `Array.append(value)` -> `Null`: Appends one element to the end of the array in place.
+- `Array.pop(index)` -> `Any`: Removes and returns the last element or the element at the specified index.
+- `Array.insert(index, value)` -> `Null`: Inserts value at the clamped index position.
+- `Array.remove(value)` -> `Null`: Removes the first element equal to value.
+- `Array.reverse()` -> `Array`: Reverses the array elements in place and returns the same array.
+- `Array.reversed()` -> `Array`: Returns a new array containing the elements in reverse order without modifying the receiver.
+- `Array.index(targetOrPredicate)` -> `Int`: Returns the zero-based index of the first matching element, or -1 if not found.
+- `Array.extend(other)` -> `Null`: Appends every element of other to the end of the array in place.
+- `Array.sort(reverseOrComparator)` -> `Array`: Performs an in-place stable merge sort and returns the array.
+- `Array.sorted(reverseOrComparator)` -> `Array`: Returns a new stably sorted copy without mutating the original array.
+- `Array.copy()` -> `Array`: Returns a shallow copy of the array.
+- `Array.clear()` -> `Null`: Removes all elements from the array in place.
+- `Array.contains(value)` -> `Bool`: Returns True if the array contains an element equal to value.
+- `Array.count(value)` -> `Int`: Counts how many elements in the array equal value.
+- `Array.concat(other)` -> `Array`: Returns a new array combining the elements of both arrays.
+- `Array.slice(start, end)` -> `Array`: Returns a shallow sub-array from start up to (but excluding) end.
+- `Array.join(separator)` -> `String`: Converts every element to string and joins them with separator.
+- `Array.flatten()` -> `Array`: Recursively flattens nested arrays (up to 256 nesting levels) into a new flat array.
+- `Array.unique()` -> `Array`: Returns a new array preserving first-occurrence order with duplicate values removed.
+- `Array.sum()` -> `Int | Float`: Sums all numeric elements using exact BigInt arithmetic unless a Float element is present.
+- `Array.max()` -> `Any`: Returns the largest element in a non-empty array.
+- `Array.min()` -> `Any`: Returns the smallest element in a non-empty array.
+- `Array.all()` -> `Bool`: Returns True if all elements are truthy (or the array is empty).
+- `Array.any()` -> `Bool`: Returns True if at least one element is truthy.
+- `Array.filter(callback)` -> `Array`: Returns a new array containing elements for which callback returns a truthy value.
+- `Array.map(callback)` -> `Array`: Transforms each element via callback and returns a new array of results.
+- `Array.reduce(callback, initial)` -> `Any`: Reduces array elements left-to-right into a single accumulated value.
+- `Array.find(targetOrPredicate)` -> `Any`: Returns the first element matching target or satisfying predicate, or Null if none match.
+- `Array.every(predicate)` -> `Bool`: Returns True if predicate returns truthy for every element.
+- `Array.some(predicate)` -> `Bool`: Returns True if predicate returns truthy for at least one element.
+
+### Map Methods
+
+- `Map.len()` -> `Int`: Returns the number of active key-value entries in the map.
+- `Map.has(key)` -> `Bool`: Returns True if key exists in the map.
+- `Map.clear()` -> `Null`: Removes all entries from the map in place.
+- `Map.get(key, fallback)` -> `Any`: Returns the mapped value if present, otherwise fallback (Null if omitted) without throwing KeyError.
+- `Map.keys()` -> `Array`: Returns an array of keys in insertion order.
+- `Map.values()` -> `Array`: Returns an array of values in insertion order.
+- `Map.items()` -> `Array`: Returns an array of [key, value] pairs in insertion order.
+- `Map.copy()` -> `Map`: Returns a shallow copy of the map preserving insertion order.
+- `Map.pop(key, fallback)` -> `Any`: Deletes key and returns its value; returns fallback if supplied, otherwise throws KeyError.
+- `Map.setDefault(key, defaultValue)` -> `Any`: Returns the existing value for key, or inserts and returns defaultValue if absent.
+- `Map.update(other)` -> `Map`: Merges all entries from other into the receiver map in place and returns the map.
+
+### String Methods
+
+- `String.len()` -> `Int`: Returns the UTF-8 character (codepoint) length of the string.
+- `String.capitalize()` -> `String`: Uppercases the first Unicode character and lowercases the rest.
+- `String.center(width, fillchar)` -> `String`: Centers the string within width characters.
+- `String.charCodeAt(index)` -> `Int | Null`: Returns the Unicode codepoint at index, or Null if out of range.
+- `String.contains(sub)` -> `Bool`: Returns True if sub occurs in the string.
+- `String.count(sub)` -> `Int`: Counts non-overlapping occurrences of sub.
+- `String.endsWith(suffix)` -> `Bool`: Returns True if string ends with suffix.
+- `String.index(sub)` -> `Int`: Returns the character index of first occurrence of sub, or -1 if absent.
+- `String.isAlpha()` -> `Bool`: Returns True if non-empty and all characters are Unicode letters.
+- `String.isAlnum()` -> `Bool`: Returns True if non-empty and all characters are Unicode letters or digits.
+- `String.isDigit()` -> `Bool`: Returns True if non-empty and all characters are Unicode decimal digits.
+- `String.isLower()` -> `Bool`: Returns True if there is at least one cased character and all cased characters are lowercase.
+- `String.isSpace()` -> `Bool`: Returns True if non-empty and all characters are Unicode whitespace.
+- `String.isUpper()` -> `Bool`: Returns True if there is at least one cased character and all cased characters are uppercase.
+- `String.lJust(width, fillchar)` -> `String`: Left-justifies the string by padding on the right.
+- `String.lower()` -> `String`: Returns a Unicode-aware lowercase copy of the string.
+- `String.toLowerCase()` -> `String`: Alias for s.lower().
+- `String.toLower()` -> `String`: Alias for s.lower().
+- `String.lStrip()` -> `String`: Strips leading Unicode whitespace.
+- `String.trimStart()` -> `String`: Alias for s.lStrip().
+- `String.trimLeft()` -> `String`: Alias for s.lStrip().
+- `String.repeat(count)` -> `String`: Repeats the string count times.
+- `String.replace(old, new, maxCount)` -> `String`: Replaces occurrences of old with new.
+- `String.rJust(width, fillchar)` -> `String`: Right-justifies the string by padding on the left.
+- `String.rStrip()` -> `String`: Strips trailing Unicode whitespace.
+- `String.trimEnd()` -> `String`: Alias for s.rStrip().
+- `String.trimRight()` -> `String`: Alias for s.rStrip().
+- `String.slice(start, end)` -> `String`: Returns a UTF-8 character slice of the string.
+- `String.split(separator)` -> `Array`: Splits the string into an array of substrings.
+- `String.startsWith(prefix)` -> `Bool`: Returns True if string begins with prefix.
+- `String.strip()` -> `String`: Strips leading and trailing Unicode whitespace.
+- `String.trim()` -> `String`: Alias for s.strip().
+- `String.subStr(start, length)` -> `String`: Extracts up to length characters starting at start.
+- `String.swapCase()` -> `String`: Toggles uppercase and lowercase Unicode characters.
+- `String.title()` -> `String`: Titlecases words in the string.
+- `String.upper()` -> `String`: Returns a Unicode-aware uppercase copy of the string.
+- `String.toUpperCase()` -> `String`: Alias for s.upper().
+- `String.toUpper()` -> `String`: Alias for s.upper().
+- `String.zFill(width)` -> `String`: Pads the string on the left with ASCII zeros, preserving a leading '+' or '-' sign.
+- `String.reverse()` -> `String`: Returns a new string with UTF-8 codepoints in reverse order.
+- `String.concat(...parts)` -> `String`: Concatenates the receiver with zero or more converted arguments.
+- `String.join(array)` -> `String`: Joins elements of array using this string as the separator.
+
+### Range Methods
+
+- `Range.len()` -> `Int`: Returns the number of elements in the range.
+- `Range.isEmpty()` -> `Bool`: Returns True if the range produces zero elements (e.g. an exclusive range where start == end).
+- `Range.contains(value)` -> `Bool`: Returns True if value falls within the range bounds and step.
+- `Range.toArray()` -> `Array`: Materializes the lazy range into a dense Array.
+
+## C Embedding API (`include/zera.h`)
+
+- `static inline double zera_valueToNum(zeraValue value)`
+- `static inline int64_t zera_valueToInt(zeraValue value)`
+- `static inline zeraValue zera_numToValue(double num)`
+- `static inline bool zera_isObjType(zeraValue value, zeraObjType type)`
+- `static inline zeraValue zera_valNull(void)`
+- `static inline zeraValue zera_valBool(bool b)`
+- `static inline zeraValue zera_valFloat(double f)`
+- `static inline zeraValue zera_valNumber(double n)`
+- `static inline bool zera_isNull(zeraValue v)`
+- `static inline bool zera_isBool(zeraValue v)`
+- `static inline bool zera_isInt(zeraValue v)`
+- `static inline bool zera_isFloat(zeraValue v)`
+- `static inline bool zera_isNumber(zeraValue v)`
+- `static inline bool zera_isString(zeraValue v)`
+- `static inline bool zera_isArray(zeraValue v)`
+- `static inline bool zera_isMap(zeraValue v)`
+- `static inline bool zera_isRange(zeraValue v)`
+- `static inline bool zera_isTask(zeraValue v)`
+- `static inline bool zera_isModule(zeraValue v)`
+- `static inline bool zera_asBool(zeraValue v)`
+- `static inline double zera_asFloat(zeraValue v)`
+- `ZERA_API zeraValue zera_valInt(zeraVM* vm, int64_t i64)`
+- `ZERA_API zeraValue zera_valString(zeraVM* vm, const char* s, int len)`
+- `ZERA_API zeraValue zera_valCString(zeraVM* vm, const char* s)`
+- `ZERA_API zeraValue zera_valHandle(zeraVM* vm, void* data, const char* tag, zeraFinalizerFn fn)`
+- `ZERA_API zeraValue zera_valBigInt(zeraVM* vm, int64_t i64)`
+- `ZERA_API zeraValue zera_valArray(zeraVM* vm)`
+- `ZERA_API zeraValue zera_valMap(zeraVM* vm)`
+- `ZERA_API zeraValue zera_valIntRange(zeraVM* vm, int64_t start, int64_t end, bool inclusive)`
+- `ZERA_API zeraValue zera_valFloatRange(zeraVM* vm, double start, double end, bool inclusive)`
+- `ZERA_API bool zera_isHandle(zeraValue v, const char* tag)`
+- `ZERA_API bool zera_tryAsInt(zeraValue v, int64_t* out)`
+- `ZERA_API int64_t zera_asInt(zeraValue v)`
+- `ZERA_API double zera_asNumber(zeraValue v)`
+- `ZERA_API const char* zera_asCString(zeraValue v)`
+- `ZERA_API void* zera_asHandleData(zeraValue v)`
+- `ZERA_API void zera_closeHandleValue(zeraVM* vm, zeraValue handle)`
+- `ZERA_API int zera_stringLength(zeraValue str)`
+- `ZERA_API int zera_stringUtf8Length(zeraValue str)`
+- `ZERA_API bool zera_stringEquals(zeraValue a, zeraValue b)`
+- `ZERA_API zeraValue zera_stringConcat(zeraVM* vm, zeraValue a, zeraValue b)`
+- `ZERA_API int zera_arrayLength(zeraValue array)`
+- `ZERA_API zeraValue zera_arrayGet(zeraValue array, int index)`
+- `ZERA_API bool zera_arrayAppend(zeraVM* vm, zeraValue array, zeraValue val)`
+- `ZERA_API bool zera_arrayPop(zeraValue array, zeraValue* out)`
+- `ZERA_API bool zera_arrayClear(zeraValue array)`
+- `ZERA_API int64_t zera_rangeLength(zeraValue range)`
+- `ZERA_API zeraValue zera_rangeToArray(zeraVM* vm, zeraValue range)`
+- `ZERA_API zeraVM* zera_newVM(void)`
+- `ZERA_API void zera_freeVM(zeraVM* vm)`
+- `ZERA_API zeraResult zera_interpret(zeraVM* vm, const char* sourceName, const char* source)`
+- `ZERA_API zeraResult zera_interpretFile(zeraVM* vm, const char* path)`
+- `ZERA_API bool zera_callGlobal(zeraVM* vm, const char* name, int argCount, zeraValue* args, zeraValue* out)`
+- `ZERA_API bool zera_callFromC(zeraVM* vm, zeraValue callee, int argCount, zeraValue* args, zeraValue* out)`
+- `ZERA_API void zera_push(zeraVM* vm, zeraValue value)`
+- `ZERA_API zeraValue zera_pop(zeraVM* vm)`
+- `ZERA_API void zera_defineBuiltin(zeraVM* vm, const char* name, int arity, zeraBuiltinFn function)`
+- `ZERA_API void zera_setGlobal(zeraVM* vm, const char* name, zeraValue value)`
+- `ZERA_API bool zera_getGlobal(zeraVM* vm, const char* name, zeraValue* out)`
+- `ZERA_API bool zera_throwError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)`
+- `ZERA_API const char* zera_version(void)`
+- `ZERA_API void zera_setDebugFlags(zeraVM* vm, bool printCode, bool trace, bool stressGC, bool logGC)`
+- `ZERA_API void zera_setArgs(zeraVM* vm, int argc, const char* const* argv)`
+- `ZERA_API zeraObjModule* zera_registerCModule(zeraVM* vm, const char* name, const zeraModuleEntry* entries, int count)`
+- `ZERA_API void zera_registerStdModules(zeraVM* vm)`
+- `ZERA_API bool zera_moduleExportFn(zeraVM* vm, zeraObjModule* mod, const char* name, zeraBuiltinFn fn, int arity)`
+- `ZERA_API bool zera_moduleExportVal(zeraVM* vm, zeraObjModule* mod, const char* name, zeraValue val)`
+- `ZERA_API bool zera_moduleExportEntries(zeraVM* vm, zeraObjModule* mod, const zeraModuleEntry* entries, int count)`
+- `ZERA_API bool zera_isCallable(zeraValue v)`
+- `ZERA_API bool zera_mapSetStr(zeraVM* vm, zeraValue map, const char* key, zeraValue val)`
+- `ZERA_API bool zera_mapGetStr(zeraValue map, const char* key, zeraValue* out)`
+- `ZERA_API bool zera_mapSetVal(zeraVM* vm, zeraValue map, zeraValue key, zeraValue val)`
+- `ZERA_API bool zera_mapGetVal(zeraValue map, zeraValue key, zeraValue* out)`
+- `ZERA_API bool zera_mapHasVal(zeraValue map, zeraValue key)`
+- `ZERA_API bool zera_mapDeleteVal(zeraValue map, zeraValue key)`
+- `ZERA_API bool zera_mapClearVal(zeraValue map)`
+- `ZERA_API int zera_pinValue(zeraVM* vm, zeraValue value)`
+- `ZERA_API void zera_unpinValue(zeraVM* vm, int refId)`
+- `ZERA_API zeraValue zera_getPinnedValue(zeraVM* vm, int refId)`
+- `ZERA_API zeraValue zera_newFuture(zeraVM* vm)`
+- `ZERA_API bool zera_resolveFuture(zeraVM* vm, zeraValue future, zeraValue value)`
+- `ZERA_API bool zera_rejectFuture(zeraVM* vm, zeraValue future, zeraValue error)`
+- `ZERA_API bool zera_rejectFutureError(zeraVM* vm, zeraValue future, zeraErrorKind kind, const char* format, ...)`
+- `ZERA_API bool zera_cancelTask(zeraVM* vm, zeraValue task, const char* reason)`
+- `ZERA_API uint64_t zera_loopSetTimer(zeraVM* vm, double delayMs, zeraValue futureOrFn, bool repeat)`
+- `ZERA_API bool zera_loopCancelTimer(zeraVM* vm, uint64_t timerId)`
+- `ZERA_API int zera_loopAddHook(zeraVM* vm, zeraLoopTickFn tickFn, zeraLoopHasPendingFn pendingFn, zeraLoopCleanupFn cleanupFn, void* userData)`
+- `ZERA_API void zera_loopRemoveHook(zeraVM* vm, int hookId)`
+- `ZERA_API bool zera_loopRun(zeraVM* vm, zeraValue targetTask, zeraValue* out)`
+- `ZERA_API void zera_setStdlibDir(zeraVM* vm, const char* dir)`
+- `ZERA_API void zera_setPackagesDir(zeraVM* vm, const char* dir)`
+- `ZERA_API char* zera_readFileBytes(const char* path, char* errBuf, size_t errCap)`
+- `ZERA_API void zera_freeFileBytes(char* buffer)`
+- `ZERA_API void zera_collectGarbage(zeraVM* vm)`
+- `ZERA_API void zera_printValue(zeraValue value)`
+- `ZERA_API void zera_repl(zeraVM* vm)`
