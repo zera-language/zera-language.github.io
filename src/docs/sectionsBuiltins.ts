@@ -6,7 +6,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'Builtins & Methods Overview',
     summary: 'Summary of global built-in functions, exception classes, and native collection/string methods.',
-    sources: [{ file: 'src/vm/zera_builtins.c', line: 1 }, { file: 'src/vm/zera_methods.c', line: 1 }],
     sections: [
       {
         id: 'summary',
@@ -14,7 +13,7 @@ export const builtinsPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'All built-ins, exception types, and collection methods below are synchronized directly with src/vm/zera_builtins.c and src/vm/zera_methods.c. Every entry links to its exact registration line and includes a runnable WebAssembly example.',
+            text: 'This reference lists the public built-in functions, exception types, and collection methods available to Zera programs. Where an example is marked runnable, you can try it in the WebAssembly Playground.',
           },
           { type: 'api-component', component: 'builtins-overview' },
         ],
@@ -25,8 +24,7 @@ export const builtinsPages: DocPage[] = [
     slug: 'builtins/global-functions',
     category: 'builtins',
     title: 'Global Built-in Functions',
-    summary: 'All 25 global built-in functions registered into vm->globals on startup.',
-    sources: [{ file: 'src/vm/zera_builtins.c', line: 391 }],
+    summary: 'The global built-in functions available without importing a module.',
     sections: [
       {
         id: 'global-list',
@@ -40,7 +38,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'Built-in Exceptions',
     summary: 'All 13 built-in Exception hierarchy classes.',
-    sources: [{ file: 'src/vm/zera_builtins.c', line: 479 }],
     sections: [
       {
         id: 'exception-hierarchy',
@@ -54,7 +51,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'Array Methods',
     summary: 'All 31 native methods available on Array values.',
-    sources: [{ file: 'src/vm/zera_methods.c', line: 917 }],
     sections: [
       {
         id: 'array-methods',
@@ -68,7 +64,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'Map Methods',
     summary: 'All 11 native methods available on Map dictionaries.',
-    sources: [{ file: 'src/vm/zera_methods.c', line: 1112 }],
     sections: [
       {
         id: 'map-methods',
@@ -82,7 +77,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'String Methods',
     summary: 'All 42 native UTF-8 String methods and aliases.',
-    sources: [{ file: 'src/vm/zera_methods.c', line: 1722 }],
     sections: [
       {
         id: 'string-methods',
@@ -96,7 +90,6 @@ export const builtinsPages: DocPage[] = [
     category: 'builtins',
     title: 'Range Methods',
     summary: 'All 4 native methods available on Range objects.',
-    sources: [{ file: 'src/vm/zera_methods.c', line: 1815 }],
     sections: [
       {
         id: 'range-methods',

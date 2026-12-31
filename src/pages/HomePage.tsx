@@ -1,464 +1,66 @@
-import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  BookOpen,
-  Boxes,
-  Braces,
-  Code2,
-  Cpu,
-  ExternalLink,
-  Languages,
-  Lock,
-  Package,
-  Puzzle,
-  ShieldAlert,
-  Sparkles,
-  Terminal,
-} from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpen, Boxes, Braces, Check, Code2, Languages, Package, Play, Search, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import { ZeraLogo } from '../components/ZeraLogo';
 import { ZeraCodeBlock } from '../components/ZeraCodeBlock';
 import { apiMeta, showcaseExamples } from '../lib/apiData';
 import { useAppContext } from '../i18n/I18nContext';
 
+const featureData = [
+  { icon: Code2, en: 'Readable syntax', ar: 'صياغة سهلة القراءة', enDesc: 'Explicit blocks, expressive control flow, and no ceremony around simple programs.', arDesc: 'كتل واضحة وتحكم تعبيري في سير التنفيذ دون تعقيد غير ضروري.', to: '/docs/guide/statements' },
+  { icon: Languages, en: 'UTF-8 strings', ar: 'نصوص UTF-8', enDesc: 'Work with Unicode text, interpolation, raw strings, indexing, and practical string methods.', arDesc: 'تعامل مع النصوص العالمية وinterpolation وraw strings وطرائق النصوص.', to: '/docs/guide/strings' },
+  { icon: Sparkles, en: 'Useful data types', ar: 'أنواع بيانات عملية', enDesc: 'Numbers, Arrays, Maps, Ranges, functions, classes, and modules for real programs.', arDesc: 'أعداد وقوائم وخرائط ونطاقات ودوال وأصناف ووحدات لبناء برامج فعلية.', to: '/docs/guide/data-types' },
+  { icon: Braces, en: 'Functions that compose', ar: 'دوال قابلة لإعادة الاستخدام', enDesc: 'First-class functions, closures, defaults, rest parameters, and concise lambdas.', arDesc: 'دوال من الدرجة الأولى وClosures وقيم افتراضية و...rest وLambdas مختصرة.', to: '/docs/guide/functions' },
+  { icon: ShieldCheck, en: 'Errors you can handle', ar: 'أخطاء يمكنك التعامل معها', enDesc: 'Use try, catch, finally, and typed exceptions to make failure paths explicit.', arDesc: 'استخدم try وcatch وfinally والاستثناءات المحددة لتنظيم حالات الفشل.', to: '/docs/guide/error-handling' },
+  { icon: Boxes, en: 'A focused standard library', ar: 'مكتبة قياسية مركزة', enDesc: 'Explore modules for files, JSON, paths, math, time, randomness, and system utilities.', arDesc: 'استكشف وحدات الملفات وJSON والمسارات والرياضيات والوقت والعشوائية والنظام.', to: '/stdlib' },
+];
+
 export function HomePage() {
-  const { t, locale } = useAppContext();
+  const { locale } = useAppContext();
   const isAr = locale === 'ar';
+  const heroExample = showcaseExamples[0] || { id: 'hello', code: 'print("Hello from Zera")', file: 'hello.zera' };
+  const examples = showcaseExamples.slice(1, 3).filter(Boolean);
+  const [activeExampleId, setActiveExampleId] = useState(examples[0]?.id || heroExample.id);
+  const activeExample = examples.find((example) => example.id === activeExampleId) || examples[0] || heroExample;
 
-  const heroEx = showcaseExamples[0];
-  const samplePool = [showcaseExamples[2], showcaseExamples[1]].filter(Boolean);
-  const [activeExampleId, setActiveExampleId] = useState(samplePool[0]?.id || 'match-loops');
-  const activeEx = samplePool.find((e) => e.id === activeExampleId) || samplePool[0] || heroEx;
-
-  const features = isAr
+  const learningPath = isAr
     ? [
-        {
-          icon: <Code2 size={16} color="var(--accent)" />,
-          title: 'صياغة واضحة دون فواصل منقوطة',
-          desc: 'كتل برمجية صريحة بـ `: ... end` مع `match/case` و`do/while` وتعليقات `#* ... *#` المتداخلة.',
-          to: '/docs/guide/statements',
-          linkLabel: 'دليل الجمل ←',
-        },
-        {
-          icon: <Languages size={16} color="var(--accent)" />,
-          title: 'دعم أصيل لـ UTF-8 والنصوص',
-          desc: 'معرّفات عالمية متعددة اللغات، وفهرسة وتقطيع حسب الحرف، وتضمين `${expr}` والسلاسل الخام.',
-          to: '/docs/guide/strings',
-          linkLabel: 'دليل النصوص ←',
-        },
-        {
-          icon: <Sparkles size={16} color="var(--accent)" />,
-          title: 'أعداد كبيرة وتراكيب بيانات غنية',
-          desc: 'حسابات دقيقة للأعداد الصحيحة مهما كبرت مع الأعداد العشرية والقوائم والخرائط والنطاقات `..` و`...`.',
-          to: '/docs/guide/data-types',
-          linkLabel: 'أنواع البيانات ←',
-        },
-        {
-          icon: <Braces size={16} color="var(--accent)" />,
-          title: 'دوال وإغلاقات مرنة',
-          desc: 'دوال من الدرجة الأولى ودوال مجهولة وإغلاقات معجّمية وقيم افتراضية ومعامل الباقي `...rest`.',
-          to: '/docs/guide/functions',
-          linkLabel: 'الدوال والإغلاقات ←',
-        },
-        {
-          icon: <Lock size={16} color="var(--accent)" />,
-          title: 'برمجة كائنية وضوابط وصول',
-          desc: 'أصناف ووراثة بـ `of` واستدعاء `super` مع تطبيق فعلي لمحددات `public` و`protected` و`private`.',
-          to: '/docs/guide/classes',
-          linkLabel: 'الأصناف والكائنات ←',
-        },
-        {
-          icon: <ShieldAlert size={16} color="var(--accent)" />,
-          title: 'استثناءات مهيكلة ونظام وحدات',
-          desc: 'كتل `try/catch/finally` ونظام `async/await` مع Event Loop ومكتبة قياسية من 12 وحدة وتضمين سهل.',
-          to: '/docs/guide/error-handling',
-          linkLabel: 'معالجة الأخطاء ←',
-        },
+        { number: '01', icon: BookOpen, title: 'ابدأ من الصفر', description: 'تعلم المفاهيم الأساسية خطوة بخطوة، من أول متغير إلى أول دالة.', to: '/docs/intro/first-program', action: 'ابدأ التعلم' },
+        { number: '02', icon: Play, title: 'جرّب الفكرة', description: 'اكتب برنامج Zera وشغّله مباشرة في المتصفح عبر Playground.', to: '/playground', action: 'افتح Playground' },
+        { number: '03', icon: Search, title: 'ارجع إلى المرجع', description: 'ابحث عن دالة أو طريقة أو قاعدة صياغة عندما تحتاج إلى إجابة دقيقة.', to: '/docs', action: 'تصفح المرجع' },
       ]
     : [
-        {
-          icon: <Code2 size={16} color="var(--accent)" />,
-          title: 'Clean Block Syntax',
-          desc: 'Semicolon-free `: ... end` blocks, pattern matching with `match/case`, `do/while` loops, and nested `#* ... *#` comments.',
-          to: '/docs/guide/statements',
-          linkLabel: 'Control Flow →',
-        },
-        {
-          icon: <Languages size={16} color="var(--accent)" />,
-          title: 'Native UTF-8 & Strings',
-          desc: 'Unicode identifiers, codepoint-aware indexing and slicing, `${expr}` string interpolation, and backtick raw strings.',
-          to: '/docs/guide/strings',
-          linkLabel: 'Strings & UTF-8 →',
-        },
-        {
-          icon: <Sparkles size={16} color="var(--accent)" />,
-          title: 'Arbitrary-Precision & Collections',
-          desc: 'Exact large-integer arithmetic without overflow alongside floats, dynamic arrays, hash maps, and `..` / `...` ranges.',
-          to: '/docs/guide/data-types',
-          linkLabel: 'Data Types →',
-        },
-        {
-          icon: <Braces size={16} color="var(--accent)" />,
-          title: 'First-Class Functions & Closures',
-          desc: 'Higher-order functions, concise lambdas, lexical closures, default parameter values, and `...rest` variadic arguments.',
-          to: '/docs/guide/functions',
-          linkLabel: 'Functions & Closures →',
-        },
-        {
-          icon: <Lock size={16} color="var(--accent)" />,
-          title: 'OOP & Visibility Controls',
-          desc: 'Classes, single inheritance with `of`, `super` calls, and runtime-enforced `public`, `protected`, and `private` members.',
-          to: '/docs/guide/classes',
-          linkLabel: 'Classes & OOP →',
-        },
-        {
-          icon: <ShieldAlert size={16} color="var(--accent)" />,
-          title: 'Exceptions, Modules & C Plugins',
-          desc: 'Structured `try/catch/finally`, Event Loop `async/await`, isolated modules, a 12-module standard library, native C plugins, and clean C embedding.',
-          to: '/docs/guide/error-handling',
-          linkLabel: 'Error Handling →',
-        },
-      ];
-
-  const ecosystem = isAr
-    ? [
-        {
-          icon: <BookOpen size={16} color="var(--accent)" />,
-          title: 'التوثيق الكامل',
-          desc: 'مرجع شامل لتعلم أساسيات اللغة وقواعدها وبنيتها والمكتبات خطوة بخطوة.',
-          to: '/docs',
-          linkLabel: 'تصفح التوثيق ←',
-        },
-        {
-          icon: <Boxes size={16} color="var(--accent)" />,
-          title: 'المكتبة القياسية',
-          desc: 'وحدات جاهزة للرياضيات والملفات والبيانات والوقت والتنسيق والتعامل مع النظام.',
-          to: '/stdlib',
-          linkLabel: 'استكشف الوحدات ←',
-        },
-        {
-          icon: <Terminal size={16} color="var(--accent)" />,
-          title: 'ساحة التجربة WebAssembly',
-          desc: 'اكتب شيفرة Zera ونفّذها مباشرة في المتصفح دون الحاجة لتثبيت أي أدوات.',
-          to: '/playground',
-          linkLabel: 'افتح ساحة التجربة ←',
-        },
-        {
-          icon: <Package size={16} color="var(--accent)" />,
-          title: 'مدير الحزم (zpm)',
-          desc: 'أداة zpm مدمجة لتنزيل الحزم داخل zera_packages/ وبناء الإضافات الأصلية تلقائياً.',
-          to: '/packages',
-          linkLabel: 'استعراض الحزم ←',
-        },
-        {
-          icon: <Puzzle size={16} color="var(--accent)" />,
-          title: 'إضافات المحررات (VS Code و Antigravity)',
-          desc: 'إضافة رسمية لتلوين الشيفرة والمقتطفات وتشغيل الملفات والتشخيص الفوري أثناء الكتابة.',
-          to: '/docs/intro/editors',
-          linkLabel: 'دليل المحررات ←',
-        },
-        {
-          icon: <Cpu size={16} color="var(--accent)" />,
-          title: 'التضمين عبر C99 والإضافات الأصلية',
-          desc: 'ترويسة C واحدة (`include/zera.h`) لتضمين الآلة الافتراضية وبناء مكتبات أصلية سريعة.',
-          to: '/docs/embedding/c-api-overview',
-          linkLabel: 'دليل التضمين ←',
-        },
-      ]
-    : [
-        {
-          icon: <BookOpen size={16} color="var(--accent)" />,
-          title: 'Documentation',
-          desc: 'Step-by-step guides, language specification, and practical examples.',
-          to: '/docs',
-          linkLabel: 'Read Docs →',
-        },
-        {
-          icon: <Boxes size={16} color="var(--accent)" />,
-          title: 'Standard Library',
-          desc: 'Built-in modules for math, files, JSON, paths, time, randomness, and system utilities.',
-          to: '/stdlib',
-          linkLabel: 'Browse Stdlib →',
-        },
-        {
-          icon: <Terminal size={16} color="var(--accent)" />,
-          title: 'WebAssembly Playground',
-          desc: 'Write and execute real Zera programs directly inside your browser.',
-          to: '/playground',
-          linkLabel: 'Open Playground →',
-        },
-        {
-          icon: <Package size={16} color="var(--accent)" />,
-          title: 'Package Manager (zpm)',
-          desc: 'Built-in zpm CLI to fetch packages into zera_packages/ and build native extensions.',
-          to: '/packages',
-          linkLabel: 'Browse Packages →',
-        },
-        {
-          icon: <Puzzle size={16} color="var(--accent)" />,
-          title: 'Editor Extensions (VS Code & Antigravity)',
-          desc: 'Syntax highlighting, async/lambda snippets, file runner, and live parser diagnostics.',
-          to: '/docs/intro/editors',
-          linkLabel: 'Editor Setup →',
-        },
-        {
-          icon: <Cpu size={16} color="var(--accent)" />,
-          title: 'C99 Embedding & Plugins',
-          desc: 'Single-header C99 API (`include/zera.h`) to embed the VM or build native shared plugins.',
-          to: '/docs/embedding/c-api-overview',
-          linkLabel: 'Embedding API →',
-        },
+        { number: '01', icon: BookOpen, title: 'Start from zero', description: 'Learn the fundamentals progressively, from your first variable to your first function.', to: '/docs/intro/first-program', action: 'Start learning' },
+        { number: '02', icon: Play, title: 'Try the idea', description: 'Write a Zera program and run it directly in your browser with the Playground.', to: '/playground', action: 'Open Playground' },
+        { number: '03', icon: Search, title: 'Look it up', description: 'Find a function, method, or syntax rule when you need a precise answer.', to: '/docs', action: 'Browse reference' },
       ];
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="container">
-          <div className="hero-grid">
-            <div>
-              <div className="hero-eyebrow">
-                <ZeraLogo size={22} />
-                <span>ZERA {apiMeta.version}</span>
-              </div>
-              <h1>
-                {isAr
-                  ? 'لغة برمجة واضحة، عملية، ومصممة للبساطة.'
-                  : 'A clear, practical language built for simplicity.'}
-              </h1>
-              <p className="hero-lead">
-                {isAr
-                  ? 'تجمع Zera بين سهولة القراءة ودقة التنفيذ، مع دعم مباشر للنصوص العالمية والأعداد الكبيرة والبرمجة الكائنية وتشغيل WebAssembly.'
-                  : 'Zera pairs readable syntax with predictable behavior, built-in arbitrary-precision integers, structured error handling, and effortless embedding. Write clean programs without ceremony.'}
-              </p>
-              <div className="hero-cta">
-                <Link to="/docs/intro/first-program" className="btn btn-primary">
-                  <span>{t.actions.getStarted}</span>
-                  <ArrowRight size={15} />
-                </Link>
-                <Link to="/docs" className="btn">
-                  <BookOpen size={15} />
-                  <span>{t.actions.documentation}</span>
-                </Link>
-                <Link to="/playground" className="btn">
-                  <Terminal size={15} />
-                  <span>{t.actions.openPlayground}</span>
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <ZeraCodeBlock
-                code={heroEx.code}
-                fileName={heroEx.file}
-                lineNumbers
-                runnable
-              />
-            </div>
+    <main className="home-page">
+      <section className="home-hero">
+        <div className="container home-hero-grid">
+          <div className="home-hero-copy">
+            <div className="home-kicker"><ZeraLogo size={20} /><span>ZERA {apiMeta.version} · {isAr ? 'توثيق رسمي' : 'Official documentation'}</span></div>
+            <h1>{isAr ? 'تعلم Zera. ابنِ برامج واضحة.' : 'Learn Zera. Build with clarity.'}</h1>
+            <p className="home-hero-lead">{isAr ? 'Zera لغة برمجة عملية ذات صياغة واضحة، مصممة لتساعدك على تعلم البرمجة وكتابة البرامج القابلة للفهم باستخدام الدوال والبيانات والوحدات والمكتبة القياسية.' : 'Zera is a practical programming language with readable syntax, designed to help you learn programming and write understandable programs with functions, data, modules, and a focused standard library.'}</p>
+            <div className="home-actions"><Link to="/docs/intro/first-program" className="btn btn-primary"><span>{isAr ? 'ابدأ التعلم' : 'Start learning'}</span><ArrowRight size={16} /></Link><Link to="/playground" className="btn"><Play size={15} /><span>{isAr ? 'جرّب في المتصفح' : 'Try in the browser'}</span></Link></div>
+            <div className="home-proof-row"><span><Check size={14} /> {isAr ? 'أمثلة قابلة للتشغيل' : 'Runnable examples'}</span><span><Check size={14} /> {isAr ? 'توثيق عربي وإنجليزي' : 'English & Arabic docs'}</span><span><Check size={14} /> {isAr ? 'مرجع API كامل' : 'Complete API reference'}</span></div>
           </div>
+          <div className="home-hero-code"><div className="home-code-label"><span className="home-window-dots"><i /><i /><i /></span><span>{heroExample.file || 'hello.zera'}</span><span className="home-code-version">Zera {apiMeta.version}</span></div><ZeraCodeBlock code={heroExample.code} fileName="" lineNumbers runnable /></div>
         </div>
       </section>
 
-      {/* Quick start: give new users a concrete path before the deeper manual. */}
-      <section className="section">
-        <div className="container">
-          <div className="quickstart-panel">
-            <div>
-              <h2>{isAr ? 'ابدأ خلال دقيقة' : 'Start in a minute'}</h2>
-              <p>
-                {isAr
-                ? 'ابدأ من ساحة التجربة مباشرة، أو شغّل ملف Zera محلياً إذا كانت أدوات التشغيل متاحة لديك.'
-                : 'Start in the browser Playground, or run a local .zera file when the Zera tools are available in your environment.'}
-              </p>
-              <div className="hero-cta" style={{ marginBottom: 0 }}>
-                <Link to="/docs/intro/installation" className="btn btn-primary">
-                  {isAr ? 'تعليمات التثبيت' : 'Installation guide'}
-                </Link>
-                <Link to="/docs/intro/first-program" className="btn">
-                  {isAr ? 'البرنامج الأول' : 'First program'}
-                </Link>
-                <Link to="/playground" className="btn">
-                  {isAr ? 'جرّب دون تثبيت' : 'Try without installing'}
-                </Link>
-              </div>
-            </div>
-            <pre className="quickstart-command"><code>{`# hello.zera\nprint("Hello from Zera")\n\nzera hello.zera`}</code></pre>
-          </div>
-        </div>
-      </section>
+      <section className="home-stats" aria-label={isAr ? 'حقائق عن Zera' : 'Zera at a glance'}><div className="container home-stats-grid"><div><strong>1.0.0</strong><span>{isAr ? 'إصدار اللغة الحالي' : 'current language version'}</span></div><div><strong>12</strong><span>{isAr ? 'وحدة قياسية' : 'standard modules'}</span></div><div><strong>40</strong><span>{isAr ? 'كلمة محجوزة' : 'reserved keywords'}</span></div><div><strong>326</strong><span>{isAr ? 'مثالاً تم التحقق منه' : 'verified examples'}</span></div></div></section>
 
-      {/* Short Introduction */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <h2>{isAr ? 'عن لغة Zera' : 'About Zera'}</h2>
-          </div>
-          <p className="intro-prose">
-            {isAr
-              ? 'Zera لغة برمجة حديثة عالية المستوى مصممة لتجمع بين بساطة الكتابة وقوة الأداء وسهولة التضمين داخل التطبيقات. تعمل مباشرةً لكتابة البرامج والسكربتات المستقلة، أو كلغة مدمجة مع تطبيقات C/C++، أو داخل المتصفح عبر WebAssembly.'
-              : 'Zera is a modern, high-level programming language built to combine readable syntax, predictable runtime behavior, and seamless C/C++ embedding. Use it for standalone programs and scripts, embedded application logic, native extensions, or direct execution in WebAssembly.'}
-          </p>
-        </div>
-      </section>
+      <section className="home-section home-section-tight"><div className="container"><div className="home-section-heading"><span className="home-section-eyebrow">{isAr ? 'مسار واضح' : 'A clear path'}</span><h2>{isAr ? 'كل ما تحتاجه للبدء' : 'Everything you need to get started'}</h2><p>{isAr ? 'تعلم، جرّب، ثم ارجع إلى المرجع عندما تحتاج إلى التفاصيل.' : 'Learn, experiment, and return to the reference when you need the details.'}</p></div><div className="home-path-grid">{learningPath.map((item) => { const Icon = item.icon; return <Link to={item.to} className="home-path-card" key={item.number}><div className="home-path-top"><span>{item.number}</span><Icon size={19} /></div><h3>{item.title}</h3><p>{item.description}</p><span className="home-card-link">{item.action}<ArrowRight size={14} /></span></Link>; })}</div></div></section>
 
-      {/* Language Features */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <h2>{isAr ? 'خصائص اللغة' : 'Language Features'}</h2>
-            <p>
-              {isAr
-                ? 'المزايا الأساسية المتوفرة في لغة Zera لتطوير تطبيقات واضحة وقابلة للتوسع.'
-                : 'Core language capabilities built into Zera for writing expressive, reliable programs.'}
-            </p>
-          </div>
-          <div className="card-grid-3">
-            {features.map((item) => (
-              <div key={item.title} className="card">
-                <h3>
-                  {item.icon}
-                  <span>{item.title}</span>
-                </h3>
-                <p style={{ marginBottom: '12px' }}>{item.desc}</p>
-                <Link to={item.to} style={{ fontSize: '13.5px', fontWeight: 500 }}>
-                  {item.linkLabel}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section className="home-section home-section-muted"><div className="container"><div className="home-section-heading"><span className="home-section-eyebrow">{isAr ? 'لماذا Zera؟' : 'Why Zera?'}</span><h2>{isAr ? 'أدوات بسيطة، إمكانيات حقيقية' : 'Simple tools, real capabilities'}</h2><p>{isAr ? 'تجمع Zera بين أساسيات سهلة التعلم وميزات تساعدك على تنظيم برامج أكبر.' : 'Zera combines an approachable core with the features you need to organize larger programs.'}</p></div><div className="home-feature-grid">{featureData.map((feature) => { const Icon = feature.icon; return <article className="home-feature-card" key={feature.en}><div className="home-feature-icon"><Icon size={19} /></div><h3>{isAr ? feature.ar : feature.en}</h3><p>{isAr ? feature.arDesc : feature.enDesc}</p><Link to={feature.to}>{isAr ? 'اقرأ الدليل ←' : 'Read the guide →'}</Link></article>; })}</div></div></section>
 
-      {/* Code Example Showcase */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <h2>{isAr ? 'Zera في الممارسة' : 'Zera in Practice'}</h2>
-            <p>
-              {isAr
-                ? 'جرّب تشغيل هذه الأمثلة مباشرة أو انتقل إلى ساحة التجربة لاختبار أفكارك.'
-                : 'Explore practical language patterns below, or experiment freely in the Playground.'}
-            </p>
-          </div>
+      <section className="home-section"><div className="container home-example-layout"><div className="home-section-heading home-example-heading"><span className="home-section-eyebrow">{isAr ? 'في الممارسة' : 'In practice'}</span><h2>{isAr ? 'اكتب كوداً مفهوماً من أول يوم' : 'Write understandable code from day one'}</h2><p>{isAr ? 'شاهد كيف تتعاون الدوال والنطاقات والنصوص في برنامج صغير، ثم شغّل المثال بنفسك.' : 'See how functions, ranges, and strings work together in a small program, then run the example yourself.'}</p><Link to="/playground" className="btn btn-primary"><Terminal size={15} />{isAr ? 'افتح Playground' : 'Open Playground'}</Link></div><div className="home-example-panel"><div className="home-example-tabs">{examples.map((example) => <button type="button" key={example.id} className={activeExample.id === example.id ? 'active' : ''} onClick={() => setActiveExampleId(example.id)}>{example.title}</button>)}</div><ZeraCodeBlock code={activeExample.code} fileName={activeExample.file} lineNumbers runnable /></div></div></section>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {samplePool.map((ex) => (
-                <button
-                  key={ex.id}
-                  type="button"
-                  className={`btn btn-sm ${activeEx.id === ex.id ? 'btn-primary' : ''}`}
-                  onClick={() => setActiveExampleId(ex.id)}
-                >
-                  {ex.title}
-                </button>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: '16px', fontSize: '13.5px' }}>
-              <Link to="/docs/guide/variables">
-                {isAr ? 'استكشاف الدليل ←' : 'Explore Guide →'}
-              </Link>
-              <Link to="/playground">
-                {isAr ? 'ساحة التجربة ←' : 'Try in Playground →'}
-              </Link>
-            </div>
-          </div>
+      <section className="home-section home-section-muted"><div className="container"><div className="home-section-heading"><span className="home-section-eyebrow">{isAr ? 'استكشف المنظومة' : 'Explore the ecosystem'}</span><h2>{isAr ? 'من التعلم إلى البناء' : 'From learning to building'}</h2></div><div className="home-resource-grid"><Link to="/docs" className="home-resource-card"><BookOpen size={21} /><div><h3>{isAr ? 'التوثيق' : 'Documentation'}</h3><p>{isAr ? 'دليل اللغة والمرجع والأمثلة العملية.' : 'Language guides, reference pages, and practical examples.'}</p></div><ArrowRight size={16} /></Link><Link to="/stdlib" className="home-resource-card"><Boxes size={21} /><div><h3>{isAr ? 'المكتبة القياسية' : 'Standard Library'}</h3><p>{isAr ? 'اكتشف الوحدات والدوال والطرائق المتاحة.' : 'Discover available modules, functions, and methods.'}</p></div><ArrowRight size={16} /></Link><Link to="/packages" className="home-resource-card"><Package size={21} /><div><h3>{isAr ? 'الحزم' : 'Packages'}</h3><p>{isAr ? 'تصفح الحزم والتكاملات المتاحة لـ Zera.' : 'Browse available Zera packages and integrations.'}</p></div><ArrowRight size={16} /></Link></div></div></section>
 
-          <ZeraCodeBlock code={activeEx.code} fileName={activeEx.file} lineNumbers runnable />
-        </div>
-      </section>
-
-      {/* Ecosystem Overview */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <h2>{isAr ? 'منظومة Zera' : 'Ecosystem'}</h2>
-            <p>
-              {isAr
-                ? 'كل ما تحتاجه لتعلم اللغة واستكشاف وحداتها وتجربتها.'
-                : 'Everything you need to learn, explore, and run Zera.'}
-            </p>
-          </div>
-          <div className="card-grid-3">
-            {ecosystem.map((item) => (
-              <div key={item.title} className="card">
-                <h3>
-                  {item.icon}
-                  <span>{item.title}</span>
-                </h3>
-                <p style={{ marginBottom: '12px' }}>{item.desc}</p>
-                <Link to={item.to} style={{ fontSize: '13.5px', fontWeight: 500 }}>
-                  {item.linkLabel}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Editor Extensions Showcase */}
-      <section className="section">
-        <div className="container">
-          <div className="quickstart-panel">
-            <div>
-              <h2>
-                {isAr
-                  ? 'إضافات المحررات (VS Code & Antigravity IDE)'
-                  : 'Editor Extensions (VS Code & Antigravity IDE)'}
-              </h2>
-              <p>
-                {isAr
-                  ? 'تلوين كامل لبنية Zera (async/await، دوال السهم =>، السلاسل النصية وتداخلها، الأصناف والاستثناءات)، مع مقتطفات ذكية، تشغيل مباشر، وفحص فوري للأخطاء النحوية عبر `zera --check --json`.'
-                  : 'Full TextMate grammar (async/await, arrow lambdas =>, string interpolation, classes, exceptions), snippets, one-click runner, and live parser diagnostics powered by `zera --check --json`.'}
-              </p>
-              <div className="hero-cta" style={{ marginBottom: 0 }}>
-                <Link to="/docs/intro/editors" className="btn btn-primary">
-                  <Puzzle size={15} />
-                  <span>{isAr ? 'دليل إعداد المحررات' : 'Editor Setup Guide'}</span>
-                </Link>
-                <a
-                  href="https://github.com/zera-language/editors"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn"
-                >
-                  <span>{isAr ? 'مستودع الإضافات' : 'Editors Repository'}</span>
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-            </div>
-            <pre className="quickstart-command"><code>{`git clone https://github.com/zera-language/editors.git\ncd editors/vscode\ncode --install-extension zera-language-1.1.0.vsix\nantigravity-ide --install-extension zera-language-1.1.0.vsix`}</code></pre>
-          </div>
-        </div>
-      </section>
-
-      {/* Final Call to Action */}
-      <section className="section" style={{ borderBottom: 'none' }}>
-        <div className="container">
-          <div className="cta-panel">
-            <div>
-              <h2 style={{ margin: '0 0 6px', fontSize: '1.4rem' }}>
-                {isAr ? 'مستعد للبدء مع Zera؟' : 'Ready to get started with Zera?'}
-              </h2>
-              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-                {isAr
-                  ? 'ابدأ بأول برنامج لك أو افتح التوثيق لاستكشاف اللغة بالكامل.'
-                  : 'Write your first program in minutes or explore the full language manual.'}
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              <Link to="/docs/intro/first-program" className="btn btn-primary">
-                <span>{t.actions.getStarted}</span>
-                <ArrowRight size={15} />
-              </Link>
-              <Link to="/docs" className="btn">
-                <BookOpen size={15} />
-                <span>{t.actions.documentation}</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <section className="home-final-cta"><div className="container home-final-inner"><div><span className="home-section-eyebrow">ZERA {apiMeta.version}</span><h2>{isAr ? 'جاهز لكتابة برنامجك الأول؟' : 'Ready to write your first program?'}</h2><p>{isAr ? 'ابدأ بالدرس الأول، أو افتح Playground وجرّب الفكرة مباشرة.' : 'Start with the first lesson, or open the Playground and try an idea immediately.'}</p></div><div className="home-actions"><Link to="/docs/intro/first-program" className="btn btn-primary">{isAr ? 'ابدأ الآن' : 'Get started'}<ArrowRight size={16} /></Link><Link to="/docs" className="btn">{isAr ? 'تصفح المرجع' : 'Browse the reference'}</Link></div></div></section>
+    </main>
   );
 }

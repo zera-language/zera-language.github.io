@@ -2,7 +2,7 @@ import type { Translations } from './types';
 
 export const en: Translations = {
   siteName: 'Zera',
-  tagline: 'A clean, expressive programming language built for clarity, safety, and seamless embedding.',
+  tagline: 'A practical programming language with clear syntax, useful tools, and documentation that helps you build.',
   nav: {
     home: 'Home',
     docs: 'Documentation',

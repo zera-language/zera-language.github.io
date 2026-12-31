@@ -9,7 +9,7 @@ export interface RouteSeoMeta {
 
 const DEFAULT_TITLE = 'Zera Programming Language';
 const DEFAULT_DESC =
-  'Zera is an embeddable C99 bytecode programming language with native UTF-8, arbitrary-precision integers, OOP visibility controls, async/await Event Loop, a 12-module standard library, and WebAssembly support.';
+  'Learn Zera with clear language guides, practical examples, a searchable API reference, a focused standard library, and an interactive browser Playground.';
 
 export function getRouteSeoMeta(pathname: string): RouteSeoMeta {
   const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');

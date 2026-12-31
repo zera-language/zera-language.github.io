@@ -33,11 +33,11 @@ npm run preview               # Preview built dist/ locally
 
 This standalone repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) for the official `zera-language` GitHub organization:
 
-- **Language:** `https://github.com/zera-language/zera`
+- **Language source:** a local checkout supplied to the documentation generator (not published by this website)
 - **Website Repo (`github.io`):** `https://github.com/zera-language/zera-language.github.io` (`https://zera-language.github.io`)
 - **Packages:** `https://github.com/zera-language/packages`
 - **Editors:** `https://github.com/zera-language/editors`
 
 1. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-2. Optionally set the repository variable `ZERA_CORE_REPO` (defaults to `zera-language/zera`) in **Settings → Secrets and variables → Actions → Variables** so CI syncs directly from the language repository.
+2. Optionally configure the CI source checkout variable used by your private documentation pipeline. The public website does not expose the implementation repository or source paths.
 3. Push to `main` — GitHub Actions builds WebAssembly, verifies docs and examples, detects the exact GitHub Pages base path automatically via `actions/configure-pages`, and deploys `dist/`.

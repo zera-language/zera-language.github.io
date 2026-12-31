@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const GITHUB_REPO_URL = (process.env.ZERA_REPO_URL || 'https://github.com/zera-language/zera').replace(/\/+$/, '');
-export const GITHUB_BLOB_BASE = `${GITHUB_REPO_URL}/blob/main`;
+// The extractor reads a local checkout for verification. Public artifacts never
+// receive a language-source URL or line-level provenance.
+export const GITHUB_REPO_URL = (process.env.ZERA_REPO_URL || '').replace(/\/+$/, '');
+export const GITHUB_BLOB_BASE = GITHUB_REPO_URL ? `${GITHUB_REPO_URL}/blob/main` : '';
 export const ORG_REPOS = {
   organization: 'https://github.com/zera-language',
-  language: GITHUB_REPO_URL,
+  language: undefined,
   website: 'https://github.com/zera-language/zera-language.github.io',
   siteUrl: 'https://zera-language.github.io',
   packages: 'https://github.com/zera-language/packages',

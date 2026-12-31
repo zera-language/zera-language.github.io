@@ -6,7 +6,6 @@ export const embeddingPages: DocPage[] = [
     category: 'embedding',
     title: '1. Setup, Linking & C ABI',
     summary: 'Chapter 1 — Embed Zera in C, C++, or any C-ABI host, understand shared vs static linking, and choose the right integration path.',
-    sources: [{ file: 'include/zera.h', line: 1 }, { file: 'Makefile', line: 1 }],
     sections: [
       {
         id: 'integration-paths',
@@ -14,7 +13,7 @@ export const embeddingPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera exposes its entire embedding and plugin ABI through one self-contained C99 header (`include/zera.h`) wrapped in `extern "C"`. Any language capable of calling standard C shared libraries (C, C++, Zig via `@cImport`, Rust via `extern "C"`) can host Zera or build native extensions for it.',
+            text: 'Zera exposes its embedding and plugin ABI through one public C header with C linkage. Any language capable of calling a standard C shared library (C, C++, Zig via `@cImport`, or Rust via `extern "C"`) can host Zera or build a native extension for it.',
           },
           {
             type: 'table',
@@ -29,26 +28,26 @@ export const embeddingPages: DocPage[] = [
           {
             type: 'list',
             items: [
-              'Zero global mutable state: every runtime lives inside an isolated `zeraVM*`, so multiple VMs can coexist safely in one host process.',
-              '64-bit NaN-boxed `zeraValue`: fast inline 48-bit `Int`, IEEE-754 `Float`, `Bool`, `Null`, plus GC-managed heap objects (`OBJ_STRING`, `OBJ_ARRAY`, `OBJ_MAP`, `OBJ_RANGE`, `OBJ_HANDLE`, `OBJ_BIGINT`).',
-              'Shared library macro discipline: compile Zera itself with `-DZERA_BUILD_SHARED`, and compile host applications and dynamic plugins with `-DZERA_SHARED`.',
+              'Each runtime is represented by an opaque `zeraVM*`, so a host can create independent runtimes and keep their state separate.',
+              'The public `zeraValue` API lets a host create, inspect, and pass numbers, strings, arrays, maps, ranges, functions, and handles without depending on private layouts.',
+              'Use the linker and compiler settings required by the Zera distribution you received; this documentation does not prescribe a private build configuration.',
             ],
           },
         ],
       },
       {
         id: 'build-zera-shared',
-        title: 'Step 2 — Build Zera Shared Library & Tooling',
+        title: 'Step 2 — Obtain the host library',
         blocks: [
           {
             type: 'p',
-            text: 'Building Zera produces the CLI (`build/bin/zera`), package manager (`build/bin/zpm`), and platform shared library (`zera.dll` + `libzera.dll.a` on Windows, `libzera.so` on Linux, `libzera.dylib` on macOS):',
+            text: 'C embedding requires a native Zera distribution that includes the public header, the CLI, and the shared or static library for your operating system. The website currently provides the WebAssembly Playground, not a downloadable native SDK or source-build instructions.',
           },
           {
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: 'git clone https://github.com/zera-language/zera.git\ncd zera\nmake            # Builds build/bin/zera, zpm, and shared library\nmake env        # Optional: registers PATH, ZERA_HOME, and library paths',
+            code: '# Use the paths supplied by your Zera distribution\n<compiler> -I<zera-include> <host-source> -L<zera-lib> -lzera\n\n# Link the resulting host application with the runtime library',
           },
         ],
       },
@@ -60,37 +59,37 @@ export const embeddingPages: DocPage[] = [
             type: 'code',
             title: 'Windows (MinGW GCC)',
             language: 'bash',
-            code: 'gcc -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o build\\bin\\app.exe -Lbuild\\bin -lzera -lm\n.\\build\\bin\\app.exe',
+            code: '<compiler> -I<zera-include> app.c -o app -L<zera-lib> -lzera\n./app',
           },
           {
             type: 'code',
             title: 'Windows (MSVC cl.exe)',
             language: 'bash',
-            code: 'cl /nologo /O2 /DZERA_SHARED /Iinclude app.c /Fe:build\\bin\\app.exe /link /LIBPATH:build\\bin zera.lib',
+            code: '<msvc-compiler> /I<zera-include> app.c /Fe:app.exe /link /LIBPATH:<zera-lib> zera.lib',
           },
           {
             type: 'code',
             title: 'Linux (GCC / Clang)',
             language: 'bash',
-            code: "gcc -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'\n./app",
+            code: '<compiler> -I<zera-include> app.c -o app -L<zera-lib> -lzera\n./app',
           },
           {
             type: 'code',
             title: 'macOS (Clang)',
             language: 'bash',
-            code: 'clang -Iinclude -std=c99 -O2 -Wall -Wextra -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,@executable_path/build/bin\n./app',
+            code: '<compiler> -I<zera-include> app.c -o app -L<zera-lib> -lzera\n./app',
           },
           {
             type: 'code',
             title: 'C++17 Host (g++ / clang++)',
             language: 'bash',
-            code: "g++ -Iinclude -std=c++17 -O2 -DZERA_SHARED app.cpp -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'",
+            code: '<cxx-compiler> -I<zera-include> app.cpp -o app -L<zera-lib> -lzera',
           },
           {
             type: 'code',
             title: 'C-ABI Toolchain (zig cc)',
             language: 'bash',
-            code: "zig cc -Iinclude -std=c99 -O2 -DZERA_SHARED app.c -o app -Lbuild/bin -lzera -lm -Wl,-rpath,'$ORIGIN/build/bin'",
+            code: 'zig cc -I<zera-include> app.c -o app -L<zera-lib> -lzera',
           },
         ],
       },
@@ -101,7 +100,6 @@ export const embeddingPages: DocPage[] = [
     category: 'embedding',
     title: '2. VM Lifecycle & Execution',
     summary: 'Chapter 2 — Initialize zeraVM, configure module roots and CLI args, execute scripts, and invoke Zera functions from C or C++.',
-    sources: [{ file: 'include/zera.h', line: 280 }, { file: 'tests/embedding/test_embed_basic.c', line: 1 }],
     sections: [
       {
         id: 'vm-lifecycle',
@@ -213,7 +211,6 @@ inline UniqueZeraVM make_zera_vm(const char* stdlibDir = "stdlib") {
     category: 'embedding',
     title: '3. Values, Collections & Ranges',
     summary: 'Chapter 3 — Create, inspect, and mutate Numbers, BigInt, UTF-8 Strings, Arrays, Maps, and Ranges via zera.h.',
-    sources: [{ file: 'include/zera.h', line: 220 }, { file: 'tests/embedding/test_embed_values_api.c', line: 1 }],
     sections: [
       {
         id: 'primitives-and-numbers',
@@ -230,8 +227,8 @@ inline UniqueZeraVM make_zera_vm(const char* stdlibDir = "stdlib") {
           },
           {
             type: 'callout',
-            title: 'Automatic BigInt Promotion',
-            text: '`zera_valInt(vm, i64)` creates an inline 48-bit integer inside `[-140737488355328, 140737488355327]` and promotes automatically to heap `BigInt` outside that range. Always prefer `zera_tryAsInt(v, &out)` when checking exact 64-bit integer bounds.',
+            title: 'Exact integer values',
+            text: 'Use `zera_valInt` or `zera_valBigInt` to create integer values. Use `zera_tryAsInt` when your host needs to check whether a value fits the requested native integer type before reading it.',
           },
         ],
       },
@@ -312,9 +309,8 @@ zera_pop(vm);`,
   {
     slug: 'embedding/modules-gc-and-errors',
     category: 'embedding',
-    title: '4. Host Builtins, C Modules, GC & Errors',
-    summary: 'Chapter 4 — Add global builtins and C modules from host applications, protect values from GC, wrap C pointers in Handles, and raise typed exceptions.',
-    sources: [{ file: 'include/zera.h', line: 300 }, { file: 'tests/embedding/test_embed_c_modules.c', line: 1 }, { file: 'tests/embedding/test_embed_handles_gc.c', line: 1 }],
+    title: '4. Host Builtins, Handles & Errors',
+    summary: 'Chapter 4 — Add global builtins and C modules, manage host handles, and raise typed exceptions through the public API.',
     sections: [
       {
         id: 'registering-builtins-and-modules',
@@ -371,16 +367,16 @@ void register_host_apis(zeraVM* vm) {
       },
       {
         id: 'handles-and-gc',
-        title: 'Step 2 — Native Handles, Finalizers & GC Pinning Rules',
+        title: 'Step 2 — Native Handles and value lifetime',
         blocks: [
           {
             type: 'list',
             ordered: true,
             items: [
               'Wrap host C/C++ pointers in `zera_valHandle(vm, ptr, "TagName", myFinalizer)`. When garbage-collected, the runtime calls `myFinalizer(vm, ptr)`.',
-              'Validate handles with `zera_isHandle(val, "TagName")` and extract via `zera_asHandleData(val)`. Call `zera_closeHandleValue(vm, val)` for explicit early cleanup (sets internal pointer to `NULL`).',
-              'Temporary stack rooting: whenever your C function allocates multiple heap values (`zera_valString`, `zera_valArray`, `zera_valMap`, `zera_valHandle`), push live values onto the VM stack with `zera_push(vm, val)` and balance every push with `zera_pop(vm)`.',
-              'Long-lived rooting: if C retains a `zeraValue` across callbacks or frames, pin it with `int id = zera_pinValue(vm, val)`, read it via `zera_getPinnedValue(vm, id)`, and release with `zera_unpinValue(vm, id)`.',
+              'Validate handles with `zera_isHandle(val, "TagName")` and extract via `zera_asHandleData(val)`. Call `zera_closeHandleValue(vm, val)` when the host wants to release the associated native resource early.',
+              'Keep temporary values protected according to the public lifetime rules of the distribution, and balance every `zera_push` with a matching `zera_pop`.',
+              'If the host retains a `zeraValue` across callbacks, use `zera_pinValue`, `zera_getPinnedValue`, and `zera_unpinValue` as a handle to that value.',
             ],
           },
           {
@@ -397,9 +393,8 @@ int* box = (int*)malloc(sizeof(int));
 *box = 42;
 zeraValue handle = zera_valHandle(vm, box, "HostBox", box_free);
 
-/* Long-lived pin across GC cycles */
+/* Keep a value available while the host retains it */
 int pinId = zera_pinValue(vm, handle);
-zera_collectGarbage(vm); /* handle stays alive because it is pinned */
 assert(zera_isHandle(zera_getPinnedValue(vm, pinId), "HostBox"));
 zera_unpinValue(vm, pinId);`,
           },
@@ -438,12 +433,6 @@ zera_unpinValue(vm, pinId);`,
     category: 'embedding',
     title: '5. Dynamic Libraries (.dll / .so / .dylib)',
     summary: 'Chapter 5 — Build standalone dynamic libraries in C, C++, or Zig, and import and call them directly from Zera scripts without zpm.',
-    sources: [
-      { file: 'include/zera.h', line: 229 },
-      { file: 'src/vm/zera_module.c', line: 439 },
-      { file: 'src/vm/zera_module.c', line: 835 },
-      { file: 'src/vm/zera_module.c', line: 901 },
-    ],
     sections: [
       {
         id: 'direct-dynamic-library',
@@ -451,7 +440,7 @@ zera_unpinValue(vm, pinId);`,
         blocks: [
           {
             type: 'p',
-            text: 'Zera can load any C99, C++, or Zig shared library directly at runtime without recompiling the Zera binary or creating a `zpm` package. Your library only needs to include `include/zera.h`, link against Zera (`-DZERA_SHARED -lzera`), and export one entry point with `ZERA_EXPORT`: `bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`.',
+            text: 'Zera can load a compatible C, C++, or Zig shared library directly at runtime without creating a `zpm` package. The library uses the public C header, links against the runtime supplied with Zera, and exports `zera_plugin_init` to register its module functions.',
           },
           {
             type: 'code',
@@ -491,7 +480,7 @@ ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
           },
           {
             type: 'p',
-            text: 'If you author the plugin in C++, wrap `zera_plugin_init` inside `extern "C"` so C++ name mangling never hides the symbol (`zera.h` already wraps declarations, but your definition needs `extern "C"`):',
+            text: 'If you author the plugin in C++, wrap `zera_plugin_init` inside `extern "C"` so C++ name mangling does not hide the exported symbol:',
           },
           {
             type: 'code',
@@ -520,37 +509,37 @@ extern "C" ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
         blocks: [
           {
             type: 'p',
-            text: 'Compile your C, C++, or Zig file straight into a shared library. Replace `<ZERA>` with your Zera directory (`%ZERA_HOME%` on Windows, `$ZERA_HOME` on Linux/macOS):',
+            text: 'Compile your C, C++, or Zig file into a shared library using the include and library directories supplied by your native Zera distribution. The exact compiler flags vary by distribution and operating system.',
           },
           {
             type: 'code',
             title: 'Windows (MinGW GCC -> mymath.dll)',
             language: 'bash',
-            code: 'gcc -shared -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I"<ZERA>\\include" mymath.c -o mymath.dll -L"<ZERA>\\build\\bin" -lzera -lm',
+            code: '<compiler> -shared -I<zera-include> mymath.c -o mymath.dll -L<zera-lib> -lzera',
           },
           {
             type: 'code',
             title: 'Windows (MSVC cl.exe -> mymath.dll)',
             language: 'bash',
-            code: 'cl /nologo /LD /O2 /DZERA_SHARED /I"<ZERA>\\include" mymath.c /Fe:mymath.dll /link /LIBPATH:"<ZERA>\\build\\bin" zera.lib',
+            code: '<msvc-compiler> /LD /I<zera-include> mymath.c /Fe:mymath.dll /link /LIBPATH:<zera-lib> zera.lib',
           },
           {
             type: 'code',
             title: 'Linux (GCC / Clang -> mymath.so)',
             language: 'bash',
-            code: "gcc -shared -fPIC -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I\"<ZERA>/include\" mymath.c -o mymath.so -L\"<ZERA>/build/bin\" -lzera -lm -Wl,-rpath,'$ORIGIN'",
+            code: '<compiler> -shared -fPIC -I<zera-include> mymath.c -o mymath.so -L<zera-lib> -lzera',
           },
           {
             type: 'code',
             title: 'macOS (Clang -> mymath.dylib)',
             language: 'bash',
-            code: 'clang -shared -fPIC -O2 -Wall -Wextra -std=c99 -DZERA_SHARED -I"<ZERA>/include" mymath.c -o mymath.dylib -L"<ZERA>/build/bin" -lzera -lm -Wl,-rpath,@loader_path',
+            code: '<compiler> -shared -fPIC -I<zera-include> mymath.c -o mymath.dylib -L<zera-lib> -lzera',
           },
           {
             type: 'code',
             title: 'C++ / Zig Toolchain (g++ or zig cc)',
             language: 'bash',
-            code: "# C++ plugin\ng++ -shared -fPIC -O2 -std=c++17 -DZERA_SHARED -I\"<ZERA>/include\" mymath_cpp.cpp -o mymath_cpp.so -L\"<ZERA>/build/bin\" -lzera -lm\n\n# Zig C-ABI compiler (`zig cc`)\nzig cc -shared -fPIC -O2 -std=c99 -DZERA_SHARED -I\"<ZERA>/include\" mymath.c -o mymath.so -L\"<ZERA>/build/bin\" -lzera -lm",
+            code: '# C++ plugin\n<cxx-compiler> -shared -I<zera-include> mymath_cpp.cpp -o mymath_cpp.so -L<zera-lib> -lzera\n\n# Zig C-ABI compiler (`zig cc`)\nzig cc -shared -I<zera-include> mymath.c -o mymath.so -L<zera-lib> -lzera',
           },
         ],
       },
@@ -560,7 +549,7 @@ extern "C" ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
         blocks: [
           {
             type: 'p',
-            text: 'Place the compiled library next to your script (or in a relative subfolder) and import it with a file path (`./...` or `../...`). When you omit the file extension (`import "./mymath"`), Zera checks `./mymath.zera` first and automatically falls back to `./mymath.dll` (Windows), `./mymath.so` (Linux), or `./mymath.dylib` (macOS). You can also pass the extension explicitly (`import "./mymath.dll"`) or destructure functions (`from "./mymath" import add`).',
+            text: 'Place the compiled library next to your script (or in a relative subfolder) and import it with a file path. Zera checks the `.zera` module first and then the platform extension when one is present. You can also import one function by name.',
           },
           {
             type: 'code',
@@ -583,7 +572,7 @@ print(add(1.5, 2.25))`,
       },
       {
         id: 'stateful-plugins-and-troubleshooting',
-        title: 'Step 4 — Stateful Plugins, Loader Internals & Troubleshooting',
+        title: 'Step 4 — Stateful plugins and troubleshooting',
         blocks: [
           {
             type: 'p',
@@ -651,15 +640,14 @@ ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
             headers: ['Symptom / Error', 'Cause & Solution'],
             rows: [
               ['ImportError: Missing \'zera_plugin_init\' symbol', 'Forgot `ZERA_EXPORT`, forgot `extern "C"` in C++, or misspelled `zera_plugin_init`.'],
-              ['LoadLibraryExW failed (Win32 error 126)', 'Windows could not find `zera.dll` or a dependent DLL. Put `zera/build/bin` on `PATH` (via `make env`) or copy dependent DLLs next to your plugin.'],
-              ['dlopen: libzera.so: cannot open shared object file', 'Add `-Wl,-rpath,<ZERA>/build/bin` when linking or export `LD_LIBRARY_PATH=<ZERA>/build/bin`.'],
-              ['Dynamic native plugins are disabled in this build', 'WebAssembly (`__EMSCRIPTEN__`) cannot `dlopen` native binaries; keep browser-compatible fallback in pure Zera if targeting WASM.'],
+              ['The runtime library cannot be found', 'Place the runtime library where your operating system can locate it, or use the library-search setting documented by your distribution.'],
+              ['The plugin cannot be loaded in the Playground', 'WebAssembly cannot load desktop native binaries. Provide a pure Zera fallback when browser support is required.'],
             ],
           },
           {
             type: 'callout',
-            title: 'Caching & Cleanup Lifecycle',
-            text: 'Zera resolves canonical paths, loads the library via LoadLibraryExW (Windows) or dlopen (POSIX), caches the module in vm->modules so zera_plugin_init runs once, and unloads all library handles in reverse order during zera_freeVM().',
+            title: 'Lifecycle',
+            text: 'A plugin is initialized when its module is imported. Release the host VM with `zera_freeVM()` when the application no longer needs it, and release any host-owned resources in their finalizers.',
           },
         ],
       },
@@ -670,11 +658,6 @@ ZERA_EXPORT bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod) {
     category: 'embedding',
     title: '6. Creating & Publishing Packages (zpm)',
     summary: 'Chapter 6 — Create Pure Zera or Native C/C++ packages with zpm, structure init.zera wrappers and zpm.json manifests, and publish to the official registry.',
-    sources: [
-      { file: 'tools/zpm/manifest.zera', line: 1 },
-      { file: 'tools/zpm/builder.zera', line: 1 },
-      { file: 'tools/zpm/resolver.zera', line: 1 },
-    ],
     sections: [
       {
         id: 'package-types-overview',
@@ -743,7 +726,7 @@ end`,
             code: `CC       = gcc
 ZERA_INC ?= $(ZERA_INCLUDE_DIR)
 ZERA_LIB ?= $(ZERA_LIB_DIR)
-CFLAGS   = -Wall -Wextra -std=c99 -O2 -DZERA_SHARED -I"$(ZERA_INC)"
+CFLAGS   = -Wall -Wextra -std=c99 -O2 -I"$(ZERA_INC)"
 
 ifeq ($(OS),Windows_NT)
   OUT     = _my_pkg.dll
@@ -822,7 +805,7 @@ end`,
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: '# Local project workflow (installs into ./zera_packages/)\nzpm init my_app\nzpm install raylib\nzpm build\n\n# Global workflow (installs into ZERA_PACKAGES_PATH / <zera>/packages/)\nzpm install -g raylib\nzpm list -g\n\n# Validate, build, and test a local package directly\ncd my_pkg\nzpm validate .\nzpm build .',
+            code: '# Local project workflow (installs into ./zera_packages/)\nzpm init my_app\nzpm install raylib\nzpm build\n\n# Global workflow\nzpm install -g raylib\nzpm list -g\n\n# Validate and build a local package\ncd my_pkg\nzpm validate .\nzpm build .',
           },
         ],
       },
@@ -849,12 +832,11 @@ end`,
     slug: 'embedding/c-api-reference',
     category: 'embedding',
     title: '7. Complete C API Reference',
-    summary: 'Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by include/zera.h.',
-    sources: [{ file: 'include/zera.h', line: 1 }],
+    summary: 'Chapter 7 — Signature table for the public C embedding functions documented by Zera.',
     sections: [
       {
         id: 'c-api-list',
-        title: 'Exported C Functions & Macros (include/zera.h)',
+        title: 'Public C Functions & Macros',
         blocks: [{ type: 'api-component', component: 'c-api' }],
       },
     ],

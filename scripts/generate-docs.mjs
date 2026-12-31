@@ -22,13 +22,19 @@ if (repoRoot) {
     if (!value || typeof value !== 'object') return value;
     return Object.fromEntries(
       Object.entries(value)
-        .filter(([key]) => !['source', 'implSource', 'cSource', 'blobBase', 'repoUrl'].includes(key))
+        .filter(([key]) => !['source', 'implSource', 'cSource', 'blobBase', 'repoUrl', 'initFile', 'cFile'].includes(key))
         .map(([key, child]) => [key, stripPrivateProvenance(child)])
     );
   };
   api = stripPrivateProvenance(extracted);
   if (api.meta?.orgRepos) delete api.meta.orgRepos.language;
-  if (api.internals) delete api.internals.sources;
+  if (api.internals) {
+    delete api.internals.sources;
+    delete api.internals.exprNodes;
+    delete api.internals.stmtNodes;
+    delete api.internals.opcodes;
+    delete api.internals.errorKinds;
+  }
   fs.writeFileSync(outPath, JSON.stringify(api, null, 2) + '\n');
 } else if (fs.existsSync(outPath)) {
   api = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -65,6 +71,7 @@ const staticRoutes = [
   '/docs/intro/installation',
   '/docs/intro/first-program',
   '/docs/intro/running-programs',
+  '/docs/intro/editors',
   '/docs/intro/project-structure',
   '/docs/intro/grammar',
   '/docs/intro/keywords',
@@ -85,6 +92,7 @@ const staticRoutes = [
   '/docs/guide/return-values',
   '/docs/guide/closures',
   '/docs/guide/classes',
+  '/docs/guide/structs',
   '/docs/guide/objects',
   '/docs/guide/methods',
   '/docs/guide/inheritance',
@@ -255,7 +263,7 @@ for (const [typeName, table] of Object.entries(methodDocs)) {
   }
   fullLines.push('');
 }
-fullLines.push('## C Embedding API (`include/zera.h`)', '');
+fullLines.push('## Public C Embedding API', '');
 for (const fn of api.internals.cApiFunctions || []) {
   fullLines.push(`- \`${fn.signature}\``);
 }

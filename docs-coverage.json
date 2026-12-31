@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T19:20:13.582Z",
+  "generatedAt": "2026-12-31T20:18:52.329Z",
   "languageVersion": "1.0.0",
   "purpose": "Internal documentation project-management artifact. Do not publish.",
   "summary": {
-    "total": 358,
-    "englishComplete": 358,
-    "arabicComplete": 238,
-    "technicallyVerified": 358,
+    "total": 477,
+    "englishComplete": 477,
+    "arabicComplete": 258,
+    "technicallyVerified": 477,
     "examplesVerified": 300
   },
   "entries": [
@@ -3588,6 +3588,1196 @@
       "technicalVerification": "Verified",
       "exampleVerification": "Verified by docs:verify-examples",
       "location": "/stdlib/lang#const-PLATFORM",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valueToNum",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valueToInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_numToValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isObjType",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valNull",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valBool",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valFloat",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valNumber",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isNull",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isBool",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isFloat",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isNumber",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isString",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isArray",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isMap",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isRange",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isTask",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isModule",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asBool",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asFloat",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valString",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valCString",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valHandle",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valBigInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valArray",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valMap",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valIntRange",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_valFloatRange",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isHandle",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_tryAsInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asInt",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asNumber",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asCString",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_asHandleData",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_closeHandleValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_stringLength",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_stringUtf8Length",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_stringEquals",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_stringConcat",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_arrayLength",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_arrayGet",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_arrayAppend",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_arrayPop",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_arrayClear",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_rangeLength",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_rangeToArray",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_newVM",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_freeVM",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_interpret",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_interpretFile",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_checkSource",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_checkFile",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setDiagnosticHandler",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_callGlobal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_callFromC",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_push",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_pop",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_defineBuiltin",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setGlobal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_getGlobal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_throwError",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_version",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setDebugFlags",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setArgs",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_registerCModule",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_registerStdModules",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_moduleExportFn",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_moduleExportVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_moduleExportEntries",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_isCallable",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapSetStr",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapGetStr",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapSetVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapGetVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapHasVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapDeleteVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_mapClearVal",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_pinValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_unpinValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_getPinnedValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_newFuture",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_resolveFuture",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_rejectFuture",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_rejectFutureError",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_cancelTask",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_loopSetTimer",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_loopCancelTimer",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_loopAddHook",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_loopRemoveHook",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_loopRun",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setStdlibDir",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_setPackagesDir",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_readFileBytes",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_freeFileBytes",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_collectGarbage",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_printValue",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera_repl",
+      "kind": "public C embedding API",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/embedding/c-api-reference",
+      "notes": ""
+    },
+    {
+      "identifier": "zera <script.zera>",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zera -c, --check",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zera --json",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zera -e, --eval",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zera -v, --version",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zera -h, --help",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/running-programs#cli-usage",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm help",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm version",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm init",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm create",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm validate",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm list, ls",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm search",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm install, add, i",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm remove, rm, uninstall",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm update, up",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm build",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm clean",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm run",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
+      "notes": ""
+    },
+    {
+      "identifier": "zpm env",
+      "kind": "CLI command",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/packages",
       "notes": ""
     }
   ]

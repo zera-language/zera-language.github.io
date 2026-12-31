@@ -91,7 +91,15 @@ export function DocsPage() {
     const matches: { label: string; meta: string; to: string }[] = [];
 
     for (const p of localizedPages) {
-      if (p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)) {
+      const source = ALL_DOC_PAGES.find((candidate) => candidate.slug === p.slug);
+      const searchableText = [
+        p.title,
+        p.summary,
+        source?.title,
+        source?.summary,
+        p.slug,
+      ].filter(Boolean).join(' ').toLowerCase();
+      if (searchableText.includes(q)) {
         matches.push({ label: p.title, meta: t.docs.categories[p.category], to: `/docs/${p.slug}` });
       }
     }

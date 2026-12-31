@@ -5,8 +5,6 @@ import { referencePages } from './sectionsReference';
 import { embeddingPages } from './sectionsEmbedding';
 import type { DocCategoryKey, DocPage } from './types';
 
-// Source provenance is useful to maintainers during verification, but it is
-// never part of the public documentation model or client-side page data.
 const sanitizePublicText = (value: string): string => value
   .replace(/https?:\/\/github\.com\/zera-language\/zera(?:\.git)?/gi, 'the official Zera distribution')
   .replace(/(?:src\/)?(?:compiler|vm|core|debug)\/[A-Za-z0-9_./-]*/g, 'language implementation details')
@@ -15,7 +13,7 @@ const sanitizePublicText = (value: string): string => value
   .replace(/zera_(?:scanner|parser|compiler|vm|value|memory|builtins|methods|module|eventLoop|error)\.[A-Za-z0-9_]+/g, 'the language implementation');
 
 const publicPages = (pages: DocPage[]): DocPage[] =>
-  pages.map(({ sources: _sources, ...page }) => ({
+  pages.map((page) => ({
     ...page,
     title: sanitizePublicText(page.title),
     summary: sanitizePublicText(page.summary),

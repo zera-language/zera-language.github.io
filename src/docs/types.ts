@@ -1,5 +1,3 @@
-import type { SourceRef } from '../lib/apiData';
-
 export type DocCategoryKey =
   | 'intro'
   | 'guide'
@@ -72,6 +70,5 @@ export interface DocPage {
   category: DocCategoryKey;
   title: string;
   summary: string;
-  sources?: SourceRef[];
   sections: DocSection[];
 }

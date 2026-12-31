@@ -2,7 +2,7 @@ import type { Translations } from './types';
 
 export const ar: Translations = {
   siteName: 'Zera',
-  tagline: 'لغة برمجة واضحة وسلسة، مصممة لبساطة الكتابة وأمان التنفيذ وسهولة التضمين.',
+  tagline: 'لغة برمجة عملية بصياغة واضحة وأدوات مفيدة وتوثيق يساعدك على البناء.',
   nav: {
     home: 'الرئيسية',
     docs: 'التوثيق',

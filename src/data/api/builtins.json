@@ -127,7 +127,7 @@
       "signature": "isInt(value)",
       "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
       "returnType": "Bool",
-      "description": "Returns True for both small 48-bit Int values and arbitrary-precision BigInt integers.",
+      "description": "Returns True when value is an integer, including arbitrary-precision integers.",
       "errors": [],
       "example": { "code": "print(isInt(10), isInt(10.0), isInt(100_000_000_000_000_000))", "expectedOutput": "True False True" }
     },
@@ -207,7 +207,7 @@
       "signature": "isObject(value)",
       "params": [{ "name": "value", "type": "Any", "description": "Value to test." }],
       "returnType": "Bool",
-      "description": "Returns True if value is heap-allocated (String, Array, Map, BigInt, Function, Class, Instance, Module, Range, Handle).",
+      "description": "Returns True if value is a reference-like language value such as a String, Array, Map, Function, Class, Instance, Module, Range, or Handle.",
       "errors": [],
       "example": { "code": "print(isObject(\"hi\"), isObject([1]), isObject(42), isObject(Null))", "expectedOutput": "True True False False" }
     },

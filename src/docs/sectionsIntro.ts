@@ -6,7 +6,6 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'What is Zera?',
     summary: 'A practical overview of Zera and the kinds of programs you can build with it.',
-    sources: [{ file: 'include/zera.h', line: 1 }, { file: 'README.md', line: 1 }],
     sections: [
       {
         id: 'recommended-path',
@@ -17,14 +16,14 @@ export const introPages: DocPage[] = [
             ordered: true,
             items: [
               'Use the Playground to validate the language without installing a local toolchain.',
-              'For native development, install a C99 compiler and GNU Make, then build the repository with make.',
-              'Create a file such as hello.zera, run it with the zera CLI, and continue with Running Programs & CLI for flags and exit codes.',
+              'For local development, use an available Zera distribution and follow its included launcher instructions. The website does not currently publish a downloadable native installer.',
+              'Create a file such as hello.zera, run it with the available zera CLI, and continue with Running Programs & CLI for supported commands.',
             ],
           },
           {
             type: 'callout',
             title: 'Windows note',
-            text: 'The native build emits build/bin/zera.exe and zera.dll. Use a developer shell with GCC or Clang available on PATH, or follow the repository setup notes for your preferred toolchain.',
+            text: 'The browser Playground is available now through WebAssembly. Official Windows, Linux, and macOS binary installers are planned for a future distribution and are not available from this website yet.',
           },
         ],
       },
@@ -52,7 +51,7 @@ export const introPages: DocPage[] = [
             items: [
               'Block-delimited syntax using colons (:) and end without semicolons.',
               'Native UTF-8 strings, Unicode identifiers, string interpolation ("${expr}"), and backtick raw strings (`raw ${expr}`).',
-              '64-bit NaN-boxed zeraValue representation with automatic promotion between 48-bit small integers and arbitrary-precision base-10^9 BigInt.',
+              'Exact integer arithmetic with arbitrary-precision integers, floating-point values, and predictable numeric operators.',
               'First-class functions, multi-line anonymous function expressions, concise arrow lambdas (fn(x) => expr), closures, defaults, and ...rest.',
               'Cooperative fiber-based async/await concurrency with an Event Loop, timers, futures, cancellation, and asyncio combinators.',
               'Single-inheritance classes with field initializers and runtime-enforced public, protected, and private visibility.',
@@ -76,7 +75,6 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'Design Philosophy',
     summary: 'Core engineering principles guiding Zera syntax, runtime safety, and C99 portability.',
-    sources: [{ file: 'src/vm/zera_vm.c', line: 1 }, { file: 'include/zera.h', line: 1 }],
     sections: [
       {
         id: 'clarity-and-simplicity',
@@ -99,7 +97,7 @@ export const introPages: DocPage[] = [
           {
             type: 'list',
             items: [
-              'C99 Portability: Core VM and stdlib compile cleanly under -Wall -Wextra -std=c99 across GCC, Clang, MinGW, and Emscripten.',
+              'Portability: Zera is designed to run on Windows, Linux, macOS, and WebAssembly when a matching distribution is available.',
               'Safe Numeric Semantics: Exact integer arithmetic automatically promotes on overflow instead of wrapping silently.',
               'Hybrid Stdlib: Performance-sensitive primitives live in C while ergonomic wrappers (default args, RAII helpers like fs.withFile) are written in Zera itself.',
             ],
@@ -113,7 +111,6 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'Language Goals',
     summary: 'What Zera targets as a general-purpose scripting and embedded runtime.',
-    sources: [{ file: 'README.md', line: 20 }],
     sections: [
       {
         id: 'goals',
@@ -122,7 +119,7 @@ export const introPages: DocPage[] = [
           {
             type: 'list',
             items: [
-              'Embeddable Scripting: Provide a clean C API with opaque native handles (zera_valHandle), GC pinning (zera_pinValue), and C module registration.',
+              'Embeddable Scripting: Provide a public C ABI for creating a runtime, executing source, exchanging values, and registering native modules.',
               'Predictable Semantics: Enforce Python 3-style floor division (//) and Euclidean modulo (%), explicit boolean truthiness, and strict constant immutability (const).',
               'Batteries Included: Ship a compact, consistent 12-module standard library (including asyncio) without external C dependencies beyond the C99 standard library and platform OS headers.',
               'Native Interop: Enable full-featured native bindings such as the modular packages/raylib wrapper.',
@@ -137,7 +134,6 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'How Zera Runs a Program',
     summary: 'The user-visible path from a .zera file to program output and errors.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1 }, { file: 'src/vm/zera_vm.c', line: 1 }],
     sections: [
       {
         id: 'pipeline',
@@ -145,16 +141,16 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'When you run a Zera program, the language reads the source, checks its syntax, evaluates the program, and reports output or errors. You do not need to know the internal compiler pipeline to write or debug a program.',
+            text: 'When you run a Zera program, the language reads the source, checks its syntax, evaluates the program, and reports output or errors. You only need the documented language rules to write and debug a program.',
           },
           {
             type: 'table',
             headers: ['Stage', 'What you can observe'],
             rows: [
-              ['1. Read the source', 'Syntax', 'Zera recognizes keywords, expressions, blocks, strings, comments, and modules.'],
-              ['2. Check the program', 'Diagnostics', 'Invalid syntax and unsupported operations are reported with useful error information.'],
-              ['3. Evaluate the program', 'Execution', 'Functions, values, modules, asynchronous tasks, and standard-library calls perform their documented behavior.'],
-              ['4. Produce a result', 'Output and errors', 'Your program writes output or raises an error that can be handled with try/catch/finally.'],
+              ['1. Read the source', 'Zera recognizes keywords, expressions, blocks, strings, comments, and modules.'],
+              ['2. Check the program', 'Invalid syntax and unsupported operations are reported with useful error information.'],
+              ['3. Evaluate the program', 'Functions, values, modules, asynchronous tasks, and standard-library calls perform their documented behavior.'],
+              ['4. Produce a result', 'Your program writes output or raises an error that can be handled with try/catch/finally.'],
             ],
           },
         ],
@@ -166,37 +162,34 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'Installation & Building',
     summary: 'Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAssembly.',
-    sources: [{ file: 'Makefile', line: 1 }, { file: 'wasm/Makefile', line: 1 }],
     sections: [
       {
         id: 'native-build',
-        title: 'Building Native Zera',
+        title: 'Current availability',
         blocks: [
           {
             type: 'p',
-            text: 'Zera requires a C99 compiler (GCC or Clang) and GNU Make. Clone the repository and run make:',
+            text: 'Zera 1.0.0 is currently available to try in the browser through the WebAssembly Playground. A public native distribution may be used when you already have one, but this website does not provide a download or ask users to clone the language implementation repository.',
           },
           {
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: 'git clone https://github.com/zera-language/zera.git\ncd zera\nmake              # Builds shared library, zera CLI, and zpm launcher in build/bin/\nmake env          # Builds and registers build/bin + ZERA_HOME in OS environment variables\nmake CC=clang     # Optional Clang build',
+            code: 'Open the Playground\n\n# Then write and run a .zera program in the editor.',
           },
           {
             type: 'p',
-            text: 'Outputs are written to build/bin/zera.exe and zera.dll on Windows, or build/bin/zera and libzera.so / libzera.dylib on Linux and macOS.',
+            text: 'For local work, use the Zera package and runtime distribution supplied to your team or project. Official binary installers for Windows, Linux, and macOS are planned for a future release; no installer link is claimed here until one is published.',
           },
         ],
       },
       {
-        id: 'wasm-build',
-        title: 'Building WebAssembly & Packages',
+        id: 'playground-and-packages',
+        title: 'Playground and packages',
         blocks: [
           {
-            type: 'code',
-            title: 'terminal',
-            language: 'bash',
-            code: 'make -C wasm      # Builds CLI and ES6 web runtime via Emscripten (emcc)\nzpm install raylib # Installs official packages via zpm (https://github.com/zera-language/packages)',
+            type: 'p',
+            text: 'The Playground is the supported no-install way to experiment today. Package installation is documented separately in the zpm guides and depends on having the local zera and zpm distribution available; this page does not present a package as a replacement for installing the language runtime.',
           },
         ],
       },
@@ -206,21 +199,30 @@ export const introPages: DocPage[] = [
     slug: 'intro/first-program',
     category: 'intro',
     title: 'First Program',
-    summary: 'Writing and running your first Zera script with functions, loops, and string interpolation.',
-    sources: [{ file: 'src/cli/main.c', line: 1 }],
+    summary: 'Write and run a small Zera script, then build on it with variables and functions.',
     sections: [
       {
         id: 'hello-world',
-        title: 'Hello World & Functions',
+        title: 'Start with one line',
         blocks: [
           {
             type: 'p',
-            text: 'Save the code below as greet.zera and run it with the Zera interpreter, or test it directly in the browser below:',
+            text: 'A Zera program can start with a single statement. Save this as hello.zera, or run it directly in the Playground:',
           },
           {
             type: 'code',
             title: 'greet.zera',
-            code: 'fn factorial(n):\n    let acc = 1\n    for i in 2..n:\n        acc *= i\n    end\n    return acc\nend\n\nfor n in [1, 5, 10, 20]:\n    print("${n}! = ${factorial(n)}")\nend',
+            code: 'print("Hello, Zera!")',
+            runnable: true,
+          },
+          {
+            type: 'p',
+            text: 'print displays the text between the parentheses. Once this works, add a value and a function so you can see how programs grow step by step.',
+          },
+          {
+            type: 'code',
+            title: 'greet.zera',
+            code: 'let name = "Zera"\n\nfn greet(person):\n    return "Hello, ${person}!"\nend\n\nprint(greet(name))',
             runnable: true,
           },
         ],
@@ -232,7 +234,7 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'Running Programs & CLI',
     summary: 'Command-line flags, exit codes, syntax checking, JSON diagnostics, inline evaluation, and REPL mode.',
-    sources: [{ file: 'src/cli/main.c', line: 28 }, { file: 'src/cli/zera_cli_check.c', line: 1 }],
+
     sections: [
       {
         id: 'cli-usage',
@@ -242,7 +244,7 @@ export const introPages: DocPage[] = [
             type: 'code',
             title: 'zera --help',
             language: 'text',
-            code: 'Usage: zera [options] [script.zera [args...]]\n\nOptions:\n  -c, --check           Parse without executing (syntax check)\n  --json                Emit structured JSON diagnostics array to stdout\n  -e, --eval code       Evaluate inline Zera source code and exit\n  -d, --dis             Disassemble compiled bytecode chunks\n  -trace, --trace       Trace VM stack and instructions during execution\n  -gc, --gc             Enable stress GC and GC telemetry logging\n  -v, --version         Show Zera version and exit\n  -h, --help            Show this help message and exit',
+            code: 'Usage: zera [options] [script.zera [args...]]\n\nOptions:\n  -c, --check           Parse without executing (syntax check)\n  --json                Emit structured JSON diagnostics array to stdout\n  -e, --eval code       Evaluate inline Zera source code and exit\n  -v, --version         Show Zera version and exit\n  -h, --help            Show this help message and exit',
           },
         ],
       },
@@ -252,12 +254,12 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'table',
-            headers: ['Code', 'Condition', 'Constant in zera.h'],
+            headers: ['Code', 'Condition'],
             rows: [
-              ['0', 'Program succeeded without uncaught errors', 'ZERA_SUCCESS'],
-              ['64', 'Invalid CLI flags or missing argument', '—'],
-              ['65', 'Lexical, syntax, or compile-time semantic error', 'ZERA_COMPILE_ERROR'],
-              ['70', 'Uncaught runtime exception or file read error', 'ZERA_RUNTIME_ERROR'],
+              ['0', 'Program succeeded without uncaught errors'],
+              ['64', 'Invalid CLI flags or missing argument'],
+              ['65', 'Lexical, syntax, or compile-time semantic error'],
+              ['70', 'Uncaught runtime exception or file read error'],
             ],
           },
         ],
@@ -269,7 +271,6 @@ export const introPages: DocPage[] = [
     category: 'intro',
     title: 'Editor Extensions (VS Code & Antigravity)',
     summary: 'Official editor integration for .zera files with syntax highlighting, snippets, runner, and live parser diagnostics.',
-    sources: [{ file: 'src/cli/zera_cli_check.c', line: 1 }],
     sections: [
       {
         id: 'editor-features',
@@ -323,8 +324,7 @@ export const introPages: DocPage[] = [
     slug: 'intro/project-structure',
     category: 'intro',
     title: 'Project Structure',
-    summary: 'Directory layout of the Zera repository and each subsystem.',
-    sources: [{ file: 'Makefile', line: 1 }],
+    summary: 'A user-focused map of the files you commonly create in a Zera project.',
     sections: [
       {
         id: 'directories',
@@ -334,23 +334,17 @@ export const introPages: DocPage[] = [
             type: 'table',
             headers: ['Directory / File', 'Contents'],
             rows: [
-              ['include/zera.h', 'Self-contained public C99 API for embedding Zera and writing native plugins.'],
-              ['src/cli/', 'CLI entrypoint (`main.c`) and `--check` / `--json` editor diagnostic tooling (`zera_cli_check.c`).'],
-              ['src/core/', 'NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC.'],
-              ['src/compiler/', 'Scanner, Pratt parser, AST definitions, and bytecode compiler.'],
-              ['src/bytecode/', 'Opcode enum and dynamic bytecode chunk writer.'],
-              ['src/vm/', 'Stack VM, built-in functions, native collection methods, and module loader.'],
-              ['src/debug/', 'Bytecode disassembler and rich source-context syntax/runtime error formatter.'],
-              ['src/repl/', 'Interactive REPL loop with history and multi-line support.'],
-              ['stdlib/', '12 standard library modules combining C primitives and Zera init.zera wrappers.'],
-              ['tools/zpm/', 'Zera Package Manager CLI (zpm) implemented in Zera itself.'],
-              ['wasm/', 'Emscripten build and JS WebAssembly API wrapper (zera_web.js / zera_web.wasm).'],
-              ['tests/', 'Internal C subsystem tests, embedding C tests, language feature/error tests, stdlib tests, WASM tests.'],
+              ['hello.zera', 'A Zera source file that you can run from the CLI or in the Playground.'],
+              ['zera.json', 'The project manifest created by zpm init.'],
+              ['zera_packages/', 'Local packages installed for the current project.'],
+              ['init.zera', 'The entry module for a pure Zera package.'],
+              ['src/', 'Optional native package sources when a package explicitly uses the native type.'],
+              ['README.md', 'Project notes and usage instructions for your own application or package.'],
             ],
           },
           {
             type: 'p',
-            text: 'Official packages and editor extensions are maintained in separate organization repositories: https://github.com/zera-language/packages and https://github.com/zera-language/editors.',
+            text: 'Keep generated build output and private toolchain files out of a project repository unless your distribution explicitly asks for them.',
           },
         ],
       },
@@ -360,8 +354,7 @@ export const introPages: DocPage[] = [
     slug: 'intro/grammar',
     category: 'intro',
     title: 'Complete Grammar',
-    summary: 'Formal EBNF summary derived directly from zera_parser.c.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1 }],
+    summary: 'A formal EBNF summary of the syntax used by Zera programs.',
     sections: [
       {
         id: 'ebnf',
@@ -405,12 +398,11 @@ fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "
     slug: 'intro/keywords',
     category: 'intro',
     title: 'Keywords & Reserved Identifiers',
-    summary: 'All 40 reserved keywords scanned in src/compiler/zera_scanner.c.',
-    sources: [{ file: 'src/compiler/zera_scanner.c', line: 393 }],
+    summary: 'All reserved keywords and identifiers available in the language.',
     sections: [
       {
         id: 'keywords-table',
-        title: 'Keyword Reference (Source-Synchronized)',
+        title: 'Keyword Reference',
         blocks: [
           {
             type: 'p',
@@ -425,8 +417,7 @@ fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "
     slug: 'intro/operators-precedence',
     category: 'intro',
     title: 'Operators, Precedence & Associativity',
-    summary: 'Pratt parser binding levels from assignment to primary expressions.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 39 }, { file: 'src/compiler/zera_parser.c', line: 790 }],
+    summary: 'Operator binding levels from assignment to primary expressions.',
     sections: [
       {
         id: 'precedence-table',

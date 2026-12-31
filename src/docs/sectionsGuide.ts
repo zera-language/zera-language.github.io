@@ -5,8 +5,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/variables',
     category: 'guide',
     title: 'Variables',
-    summary: 'Declaring mutable variables, multiple declarations, and parallel assignment/swaps.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1065 }],
+    summary: 'Store values under readable names, update them, and understand their scope.',
     sections: [
       {
         id: 'let-declarations',
@@ -17,10 +16,23 @@ export const guidePages: DocPage[] = [
             text: 'Declare mutable variables with let. Omitting an initializer defaults the variable to Null. Multiple comma-separated variables can be declared or assigned simultaneously:',
           },
           {
+            type: 'list',
+            items: [
+              'A variable is a name that refers to a value. Use let when that name will receive a new value later.',
+              'The expression on the right is evaluated before the assignment, so `total = total + price` uses the old total.',
+              'Variables created inside a function, loop, or block are local to that area. Choose clear names that describe the value they hold.',
+            ],
+          },
+          {
             type: 'code',
             title: 'variables.zera',
             code: 'let x = 10\nlet empty\nlet a, b, c = 1, 2, 3\n\n# Parallel swap evaluated right-hand-side first\na, b = b, a\nprint(x, empty, a, b, c)',
             runnable: true,
+          },
+          {
+            type: 'callout',
+            title: 'Common mistake',
+            text: 'Use `=` for assignment and `==` for comparison. Writing `if score = 10` changes a value where a condition was expected.',
           },
         ],
       },
@@ -31,7 +43,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Constants',
     summary: 'Immutable const bindings enforced at compile time and runtime.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 448 }],
     sections: [
       {
         id: 'const-rules',
@@ -55,8 +66,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/data-types',
     category: 'guide',
     title: 'Data Types',
-    summary: 'Complete overview of Zera primitive and heap-allocated value types.',
-    sources: [{ file: 'include/zera.h', line: 44 }, { file: 'src/vm/zera_builtins.c', line: 38 }],
+    summary: 'The values beginners use in Zera and how to choose between them.',
     sections: [
       {
         id: 'type-system',
@@ -68,7 +78,7 @@ export const guidePages: DocPage[] = [
             rows: [
               ['Null', 'Singleton absence of value', 'Null', 'isNull(x)'],
               ['Bool', 'Boolean truth literal', 'True, False', 'isBool(x)'],
-              ['Int', '48-bit inline signed integer or arbitrary-precision BigInt', '42, 0xFF, 10**50', 'isInt(x)'],
+              ['Int', 'Whole-number value; large integer calculations remain exact', '42, 0xFF, 10**50', 'isInt(x)'],
               ['Float', '64-bit IEEE-754 double precision', '3.14, 1e-5', 'isFloat(x)'],
               ['String', 'Immutable UTF-8 string', '"hello", `raw`', 'isString(x)'],
               ['Array', 'Mutable dynamic ordered list', '[1, "two", True]', 'isArray(x)'],
@@ -78,7 +88,7 @@ export const guidePages: DocPage[] = [
               ['Class', 'User-defined or built-in class blueprint', 'class Vec2: end', 'isClass(x)'],
               ['Instance', 'Instantiated class object', 'new Vec2()', 'isInstance(x)'],
               ['Module', 'Imported module namespace', 'import math', 'isModule(x)'],
-              ['Handle', 'Opaque native C resource handle with GC finalizer', 'fs.open(...).handle', 'isHandle(x)'],
+              ['Handle', 'Opaque native resource handle with automatic cleanup', 'fs.open(...).handle', 'isHandle(x)'],
             ],
           },
         ],
@@ -90,7 +100,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Numbers',
     summary: 'Exact arbitrary-precision integers (Int + BigInt) and IEEE-754 Float behavior.',
-    sources: [{ file: 'src/core/zera_bigint.c', line: 1 }, { file: 'include/zera.h', line: 70 }],
     sections: [
       {
         id: 'int-bigint-float',
@@ -98,7 +107,7 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Integers in [-140737488355328, 140737488355327] (48-bit signed range) are stored unboxed directly inside the 64-bit NaN-boxed zeraValue. When any integer literal or calculation exceeds that range, Zera seamlessly promotes it to an arbitrary-precision base-10^9 BigInt and normalizes results back when small.',
+            text: 'Integers are exact, including values that are larger than the usual machine-sized range. Use `/` when you want a Float, `//` for floor division, and `%` for the remainder.',
           },
           {
             type: 'p',
@@ -119,7 +128,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Strings',
     summary: 'Immutable UTF-8 strings, escapes, interpolation, and backtick raw strings.',
-    sources: [{ file: 'src/compiler/zera_scanner.c', line: 318 }, { file: 'src/vm/zera_methods.c', line: 1130 }],
     sections: [
       {
         id: 'string-literals',
@@ -133,6 +141,10 @@ export const guidePages: DocPage[] = [
               'Backtick `...` raw strings disable backslash escapes while preserving ${expr} interpolation.',
               'len(s) and indexing s[i] operate on UTF-8 Unicode codepoints rather than raw bytes.',
             ],
+          },
+          {
+            type: 'p',
+            text: 'Choose double quotes when you need interpolation or common escape sequences. Choose single quotes for text without interpolation, and backticks when you want a raw path or pattern. Strings are immutable, so methods return a new string rather than changing the original.',
           },
           {
             type: 'code',
@@ -149,7 +161,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Booleans & Truthiness',
     summary: 'True, False, logical operators, and truthiness evaluation rules.',
-    sources: [{ file: 'src/core/zera_value.c', line: 120 }],
     sections: [
       {
         id: 'truthiness',
@@ -174,7 +185,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Operators',
     summary: 'Arithmetic, bitwise, comparison, logical, membership, update, and ternary operators.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 790 }],
     sections: [
       {
         id: 'operator-overview',
@@ -185,7 +195,7 @@ export const guidePages: DocPage[] = [
             items: [
               'Arithmetic: +, -, *, /, // (floor div), % (modulo), ** (right-associative power)',
               'Bitwise (32-bit integer): &, |, ^, ~',
-              'Bit Shifts (48-bit Int & BigInt): <<, >>',
+              'Bit Shifts (integer values): <<, >>',
               'Comparison & Equality: ==, != (strict type equality across distinct non-numeric types), <, <=, >, >=',
               'Logical & Conditional: and, or, !, cond ? thenExpr else elseExpr',
               'Membership & Type: item in container, obj instanceof Class',
@@ -208,7 +218,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Expressions',
     summary: 'Expression evaluation order, short-circuiting, ternary ? else, and indexing.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 500 }],
     sections: [
       {
         id: 'expression-rules',
@@ -227,7 +236,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Statements & Blocks',
     summary: 'Statement forms, explicit : ... end blocks, and line-oriented structure.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1550 }],
     sections: [
       {
         id: 'block-syntax',
@@ -252,7 +260,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Conditions & Match',
     summary: 'if / elif / else if / else branching and structured match / case / default statements.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1110 }, { file: 'src/compiler/zera_parser.c', line: 1200 }],
     sections: [
       {
         id: 'if-and-match',
@@ -277,7 +284,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Loops',
     summary: 'while, do ... while, for ... in loops, break, and continue.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1150 }],
     sections: [
       {
         id: 'loop-forms',
@@ -301,8 +307,7 @@ export const guidePages: DocPage[] = [
     slug: 'guide/functions',
     category: 'guide',
     title: 'Functions & Arrow Lambdas',
-    summary: 'Named fn declarations, anonymous function expressions, concise => lambdas, recursion, and first-class callables.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1005 }, { file: 'src/compiler/zera_parser.c', line: 718 }],
+    summary: 'Group reusable instructions into functions and pass behavior as a value.',
     sections: [
       {
         id: 'fn-and-lambda',
@@ -310,13 +315,22 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera distinguishes multi-line anonymous function expressions (`fn(x): ... end`, formatted as `<anonymous function>`) from single-expression arrow lambdas (`fn(x) => expr`, formatted as `<lambda>`). Named functions and class methods also support the `=> expr` shorthand (`fn triple(x) => x * 3`, formatted as `<function triple>`).',
+            text: 'A function gives a name to a sequence of steps. Parameters receive input, `return` sends a result back, and a function can be stored in a variable or passed to another function. Use the multi-line form when the body has several statements and the arrow form for one expression.',
           },
           {
             type: 'code',
             title: 'functions.zera',
             code: 'fn applyTwice(f, x) => f(f(x))\n\nlet anon = fn(v): return v + 1 end\nlet dbl = fn(v) => v * 2\n\nprint(applyTwice(anon, 10), applyTwice(dbl, 3))\nprint(applyTwice, anon, dbl)',
             runnable: true,
+          },
+          {
+            type: 'list',
+            items: [
+              'Call a function with parentheses: `greet("Ada")`.',
+              'A function without an explicit value return produces `Null`.',
+              'Use defaults for optional inputs and `...rest` when a function accepts a variable number of arguments.',
+              'Common mistake: defining a function does not call it; the call must appear separately in the program.',
+            ],
           },
         ],
       },
@@ -327,7 +341,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Parameters (Defaults & Rest)',
     summary: 'Required parameters, left-to-right default expressions, and trailing ...rest arrays.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 705 }, { file: 'src/compiler/zera_compiler.c', line: 980 }],
     sections: [
       {
         id: 'defaults-and-rest',
@@ -352,7 +365,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Return Values',
     summary: 'Implicit Null returns, early return, and interaction with finally.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 1640 }],
     sections: [
       {
         id: 'returns',
@@ -371,7 +383,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Closures',
     summary: 'Lexical upvalue capture, per-iteration for-loop bindings, and upvalue closing.',
-    sources: [{ file: 'src/vm/zera_vm.c', line: 472 }],
     sections: [
       {
         id: 'lexical-capture',
@@ -379,7 +390,7 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Inner functions capture enclosing locals by reference via zeraObjUpvalue. When stack frames unwind or scopes exit, OP_CLOSE_UPVALUE moves captured values onto the heap. for ... in opens a fresh lexical scope per iteration so lambdas inside loops capture distinct iteration variables.',
+            text: 'A closure is a function that remembers values from the surrounding scope. This is useful for callbacks, configuration, and functions created inside loops. Each iteration of a `for ... in` loop provides its own captured value.',
           },
           {
             type: 'code',
@@ -396,7 +407,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Structs & Structured Data',
     summary: 'How structured records are represented in Zera using Classes and Maps.',
-    sources: [{ file: 'src/compiler/zera_ast.h', line: 1 }],
     sections: [
       {
         id: 'no-struct-keyword',
@@ -421,7 +431,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Classes & Visibility',
     summary: 'Class declarations, field defaults, init constructors, and public/protected/private modifiers.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1310 }, { file: 'src/vm/zera_vm.c', line: 315 }],
     sections: [
       {
         id: 'classes-visibility',
@@ -429,13 +438,22 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Class members default to public. Prefixing fields or methods with protected restricts access to the declaring class and its subclasses; private restricts access strictly to methods owned by the declaring class. Violations throw AccessError at runtime.',
+            text: 'A class describes the data and behavior shared by its instances. Fields hold state, `init` prepares a new instance, and methods describe actions. Members are public by default; `protected` allows a class and its subclasses to use them, while `private` keeps them inside the declaring class. An invalid access raises AccessError.',
           },
           {
             type: 'code',
             title: 'classes.zera',
             code: 'class Counter:\n    private value = 0\n    init(start = 0): self.value = start end\n    inc(step = 1):\n        self.value += step\n        return self.value\n    end\nend\n\nlet c = new Counter(10)\nprint(c.inc(5))',
             runnable: true,
+          },
+          {
+            type: 'list',
+            items: [
+              'Use `new Counter(10)` to create an instance. The constructor receives the arguments passed to `new`.',
+              'Inside a method, `self` refers to the current instance.',
+              'Choose a class when several values share the same fields and operations; use a Map for a small one-off record.',
+              'Common mistake: a field default is not a local variable. Access an instance field through `self.field` or `instance.field`.',
+            ],
           },
         ],
       },
@@ -446,7 +464,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Objects & Instantiation',
     summary: 'Creating instances with new, field initialization order, and init() constructors.',
-    sources: [{ file: 'src/vm/zera_vm.c', line: 365 }],
     sections: [
       {
         id: 'instantiation',
@@ -454,7 +471,7 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Calling new Class(args...) verifies the target is a Class, creates a zeraObjInstance, runs declared field initializers in declaration order (including inherited fields), and invokes init(args...) if defined—always returning the new instance.',
+            text: 'Calling `new Class(args...)` creates an instance, applies declared field initializers in order (including inherited fields), and invokes `init(args...)` when it exists. The expression returns the new instance.',
           },
         ],
       },
@@ -465,7 +482,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Methods',
     summary: 'Instance methods, bound methods, and self binding.',
-    sources: [{ file: 'src/vm/zera_vm.c', line: 415 }],
     sections: [
       {
         id: 'bound-methods',
@@ -490,7 +506,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Inheritance',
     summary: 'Single inheritance with of, super calls, instanceof, and inherited visibility.',
-    sources: [{ file: 'src/vm/zera_vm.c', line: 1625 }],
     sections: [
       {
         id: 'subclassing',
@@ -515,7 +530,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Modules, Libraries & Packages',
     summary: 'Module caching, isolated scopes, lookup order for stdlib/packages, and loading dynamic C libraries.',
-    sources: [{ file: 'src/vm/zera_module.c', line: 1 }],
     sections: [
       {
         id: 'module-resolution',
@@ -523,21 +537,34 @@ export const guidePages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Each module executes once upon first import, caches its zeraObjModule in vm->modules by canonical path or bare name, and keeps its exports and consts tables isolated from callers. Circular imports are detected via importStack and throw ImportError.',
+            text: 'A module runs when it is first imported and exposes its own names to the importing program. Imports are resolved by module name or relative file path, and circular imports raise ImportError.',
           },
           {
             type: 'table',
             headers: ['Import Style', 'Resolution Order & Behavior'],
             rows: [
-              ['Bare name (`import math` / `import raylib`)', '1) Built-in stdlib (`ZERA_STDLIB_PATH` / `stdlib/<name>/init.zera`), 2) Local `./zera_packages/<name>` (walking up parent directories), 3) Global `ZERA_PACKAGES_PATH` / `<exe>/packages/<name>`. Supports both `init.zera` and compiled shared plugins.'],
+              ['Bare name (`import math` / `import raylib`)', 'Zera checks the standard library, then project packages, then the configured global package location. A package can expose `init.zera` and may also provide a native extension when its manifest says so.'],
               ['Relative file with `.zera` (`import "./utils.zera"`)', 'Resolves relative to the importing script directory (or CWD in REPL/eval) and runs the Zera module once.'],
-              ['Relative file without extension (`import "./mymath"`)', 'Checks `./mymath.zera` first; if not found, automatically checks `./mymath.dll` (Windows), `./mymath.so` (Linux), or `./mymath.dylib` (macOS) and invokes `zera_plugin_init`.'],
-              ['Explicit shared library (`import "./mymath.dll"`)', 'Loads the native shared library directly via LoadLibraryExW / dlopen and exports symbols registered by `zera_plugin_init`.'],
+              ['Relative file without extension (`import "./mymath"`)', 'Checks the Zera file first and then the platform-native extension when one is supplied by the package.'],
+              ['Explicit shared library (`import "./mymath.dll"`)', 'Loads the native extension and exposes the functions registered by its public plugin entry point.'],
             ],
           },
           {
             type: 'p',
-            text: 'Names beginning with `_` (such as internal native bindings `_math` or private helpers `_state`) are skipped automatically by `from mod import *`.',
+            text: 'Zera is dynamically typed: a variable does not need a type annotation, and the value determines which operations are valid. Use `type(value)` when you need to inspect a value while learning or debugging.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Use Int for counts, indexes, and exact quantities; Float for measurements or calculations that naturally use decimals.',
+              'Use String for text, Array for an ordered collection, and Map for named key/value data.',
+              'Use Null when a value is intentionally absent. Test it with `isNull(value)` instead of comparing unrelated types.',
+              'Use Function, Class, and Instance values to build reusable behavior and application models.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Names beginning with `_` are treated as private helpers and are skipped by `from mod import *`.',
           },
         ],
       },
@@ -548,7 +575,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Imports',
     summary: 'Syntax forms for stdlib modules, local files, dynamic libraries, aliases, and selective bindings.',
-    sources: [{ file: 'src/compiler/zera_parser.c', line: 1475 }],
     sections: [
       {
         id: 'import-forms',
@@ -575,7 +601,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Async / Await & Event Loop',
     summary: 'Cooperative fiber tasks, Event Loop scheduling, timers, futures, cancellation, and error hooks.',
-    sources: [{ file: 'src/vm/zera_eventLoop.c', line: 1 }, { file: 'stdlib/asyncio/asyncio.c', line: 1 }],
     sections: [
       {
         id: 'async-tasks',
@@ -616,7 +641,6 @@ export const guidePages: DocPage[] = [
     category: 'guide',
     title: 'Error Handling',
     summary: 'try / catch / finally, typed catch filters, custom exceptions, and exception location metadata.',
-    sources: [{ file: 'src/debug/zera_error.c', line: 298 }, { file: 'src/compiler/zera_compiler.c', line: 1180 }],
     sections: [
       {
         id: 'try-catch-finally',
@@ -640,16 +664,15 @@ export const guidePages: DocPage[] = [
     slug: 'guide/scope-and-lifetime',
     category: 'guide',
     title: 'Scope & Lifetime',
-    summary: 'Lexical block scoping, module vs global fallback, and GC object lifetime.',
-    sources: [{ file: 'src/compiler/zera_compiler.c', line: 418 }, { file: 'src/core/zera_memory.c', line: 245 }],
+    summary: 'Lexical block scoping and how long names remain available.',
     sections: [
       {
         id: 'scoping',
-        title: 'Lexical Block Scope & GC Lifetime',
+        title: 'Lexical Block Scope',
         blocks: [
           {
             type: 'p',
-            text: 'Local variables declared inside functions, blocks, if branches, catch clauses, or loops live only for that block scope unless captured by a closure (upvalue), in which case they survive on the heap as long as the closure remains reachable by the mark-sweep garbage collector.',
+            text: 'Local variables declared inside functions, blocks, if branches, catch clauses, or loops are available only in that scope. A closure can keep a surrounding value available for later calls. At the top level, names remain available for the rest of the program unless you create a narrower block.',
           },
         ],
       },

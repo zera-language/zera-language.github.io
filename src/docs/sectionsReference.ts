@@ -6,7 +6,6 @@ export const referencePages: DocPage[] = [
     category: 'reference',
     title: 'Types & Values',
     summary: 'The values you can create, combine, compare, and pass to functions in Zera.',
-    sources: [{ file: 'include/zera.h', line: 44 }],
     sections: [
       {
         id: 'value-kinds',
@@ -25,7 +24,6 @@ export const referencePages: DocPage[] = [
     category: 'reference',
     title: 'Syntax Rules',
     summary: 'Lexical rules, comment nesting, semicolons, and same-line postfix constraints.',
-    sources: [{ file: 'src/compiler/zera_scanner.c', line: 170 }, { file: 'src/compiler/zera_parser.c', line: 874 }],
     sections: [
       {
         id: 'rules',
@@ -49,7 +47,6 @@ export const referencePages: DocPage[] = [
     category: 'reference',
     title: 'Runtime Semantics',
     summary: 'Equality rules, hashing, integer overflow promotion, and exception diagnostics.',
-    sources: [{ file: 'src/core/zera_value.c', line: 1 }, { file: 'src/vm/zera_vm.c', line: 780 }],
     sections: [
       {
         id: 'semantics',
@@ -61,7 +58,7 @@ export const referencePages: DocPage[] = [
               'Structural Equality: Arrays and Maps compare deeply with cycle protection.',
               'Map Key Hashing: Arrays and Maps are unhashable and raise TypeError when used as Map keys.',
               'Cross-Type Numeric Equality: Int(5) == Float(5.0) == BigInt(5) is True.',
-              'Integer Overflow Promotion: Exceeding 48-bit small Int bounds promotes automatically to heap BigInt rather than overflowing.',
+              'Integer Arithmetic: Integer calculations preserve exact results for the supported integer values instead of silently wrapping.',
               'String & Range Subscripts: Out-of-bounds indices raise IndexError; negative indices count from the end.',
               'Object String Representation: `str(val)` and `print(val)` format values uniformly as `<class Name>`, `<Name instance>`, `<function name>`, `<anonymous function>`, `<lambda>`, `<native function>`, `<module name>`, `<range start to end>`, and `<task state>` (with Exception instances formatted as `Type: message`).',
             ],

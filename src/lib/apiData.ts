@@ -6,11 +6,6 @@ import methodsDoc from '../data/api/methods.json';
 import stdlibDoc from '../data/api/stdlib.json';
 import showcaseData from '../data/examples.json';
 
-export interface SourceRef {
-  file: string;
-  line: number;
-}
-
 export const apiMeta = generated.meta;
 export const extractedKeywords = generated.keywords;
 export const extractedTokens = generated.tokens;

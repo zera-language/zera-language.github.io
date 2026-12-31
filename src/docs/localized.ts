@@ -36,19 +36,35 @@ const arabicSections: Record<string, (page: DocPage) => DocSection[]> = {
     },
   ],
   'intro/installation': () => [
-    { id: 'native-build', title: 'تشغيل Zera محلياً', blocks: [
-      { type: 'p', text: 'إذا كانت أدوات Zera متاحة في بيئتك، احفظ البرنامج في ملف ينتهي بـ .zera ثم شغّله من الطرفية باستخدام الأمر zera.' },
-      { type: 'code', title: 'terminal', language: 'bash', code: '# hello.zera\nzera hello.zera' },
-      { type: 'callout', title: 'بدء بلا تثبيت', text: 'يمكنك استخدام Playground لتجربة الأمثلة في المتصفح عندما لا تريد إعداد بيئة محلية.' },
+    { id: 'native-build', title: 'التوفر الحالي', blocks: [
+      { type: 'p', text: 'الإصدار 1.0.0 متاح حالياً للتجربة في المتصفح عبر Playground المبني على WebAssembly. لا ينشر الموقع حالياً مثبتاً أصلياً أو تعليمات تتطلب نسخ مستودع تنفيذ اللغة وبناءه من المصدر.' },
+      { type: 'code', title: 'terminal', language: 'bash', code: '# عند توفر توزيع محلي لديك\nzera hello.zera' },
+      { type: 'callout', title: 'المثبتات الرسمية مستقبلاً', text: 'مخطط توفير مثبتات رسمية لـ Windows وLinux وmacOS في توزيع مستقبلي. لن نضع رابط تنزيل قبل أن يصبح متاحاً فعلاً.' },
     ] },
-    { id: 'wasm-build', title: 'Playground وWebAssembly', blocks: [
-      { type: 'p', text: 'يشغّل Playground أمثلة Zera داخل المتصفح ويعرض المخرجات والأخطاء في المكان نفسه. انسخ المثال، عدّله، ثم استخدم Run لمشاهدة النتيجة.' },
+    { id: 'playground-and-packages', title: 'Playground والحزم', blocks: [
+      { type: 'p', text: 'يتيح Playground كتابة أمثلة Zera وتشغيلها داخل المتصفح. أما zpm فيتطلب توزيعاً محلياً يتضمن zera وzpm؛ وتشرح صفحات الحزم أوامره دون اعتبار الحزمة بديلاً عن runtime اللغة.' },
     ] },
   ],
   'intro/first-program': () => [
-    { id: 'hello-world', title: 'أول برنامج ودالة', blocks: [
-      { type: 'p', text: 'احفظ الشيفرة التالية في ملف اسمه greet.zera أو جرّبها مباشرة في Playground. المثال يعرّف دالة، يكرر مجموعة قيم، ويستخدم string interpolation لبناء النص.' },
-      { type: 'code', title: 'greet.zera', code: 'fn factorial(n):\n    let acc = 1\n    for i in 2..n:\n        acc *= i\n    end\n    return acc\nend\n\nfor n in [1, 5, 10, 20]:\n    print("${n}! = ${factorial(n)}")\nend', runnable: true },
+    { id: 'hello-world', title: 'ابدأ بسطر واحد', blocks: [
+      { type: 'p', text: 'يمكن أن يبدأ برنامج Zera بجملة واحدة. احفظ المثال في hello.zera أو جرّبه مباشرة في Playground.' },
+      { type: 'code', title: 'hello.zera', code: 'print("Hello, Zera!")', runnable: true },
+      { type: 'p', text: 'تعرض print النص بين القوسين. بعد نجاح المثال، أضف متغيراً ودالة لترى كيف ينمو البرنامج خطوةً خطوة.' },
+      { type: 'code', title: 'greet.zera', code: 'let name = "Zera"\n\nfn greet(person):\n    return "Hello, ${person}!"\nend\n\nprint(greet(name))', runnable: true },
+    ] },
+  ],
+  'intro/running-programs': () => [
+    { id: 'cli-usage', title: 'خيارات سطر الأوامر', blocks: [
+      { type: 'p', text: 'استخدم zera لتشغيل ملف .zera. تساعدك --check و--json على فحص الشيفرة وإخراج التشخيصات، بينما ينفذ --eval شيفرة قصيرة مباشرة. تعرض --version الإصدار وتعرض --help جميع الخيارات.' },
+      { type: 'code', title: 'zera --help', language: 'text', code: 'Usage: zera [options] [script.zera [args...]]\n\n  -c, --check           Parse without executing\n  --json                Emit JSON diagnostics\n  -e, --eval code       Evaluate inline source\n  -v, --version         Show version\n  -h, --help            Show help' },
+    ] },
+    { id: 'exit-codes', title: 'رموز الخروج', blocks: [
+      { type: 'table', headers: ['الرمز', 'الحالة'], rows: [
+        ['0', 'نجح البرنامج دون أخطاء غير معالجة'],
+        ['64', 'خيارات CLI غير صحيحة أو معامل مفقود'],
+        ['65', 'خطأ في الرموز أو الصياغة أو دلالة التجميع'],
+        ['70', 'استثناء أثناء التشغيل أو فشل قراءة ملف'],
+      ] },
     ] },
   ],
   'guide/variables': () => [
@@ -62,7 +78,7 @@ const arabicSections: Record<string, (page: DocPage) => DocSection[]> = {
     { id: 'type-system', title: 'أنواع القيم الديناميكية', blocks: [
       { type: 'p', text: 'تحدد type(x) نوع القيمة أثناء التشغيل. استخدم predicates مثل isString وisArray للتحقق من النوع قبل تنفيذ العمليات الخاصة به.' },
       { type: 'table', headers: ['اسم type(x)', 'الوصف', 'مثال', 'Predicate'], rows: [
-        ['Null', 'غياب قيمة', 'Null', 'isNull(x)'], ['Bool', 'قيمة منطقية', 'True, False', 'isBool(x)'], ['Int', 'عدد صحيح، وقد يدعم القيم الكبيرة', '42, 10**50', 'isInt(x)'], ['Float', 'عدد عشري', '3.14', 'isFloat(x)'], ['String', 'نص UTF-8 غير قابل للتغيير', '"hello"', 'isString(x)'], ['Array', 'قائمة مرتبة قابلة للتغيير', '[1, "two"]', 'isArray(x)'], ['Map', 'قاموس منظم بالمفاتيح', '{"a": 1}', 'isMap(x)'], ['Range', 'تتابع عددي', '1..5', 'isRange(x)'], ['Function', 'دالة أو closure أو lambda', 'fn(x): return x end', 'isFunction(x)'], ['Class', 'تعريف صنف', 'class Vec2: end', 'isClass(x)'], ['Instance', 'كائن من صنف', 'new Vec2()', 'isInstance(x)'], ['Module', 'مساحة أسماء مستوردة', 'import math', 'isModule(x)'],
+        ['Null', 'غياب قيمة', 'Null', 'isNull(x)'], ['Bool', 'قيمة منطقية', 'True, False', 'isBool(x)'], ['Int', 'عدد صحيح، وقد يدعم القيم الكبيرة', '42, 10**50', 'isInt(x)'], ['Float', 'عدد عشري', '3.14', 'isFloat(x)'], ['String', 'نص UTF-8 غير قابل للتغيير', '"hello"', 'isString(x)'], ['Array', 'قائمة مرتبة قابلة للتغيير', '[1, "two"]', 'isArray(x)'], ['Map', 'قاموس منظم بالمفاتيح', '{"a": 1}', 'isMap(x)'], ['Range', 'تتابع عددي', '1..5', 'isRange(x)'], ['Function', 'دالة أو closure أو lambda', 'fn(x): return x end', 'isFunction(x)'], ['Class', 'تعريف صنف', 'class Vec2: end', 'isClass(x)'], ['Instance', 'كائن من صنف', 'new Vec2()', 'isInstance(x)'], ['Module', 'مساحة أسماء مستوردة', 'import math', 'isModule(x)'], ['Handle', 'مرجع لمورد أصلي يديره المضيف', 'fs.open(...).handle', 'isHandle(x)'],
       ] },
     ] },
   ],
@@ -139,7 +155,8 @@ export function getLocalizedDocPage(page: DocPage, locale: Locale): DocPage {
   const metadata: Record<string, { title: string; summary: string }> = {
     'intro/what-is-zera': { title: 'ما هي Zera؟', summary: 'مدخل عملي إلى لغة Zera وما يمكنك بناؤه بها.' },
     'intro/installation': { title: 'التشغيل والإعداد', summary: 'طرق تجربة Zera محلياً أو عبر Playground.' },
-    'intro/first-program': { title: 'برنامجك الأول', summary: 'اكتب وشغّل أول برنامج Zera باستخدام الدوال والتكرار.' },
+    'intro/first-program': { title: 'برنامجك الأول', summary: 'اكتب وشغّل أول برنامج Zera، ثم أضف متغيراً ودالة.' },
+    'intro/running-programs': { title: 'تشغيل البرامج وCLI', summary: 'أوامر zera وخيارات الفحص والتشخيص ورموز الخروج.' },
     'guide/variables': { title: 'المتغيرات', summary: 'تعريف القيم القابلة للتغيير والإسناد المتوازي في Zera.' },
     'guide/data-types': { title: 'أنواع البيانات', summary: 'الأنواع والقيم التي تتعامل معها برامج Zera.' },
     'guide/strings': { title: 'النصوص', summary: 'النصوص وUTF-8 وescaping وstring interpolation.' },

@@ -9,6 +9,7 @@
   <url><loc>https://zera-language.github.io/docs/intro/installation</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/first-program</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/running-programs</loc></url>
+  <url><loc>https://zera-language.github.io/docs/intro/editors</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/project-structure</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/grammar</loc></url>
   <url><loc>https://zera-language.github.io/docs/intro/keywords</loc></url>
@@ -29,6 +30,7 @@
   <url><loc>https://zera-language.github.io/docs/guide/return-values</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/closures</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/classes</loc></url>
+  <url><loc>https://zera-language.github.io/docs/guide/structs</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/objects</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/methods</loc></url>
   <url><loc>https://zera-language.github.io/docs/guide/inheritance</loc></url>

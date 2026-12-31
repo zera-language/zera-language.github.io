@@ -12,7 +12,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-31T19:21:25.506Z"
+    "generatedAt": "2026-12-31T20:25:50.501Z"
   },
   "keywords": [
     {
@@ -294,147 +294,6 @@
       "ZERA_PREC_POWER",
       "ZERA_PREC_CALL",
       "ZERA_PREC_PRIMARY"
-    ],
-    "exprNodes": [
-      "EXPR_INT",
-      "EXPR_FLOAT",
-      "EXPR_BIGINT",
-      "EXPR_BOOL",
-      "EXPR_NULL",
-      "EXPR_STRING",
-      "EXPR_INTERPOLATION",
-      "EXPR_ARRAY",
-      "EXPR_MAP",
-      "EXPR_RANGE",
-      "EXPR_GROUPING",
-      "EXPR_UNARY",
-      "EXPR_BINARY",
-      "EXPR_LOGICAL",
-      "EXPR_TERNARY",
-      "EXPR_VAR",
-      "EXPR_ASSIGN",
-      "EXPR_CALL",
-      "EXPR_NEW",
-      "EXPR_INDEX_GET",
-      "EXPR_INDEX_SET",
-      "EXPR_GET",
-      "EXPR_SET",
-      "EXPR_SELF",
-      "EXPR_SUPER",
-      "EXPR_FUNCTION",
-      "EXPR_AWAIT",
-      "EXPR_UPDATE",
-      "EXPR_COMPOUND_ASSIGN"
-    ],
-    "stmtNodes": [
-      "STMT_PROGRAM",
-      "STMT_BLOCK",
-      "STMT_EXPR",
-      "STMT_VAR",
-      "STMT_MULTI_ASSIGN",
-      "STMT_IF",
-      "STMT_WHILE",
-      "STMT_DO_WHILE",
-      "STMT_MATCH",
-      "STMT_FOR_IN",
-      "STMT_BREAK",
-      "STMT_CONTINUE",
-      "STMT_RETURN",
-      "STMT_THROW",
-      "STMT_TRY",
-      "STMT_FUNCTION",
-      "STMT_CLASS",
-      "STMT_IMPORT"
-    ],
-    "opcodes": [
-      "OP_NULL",
-      "OP_TRUE",
-      "OP_FALSE",
-      "OP_POP",
-      "OP_DUP",
-      "OP_DUP2",
-      "OP_TUCK2",
-      "OP_SWAP",
-      "OP_OVER",
-      "OP_GET_LOCAL",
-      "OP_SET_LOCAL",
-      "OP_GET_GLOBAL",
-      "OP_DEFINE_GLOBAL",
-      "OP_DEFINE_CONST_GLOBAL",
-      "OP_SET_GLOBAL",
-      "OP_GET_UPVALUE",
-      "OP_SET_UPVALUE",
-      "OP_GET_PROPERTY",
-      "OP_SET_PROPERTY",
-      "OP_GET_SUPER",
-      "OP_ARRAY",
-      "OP_MAP",
-      "OP_RANGE",
-      "OP_GET_INDEX",
-      "OP_SET_INDEX",
-      "OP_EQUAL",
-      "OP_GREATER",
-      "OP_LESS",
-      "OP_IN",
-      "OP_INSTANCEOF",
-      "OP_ADD",
-      "OP_SUBTRACT",
-      "OP_MULTIPLY",
-      "OP_DIVIDE",
-      "OP_INT_DIV",
-      "OP_MODULO",
-      "OP_POW",
-      "OP_ADD_ASSIGN_LOCAL",
-      "OP_ADD_ASSIGN_GLOBAL",
-      "OP_BIT_AND",
-      "OP_BIT_OR",
-      "OP_BIT_XOR",
-      "OP_BIT_NOT",
-      "OP_SHIFT_LEFT",
-      "OP_SHIFT_RIGHT",
-      "OP_NOT",
-      "OP_NEGATE",
-      "OP_INC",
-      "OP_DEC",
-      "OP_TO_STRING",
-      "OP_JUMP",
-      "OP_JUMP_IF_FALSE",
-      "OP_JUMP_IF_ARG",
-      "OP_LOOP",
-      "OP_FOR_ITER",
-      "OP_CALL",
-      "OP_NEW",
-      "OP_INVOKE",
-      "OP_SUPER_INVOKE",
-      "OP_CLOSURE",
-      "OP_CLOSE_UPVALUE",
-      "OP_CLASS",
-      "OP_INHERIT",
-      "OP_METHOD",
-      "OP_CLASS_FIELD",
-      "OP_PUSH_HANDLER",
-      "OP_POP_HANDLER",
-      "OP_THROW",
-      "OP_AWAIT",
-      "OP_IMPORT",
-      "OP_IMPORT_STAR",
-      "OP_CONST",
-      "OP_EXT_ARG",
-      "OP_RET"
-    ],
-    "errorKinds": [
-      "ZERA_ERR_RUNTIME",
-      "ZERA_ERR_TYPE",
-      "ZERA_ERR_VALUE",
-      "ZERA_ERR_ZERO_DIVISION",
-      "ZERA_ERR_INDEX",
-      "ZERA_ERR_KEY",
-      "ZERA_ERR_NAME",
-      "ZERA_ERR_ATTRIBUTE",
-      "ZERA_ERR_ACCESS",
-      "ZERA_ERR_IMPORT",
-      "ZERA_ERR_CANCELLED",
-      "ZERA_ERR_TIMEOUT"
     ],
     "cApiFunctions": [
       {
@@ -1378,8 +1237,6 @@
     {
       "name": "assert",
       "headerDesc": "assert - Descriptive assertion helpers and AssertionError.",
-      "initFile": "stdlib/assert/init.zera",
-      "cFile": "stdlib/assert/assert.c",
       "functions": [
         {
           "name": "isTrue",
@@ -1523,8 +1380,6 @@
     {
       "name": "asyncio",
       "headerDesc": "asyncio - Cooperative event loop, tasks, futures, timers, and combinators.",
-      "initFile": "stdlib/asyncio/init.zera",
-      "cFile": "stdlib/asyncio/asyncio.c",
       "functions": [
         {
           "name": "run",
@@ -1716,8 +1571,6 @@
     {
       "name": "datetime",
       "headerDesc": "datetime - Clocks, sleep, calendar utilities, and DateTime class.",
-      "initFile": "stdlib/datetime/init.zera",
-      "cFile": "stdlib/datetime/datetime.c",
       "functions": [
         {
           "name": "now",
@@ -2010,8 +1863,6 @@
     {
       "name": "dir",
       "headerDesc": "dir - Directory inspection, creation, listing, walking, and removal.",
-      "initFile": "stdlib/dir/init.zera",
-      "cFile": "stdlib/dir/dir.c",
       "functions": [
         {
           "name": "exists",
@@ -2117,8 +1968,6 @@
     {
       "name": "fs",
       "headerDesc": "fs - File I/O helpers and OOP File stream class.",
-      "initFile": "stdlib/fs/init.zera",
-      "cFile": "stdlib/fs/fs.c",
       "functions": [
         {
           "name": "exists",
@@ -2406,8 +2255,6 @@
     {
       "name": "io",
       "headerDesc": "io - Standard input/output console streams.",
-      "initFile": "stdlib/io/init.zera",
-      "cFile": "stdlib/io/io.c",
       "functions": [
         {
           "name": "write",
@@ -2493,8 +2340,6 @@
     {
       "name": "json",
       "headerDesc": "json - RFC 8259 JSON encoding, pretty-printing, and decoding.",
-      "initFile": "stdlib/json/init.zera",
-      "cFile": "stdlib/json/json.c",
       "functions": [
         {
           "name": "encode",
@@ -2543,8 +2388,6 @@
     {
       "name": "lang",
       "headerDesc": "lang - Runtime environment, CLI arguments, and VM/GC introspection.",
-      "initFile": "stdlib/lang/init.zera",
-      "cFile": "stdlib/lang/lang.c",
       "functions": [
         {
           "name": "argv",
@@ -2654,8 +2497,6 @@
     {
       "name": "math",
       "headerDesc": "math - Standard mathematical constants and Python 3-aligned functions.",
-      "initFile": "stdlib/math/init.zera",
-      "cFile": "stdlib/math/math.c",
       "functions": [
         {
           "name": "abs",
@@ -3205,8 +3046,6 @@
     {
       "name": "os",
       "headerDesc": "os - Operating system environment, working directory, and process utilities.",
-      "initFile": "stdlib/os/init.zera",
-      "cFile": "stdlib/os/os.c",
       "functions": [
         {
           "name": "cwd",
@@ -3320,8 +3159,6 @@
     {
       "name": "path",
       "headerDesc": "path - Cross-platform filesystem path helpers.",
-      "initFile": "stdlib/path/init.zera",
-      "cFile": "stdlib/path/path.c",
       "functions": [
         {
           "name": "join",
@@ -3455,8 +3292,6 @@
     {
       "name": "random",
       "headerDesc": "random - Pseudo-random number generator and sampling helpers.",
-      "initFile": "stdlib/random/init.zera",
-      "cFile": "stdlib/random/random.c",
       "functions": [
         {
           "name": "seed",
