@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Search, ExternalLink, Boxes } from 'lucide-react';
-import { docStdlib, extractedStdlib, githubSourceUrl } from '../lib/apiData';
+import { Search, Boxes } from 'lucide-react';
+import { docStdlib, extractedStdlib } from '../lib/apiData';
 import { ZeraCodeBlock } from '../components/ZeraCodeBlock';
 import { useAppContext } from '../i18n/I18nContext';
+import { stdlibAr, stdlibUiAr } from '../i18n/stdlibAr';
+import { getArabicApiDescription } from '../i18n/stdlibApiAr';
 
 function formatParams(params: Array<{ name: string; type?: string; isRest?: boolean; rest?: boolean; defaultValue?: string | null; default?: string }>) {
   return params
@@ -17,7 +19,8 @@ function formatParams(params: Array<{ name: string; type?: string; isRest?: bool
 
 export function StdlibPage() {
   const { modName } = useParams();
-  const { t } = useAppContext();
+  const { t, locale } = useAppContext();
+  const isAr = locale === 'ar';
   const [filter, setFilter] = useState('');
 
   const activeMod =
@@ -32,7 +35,9 @@ export function StdlibPage() {
         m.name.toLowerCase().includes(q) ||
         m.functions.some((f) => f.name.toLowerCase().includes(q)) ||
         m.classes.some((c) => c.name.toLowerCase().includes(q)) ||
-        m.constants.some((c) => c.name.toLowerCase().includes(q))
+        m.constants.some((c) => c.name.toLowerCase().includes(q)) ||
+        (stdlibAr[m.name]?.summary || '').toLowerCase().includes(q) ||
+        (stdlibAr[m.name]?.purpose || '').toLowerCase().includes(q)
     );
   }, [filter]);
 
@@ -49,10 +54,10 @@ export function StdlibPage() {
           <input
             type="search"
             className="docs-search-input"
-            placeholder="Filter modules or symbols..."
+            placeholder={isAr ? stdlibUiAr.filter : 'Filter modules or symbols...'}
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            aria-label="Filter standard library"
+            aria-label={isAr ? stdlibUiAr.ariaFilter : 'Filter standard library'}
           />
         </div>
 
@@ -90,31 +95,15 @@ export function StdlibPage() {
             <span>import {activeMod.name}</span>
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '16px' }}>
-            {docMod.summary || activeMod.headerDesc}
+            {isAr ? stdlibAr[activeMod.name]?.summary : (docMod.summary || activeMod.headerDesc)}
           </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-            <a
-              href={githubSourceUrl({ file: activeMod.initFile, line: 1 })}
-              target="_blank"
-              rel="noreferrer"
-              className="source-badge"
-            >
-              <span>Zera wrapper: {activeMod.initFile}</span>
-              <ExternalLink size={11} />
-            </a>
-            {activeMod.cFile && (
-              <a
-                href={githubSourceUrl({ file: activeMod.cFile, line: 1 })}
-                target="_blank"
-                rel="noreferrer"
-                className="source-badge"
-              >
-                <span>C primitives: {activeMod.cFile}</span>
-                <ExternalLink size={11} />
-              </a>
-            )}
-          </div>
+          {isAr && stdlibAr[activeMod.name] && (
+            <div className="callout">
+              <strong style={{ display: 'block', marginBottom: '4px' }}>عن الوحدة</strong>
+              <span>{stdlibAr[activeMod.name].purpose}</span>
+              <small style={{ display: 'block', marginTop: '8px', color: 'var(--text-muted)' }}>{stdlibUiAr.exampleNote}</small>
+            </div>
+          )}
 
           {docMod.example?.code && (
             <ZeraCodeBlock
@@ -126,19 +115,15 @@ export function StdlibPage() {
 
           {activeMod.constants.length > 0 && (
             <section id="constants">
-              <h2>Constants ({activeMod.constants.length})</h2>
+              <h2>{isAr ? stdlibUiAr.constants : 'Constants'} ({activeMod.constants.length})</h2>
               {activeMod.constants.map((c) => {
                 const cDoc = docMod.constants?.[c.name];
                 return (
                   <div key={c.name} id={`const-${c.name}`} className="api-entry">
                     <div className="api-entry-head">
                       <span className="api-sig">{activeMod.name}.{c.name} : {cDoc?.type || 'Value'}</span>
-                      <a href={githubSourceUrl(c.source)} target="_blank" rel="noreferrer" className="source-badge">
-                        <span>{c.source.file}:{c.source.line}</span>
-                        <ExternalLink size={11} />
-                      </a>
                     </div>
-                    <p style={{ margin: '0 0 8px' }}>{cDoc?.description || c.valuePreview}</p>
+                    <p style={{ margin: '0 0 8px' }}>{isAr ? getArabicApiDescription(activeMod.name, c.name, cDoc?.description || c.valuePreview) : (cDoc?.description || c.valuePreview)}</p>
                     {cDoc?.example?.code && (
                       <ZeraCodeBlock code={cDoc.example.code} fileName={`${c.name}.zera`} runnable />
                     )}
@@ -150,7 +135,7 @@ export function StdlibPage() {
 
           {activeMod.classes.length > 0 && (
             <section id="classes">
-              <h2>Classes ({activeMod.classes.length})</h2>
+              <h2>{isAr ? stdlibUiAr.classes : 'Classes'} ({activeMod.classes.length})</h2>
               {activeMod.classes.map((cls) => {
                 const clsDoc = docMod.classes?.[cls.name];
                 return (
@@ -159,21 +144,16 @@ export function StdlibPage() {
                       <span className="api-sig">
                         class {activeMod.name}.{cls.name}{cls.superclass ? ` of ${cls.superclass}` : ''}
                       </span>
-                      <a href={githubSourceUrl(cls.source)} target="_blank" rel="noreferrer" className="source-badge">
-                        <span>{cls.source.file}:{cls.source.line}</span>
-                        <ExternalLink size={11} />
-                      </a>
                     </div>
-                    <p style={{ margin: '0 0 10px' }}>{clsDoc?.description}</p>
+                    <p style={{ margin: '0 0 10px' }}>{isAr ? getArabicApiDescription(activeMod.name, cls.name, clsDoc?.description) : clsDoc?.description}</p>
                     {cls.methods.length > 0 && (
                       <div className="data-table-wrap">
                         <table className="data-table">
                           <thead>
                             <tr>
-                              <th>Method</th>
-                              <th>Returns</th>
-                              <th>Description</th>
-                              <th>Source</th>
+                              <th>{isAr ? stdlibUiAr.method : 'Method'}</th>
+                              <th>{isAr ? stdlibUiAr.returns : 'Returns'}</th>
+                              <th>{isAr ? stdlibUiAr.description : 'Description'}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -184,12 +164,7 @@ export function StdlibPage() {
                                 <tr key={m.name}>
                                   <td><code className="inline-code">{m.name}({sigParams})</code></td>
                                   <td><code className="inline-code">{mDoc?.returnType || 'Any'}</code></td>
-                                  <td>{mDoc?.description || '—'}</td>
-                                  <td>
-                                    <a href={githubSourceUrl(m.source)} target="_blank" rel="noreferrer" className="source-badge">
-                                      <span>L{m.source.line}</span>
-                                    </a>
-                                  </td>
+                                  <td>{isAr ? getArabicApiDescription(activeMod.name, m.name, mDoc?.description) : (mDoc?.description || '—')}</td>
                                 </tr>
                               );
                             })}
@@ -207,7 +182,7 @@ export function StdlibPage() {
           )}
 
           <section id="functions">
-            <h2>Functions ({visibleFunctions.length})</h2>
+            <h2>{isAr ? stdlibUiAr.functions : 'Functions'} ({visibleFunctions.length})</h2>
             {visibleFunctions.map((fn) => {
               const fnDoc = docMod.functions?.[fn.name];
               const paramsForSig = fnDoc?.params || fn.params || [];
@@ -221,20 +196,8 @@ export function StdlibPage() {
                 <div key={fn.name} id={`fn-${fn.name}`} className="api-entry">
                   <div className="api-entry-head">
                     <span className="api-sig">{sig} → {fnDoc?.returnType || 'Any'}</span>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                      <a href={githubSourceUrl(fn.source)} target="_blank" rel="noreferrer" className="source-badge">
-                        <span>{fn.source.file}:{fn.source.line}</span>
-                        <ExternalLink size={11} />
-                      </a>
-                      {fn.cSource && (
-                        <a href={githubSourceUrl(fn.cSource)} target="_blank" rel="noreferrer" className="source-badge">
-                          <span>C: L{fn.cSource.line}</span>
-                          <ExternalLink size={11} />
-                        </a>
-                      )}
-                    </div>
                   </div>
-                  <p style={{ margin: '0 0 8px' }}>{fnDoc?.description}</p>
+                  <p style={{ margin: '0 0 8px' }}>{isAr ? getArabicApiDescription(activeMod.name, fn.name, fnDoc?.description) : fnDoc?.description}</p>
                   {fnDoc?.example?.code && (
                     <ZeraCodeBlock
                       code={fnDoc.example.code}
@@ -249,11 +212,11 @@ export function StdlibPage() {
         </article>
       </main>
 
-      <aside className="docs-toc" aria-label="Module outline">
+      <aside className="docs-toc" aria-label={isAr ? stdlibUiAr.outline : 'Module outline'}>
         <div className="docs-toc-title">{activeMod.name}</div>
-        {activeMod.constants.length > 0 && <a href="#constants" className="docs-toc-link">Constants</a>}
-        {activeMod.classes.length > 0 && <a href="#classes" className="docs-toc-link">Classes</a>}
-        <a href="#functions" className="docs-toc-link">Functions</a>
+        {activeMod.constants.length > 0 && <a href="#constants" className="docs-toc-link">{isAr ? stdlibUiAr.constants : 'Constants'}</a>}
+        {activeMod.classes.length > 0 && <a href="#classes" className="docs-toc-link">{isAr ? stdlibUiAr.classes : 'Classes'}</a>}
+        <a href="#functions" className="docs-toc-link">{isAr ? stdlibUiAr.functions : 'Functions'}</a>
       </aside>
     </div>
   );

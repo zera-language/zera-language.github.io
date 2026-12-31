@@ -267,8 +267,8 @@ export function HomePage() {
               <h2>{isAr ? 'ابدأ خلال دقيقة' : 'Start in a minute'}</h2>
               <p>
                 {isAr
-                  ? 'ثبّت الأدوات من المستودع، شغّل أول ملف، ثم انتقل إلى ساحة التجربة إذا أردت البدء دون إعداد محلي.'
-                  : 'Build the native toolchain, run your first file, or use the browser playground when you want to experiment without local setup.'}
+                ? 'ابدأ من ساحة التجربة مباشرة، أو شغّل ملف Zera محلياً إذا كانت أدوات التشغيل متاحة لديك.'
+                : 'Start in the browser Playground, or run a local .zera file when the Zera tools are available in your environment.'}
               </p>
               <div className="hero-cta" style={{ marginBottom: 0 }}>
                 <Link to="/docs/intro/installation" className="btn btn-primary">
@@ -282,7 +282,7 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
-            <pre className="quickstart-command"><code>{`git clone https://github.com/zera-language/zera.git\ncd zera\nmake\n./build/bin/zera hello.zera`}</code></pre>
+            <pre className="quickstart-command"><code>{`# hello.zera\nprint("Hello from Zera")\n\nzera hello.zera`}</code></pre>
           </div>
         </div>
       </section>

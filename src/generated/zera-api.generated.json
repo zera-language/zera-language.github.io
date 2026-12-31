@@ -1,10 +1,7 @@
 {
   "meta": {
-    "repoUrl": "https://github.com/zera-language/zera",
-    "blobBase": "https://github.com/zera-language/zera/blob/main",
     "orgRepos": {
       "organization": "https://github.com/zera-language",
-      "language": "https://github.com/zera-language/zera",
       "website": "https://github.com/zera-language/zera-language.github.io",
       "siteUrl": "https://zera-language.github.io",
       "packages": "https://github.com/zera-language/packages",
@@ -15,328 +12,168 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-29T22:24:01.457Z"
+    "generatedAt": "2026-12-31T19:21:25.506Z"
   },
   "keywords": [
     {
       "keyword": "and",
-      "token": "TOKEN_AND",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 444
-      }
+      "token": "TOKEN_AND"
     },
     {
       "keyword": "as",
-      "token": "TOKEN_AS",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 445
-      }
+      "token": "TOKEN_AS"
     },
     {
       "keyword": "async",
-      "token": "TOKEN_ASYNC",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 446
-      }
+      "token": "TOKEN_ASYNC"
     },
     {
       "keyword": "await",
-      "token": "TOKEN_AWAIT",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 447
-      }
+      "token": "TOKEN_AWAIT"
     },
     {
       "keyword": "break",
-      "token": "TOKEN_BREAK",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 448
-      }
+      "token": "TOKEN_BREAK"
     },
     {
       "keyword": "case",
-      "token": "TOKEN_CASE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 449
-      }
+      "token": "TOKEN_CASE"
     },
     {
       "keyword": "catch",
-      "token": "TOKEN_CATCH",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 450
-      }
+      "token": "TOKEN_CATCH"
     },
     {
       "keyword": "class",
-      "token": "TOKEN_CLASS",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 451
-      }
+      "token": "TOKEN_CLASS"
     },
     {
       "keyword": "const",
-      "token": "TOKEN_CONST",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 452
-      }
+      "token": "TOKEN_CONST"
     },
     {
       "keyword": "continue",
-      "token": "TOKEN_CONTINUE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 453
-      }
+      "token": "TOKEN_CONTINUE"
     },
     {
       "keyword": "default",
-      "token": "TOKEN_DEFAULT",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 454
-      }
+      "token": "TOKEN_DEFAULT"
     },
     {
       "keyword": "do",
-      "token": "TOKEN_DO",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 455
-      }
+      "token": "TOKEN_DO"
     },
     {
       "keyword": "elif",
-      "token": "TOKEN_ELIF",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 456
-      }
+      "token": "TOKEN_ELIF"
     },
     {
       "keyword": "else",
-      "token": "TOKEN_ELSE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 457
-      }
+      "token": "TOKEN_ELSE"
     },
     {
       "keyword": "end",
-      "token": "TOKEN_END",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 458
-      }
+      "token": "TOKEN_END"
     },
     {
       "keyword": "False",
-      "token": "TOKEN_FALSE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 459
-      }
+      "token": "TOKEN_FALSE"
     },
     {
       "keyword": "finally",
-      "token": "TOKEN_FINALLY",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 460
-      }
+      "token": "TOKEN_FINALLY"
     },
     {
       "keyword": "fn",
-      "token": "TOKEN_FN",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 461
-      }
+      "token": "TOKEN_FN"
     },
     {
       "keyword": "for",
-      "token": "TOKEN_FOR",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 462
-      }
+      "token": "TOKEN_FOR"
     },
     {
       "keyword": "from",
-      "token": "TOKEN_FROM",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 463
-      }
+      "token": "TOKEN_FROM"
     },
     {
       "keyword": "if",
-      "token": "TOKEN_IF",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 464
-      }
+      "token": "TOKEN_IF"
     },
     {
       "keyword": "import",
-      "token": "TOKEN_IMPORT",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 465
-      }
+      "token": "TOKEN_IMPORT"
     },
     {
       "keyword": "in",
-      "token": "TOKEN_IN",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 466
-      }
+      "token": "TOKEN_IN"
     },
     {
       "keyword": "instanceof",
-      "token": "TOKEN_INSTANCEOF",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 467
-      }
+      "token": "TOKEN_INSTANCEOF"
     },
     {
       "keyword": "let",
-      "token": "TOKEN_LET",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 468
-      }
+      "token": "TOKEN_LET"
     },
     {
       "keyword": "match",
-      "token": "TOKEN_MATCH",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 469
-      }
+      "token": "TOKEN_MATCH"
     },
     {
       "keyword": "new",
-      "token": "TOKEN_NEW",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 470
-      }
+      "token": "TOKEN_NEW"
     },
     {
       "keyword": "Null",
-      "token": "TOKEN_NULL",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 471
-      }
+      "token": "TOKEN_NULL"
     },
     {
       "keyword": "of",
-      "token": "TOKEN_OF",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 472
-      }
+      "token": "TOKEN_OF"
     },
     {
       "keyword": "or",
-      "token": "TOKEN_OR",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 473
-      }
+      "token": "TOKEN_OR"
     },
     {
       "keyword": "private",
-      "token": "TOKEN_PRIVATE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 474
-      }
+      "token": "TOKEN_PRIVATE"
     },
     {
       "keyword": "protected",
-      "token": "TOKEN_PROTECTED",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 475
-      }
+      "token": "TOKEN_PROTECTED"
     },
     {
       "keyword": "public",
-      "token": "TOKEN_PUBLIC",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 476
-      }
+      "token": "TOKEN_PUBLIC"
     },
     {
       "keyword": "return",
-      "token": "TOKEN_RETURN",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 477
-      }
+      "token": "TOKEN_RETURN"
     },
     {
       "keyword": "self",
-      "token": "TOKEN_SELF",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 478
-      }
+      "token": "TOKEN_SELF"
     },
     {
       "keyword": "super",
-      "token": "TOKEN_SUPER",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 479
-      }
+      "token": "TOKEN_SUPER"
     },
     {
       "keyword": "throw",
-      "token": "TOKEN_THROW",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 480
-      }
+      "token": "TOKEN_THROW"
     },
     {
       "keyword": "True",
-      "token": "TOKEN_TRUE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 481
-      }
+      "token": "TOKEN_TRUE"
     },
     {
       "keyword": "try",
-      "token": "TOKEN_TRY",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 482
-      }
+      "token": "TOKEN_TRY"
     },
     {
       "keyword": "while",
-      "token": "TOKEN_WHILE",
-      "source": {
-        "file": "src/compiler/zera_scanner.c",
-        "line": 483
-      }
+      "token": "TOKEN_WHILE"
     }
   ],
   "tokens": [
@@ -585,11 +422,6 @@
       "OP_EXT_ARG",
       "OP_RET"
     ],
-    "sources": {
-      "parser": "src/compiler/zera_parser.c",
-      "ast": "src/compiler/zera_ast.h",
-      "bytecode": "src/bytecode/zera_bytecode.h"
-    },
     "errorKinds": [
       "ZERA_ERR_RUNTIME",
       "ZERA_ERR_TYPE",
@@ -607,795 +439,399 @@
     "cApiFunctions": [
       {
         "name": "zera_valueToNum",
-        "signature": "static inline double zera_valueToNum(zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 128
-        }
+        "signature": "static inline double zera_valueToNum(zeraValue value)"
       },
       {
         "name": "zera_valueToInt",
-        "signature": "static inline int64_t zera_valueToInt(zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 134
-        }
+        "signature": "static inline int64_t zera_valueToInt(zeraValue value)"
       },
       {
         "name": "zera_numToValue",
-        "signature": "static inline zeraValue zera_numToValue(double num)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 139
-        }
+        "signature": "static inline zeraValue zera_numToValue(double num)"
       },
       {
         "name": "zera_isObjType",
-        "signature": "static inline bool zera_isObjType(zeraValue value, zeraObjType type)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 193
-        }
+        "signature": "static inline bool zera_isObjType(zeraValue value, zeraObjType type)"
       },
       {
         "name": "zera_valNull",
-        "signature": "static inline zeraValue zera_valNull(void)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 244
-        }
+        "signature": "static inline zeraValue zera_valNull(void)"
       },
       {
         "name": "zera_valBool",
-        "signature": "static inline zeraValue zera_valBool(bool b)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 245
-        }
+        "signature": "static inline zeraValue zera_valBool(bool b)"
       },
       {
         "name": "zera_valFloat",
-        "signature": "static inline zeraValue zera_valFloat(double f)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 246
-        }
+        "signature": "static inline zeraValue zera_valFloat(double f)"
       },
       {
         "name": "zera_valNumber",
-        "signature": "static inline zeraValue zera_valNumber(double n)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 247
-        }
+        "signature": "static inline zeraValue zera_valNumber(double n)"
       },
       {
         "name": "zera_isNull",
-        "signature": "static inline bool zera_isNull(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 249
-        }
+        "signature": "static inline bool zera_isNull(zeraValue v)"
       },
       {
         "name": "zera_isBool",
-        "signature": "static inline bool zera_isBool(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 250
-        }
+        "signature": "static inline bool zera_isBool(zeraValue v)"
       },
       {
         "name": "zera_isInt",
-        "signature": "static inline bool zera_isInt(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 251
-        }
+        "signature": "static inline bool zera_isInt(zeraValue v)"
       },
       {
         "name": "zera_isFloat",
-        "signature": "static inline bool zera_isFloat(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 252
-        }
+        "signature": "static inline bool zera_isFloat(zeraValue v)"
       },
       {
         "name": "zera_isNumber",
-        "signature": "static inline bool zera_isNumber(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 253
-        }
+        "signature": "static inline bool zera_isNumber(zeraValue v)"
       },
       {
         "name": "zera_isString",
-        "signature": "static inline bool zera_isString(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 256
-        }
+        "signature": "static inline bool zera_isString(zeraValue v)"
       },
       {
         "name": "zera_isArray",
-        "signature": "static inline bool zera_isArray(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 257
-        }
+        "signature": "static inline bool zera_isArray(zeraValue v)"
       },
       {
         "name": "zera_isMap",
-        "signature": "static inline bool zera_isMap(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 258
-        }
+        "signature": "static inline bool zera_isMap(zeraValue v)"
       },
       {
         "name": "zera_isRange",
-        "signature": "static inline bool zera_isRange(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 259
-        }
+        "signature": "static inline bool zera_isRange(zeraValue v)"
       },
       {
         "name": "zera_isTask",
-        "signature": "static inline bool zera_isTask(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 260
-        }
+        "signature": "static inline bool zera_isTask(zeraValue v)"
       },
       {
         "name": "zera_isModule",
-        "signature": "static inline bool zera_isModule(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 261
-        }
+        "signature": "static inline bool zera_isModule(zeraValue v)"
       },
       {
         "name": "zera_asBool",
-        "signature": "static inline bool zera_asBool(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 263
-        }
+        "signature": "static inline bool zera_asBool(zeraValue v)"
       },
       {
         "name": "zera_asFloat",
-        "signature": "static inline double zera_asFloat(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 264
-        }
+        "signature": "static inline double zera_asFloat(zeraValue v)"
       },
       {
         "name": "zera_valInt",
-        "signature": "ZERA_API zeraValue zera_valInt(zeraVM* vm, int64_t i64)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 272
-        }
+        "signature": "ZERA_API zeraValue zera_valInt(zeraVM* vm, int64_t i64)"
       },
       {
         "name": "zera_valString",
-        "signature": "ZERA_API zeraValue zera_valString(zeraVM* vm, const char* s, int len)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 273
-        }
+        "signature": "ZERA_API zeraValue zera_valString(zeraVM* vm, const char* s, int len)"
       },
       {
         "name": "zera_valCString",
-        "signature": "ZERA_API zeraValue zera_valCString(zeraVM* vm, const char* s)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 274
-        }
+        "signature": "ZERA_API zeraValue zera_valCString(zeraVM* vm, const char* s)"
       },
       {
         "name": "zera_valHandle",
-        "signature": "ZERA_API zeraValue zera_valHandle(zeraVM* vm, void* data, const char* tag, zeraFinalizerFn fn)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 275
-        }
+        "signature": "ZERA_API zeraValue zera_valHandle(zeraVM* vm, void* data, const char* tag, zeraFinalizerFn fn)"
       },
       {
         "name": "zera_valBigInt",
-        "signature": "ZERA_API zeraValue zera_valBigInt(zeraVM* vm, int64_t i64)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 276
-        }
+        "signature": "ZERA_API zeraValue zera_valBigInt(zeraVM* vm, int64_t i64)"
       },
       {
         "name": "zera_valArray",
-        "signature": "ZERA_API zeraValue zera_valArray(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 277
-        }
+        "signature": "ZERA_API zeraValue zera_valArray(zeraVM* vm)"
       },
       {
         "name": "zera_valMap",
-        "signature": "ZERA_API zeraValue zera_valMap(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 278
-        }
+        "signature": "ZERA_API zeraValue zera_valMap(zeraVM* vm)"
       },
       {
         "name": "zera_valIntRange",
-        "signature": "ZERA_API zeraValue zera_valIntRange(zeraVM* vm, int64_t start, int64_t end, bool inclusive)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 279
-        }
+        "signature": "ZERA_API zeraValue zera_valIntRange(zeraVM* vm, int64_t start, int64_t end, bool inclusive)"
       },
       {
         "name": "zera_valFloatRange",
-        "signature": "ZERA_API zeraValue zera_valFloatRange(zeraVM* vm, double start, double end, bool inclusive)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 280
-        }
+        "signature": "ZERA_API zeraValue zera_valFloatRange(zeraVM* vm, double start, double end, bool inclusive)"
       },
       {
         "name": "zera_isHandle",
-        "signature": "ZERA_API bool zera_isHandle(zeraValue v, const char* tag)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 281
-        }
+        "signature": "ZERA_API bool zera_isHandle(zeraValue v, const char* tag)"
       },
       {
         "name": "zera_tryAsInt",
-        "signature": "ZERA_API bool zera_tryAsInt(zeraValue v, int64_t* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 282
-        }
+        "signature": "ZERA_API bool zera_tryAsInt(zeraValue v, int64_t* out)"
       },
       {
         "name": "zera_asInt",
-        "signature": "ZERA_API int64_t zera_asInt(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 283
-        }
+        "signature": "ZERA_API int64_t zera_asInt(zeraValue v)"
       },
       {
         "name": "zera_asNumber",
-        "signature": "ZERA_API double zera_asNumber(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 284
-        }
+        "signature": "ZERA_API double zera_asNumber(zeraValue v)"
       },
       {
         "name": "zera_asCString",
-        "signature": "ZERA_API const char* zera_asCString(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 285
-        }
+        "signature": "ZERA_API const char* zera_asCString(zeraValue v)"
       },
       {
         "name": "zera_asHandleData",
-        "signature": "ZERA_API void* zera_asHandleData(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 286
-        }
+        "signature": "ZERA_API void* zera_asHandleData(zeraValue v)"
       },
       {
         "name": "zera_closeHandleValue",
-        "signature": "ZERA_API void zera_closeHandleValue(zeraVM* vm, zeraValue handle)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 287
-        }
+        "signature": "ZERA_API void zera_closeHandleValue(zeraVM* vm, zeraValue handle)"
       },
       {
         "name": "zera_stringLength",
-        "signature": "ZERA_API int zera_stringLength(zeraValue str)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 288
-        }
+        "signature": "ZERA_API int zera_stringLength(zeraValue str)"
       },
       {
         "name": "zera_stringUtf8Length",
-        "signature": "ZERA_API int zera_stringUtf8Length(zeraValue str)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 289
-        }
+        "signature": "ZERA_API int zera_stringUtf8Length(zeraValue str)"
       },
       {
         "name": "zera_stringEquals",
-        "signature": "ZERA_API bool zera_stringEquals(zeraValue a, zeraValue b)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 290
-        }
+        "signature": "ZERA_API bool zera_stringEquals(zeraValue a, zeraValue b)"
       },
       {
         "name": "zera_stringConcat",
-        "signature": "ZERA_API zeraValue zera_stringConcat(zeraVM* vm, zeraValue a, zeraValue b)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 291
-        }
+        "signature": "ZERA_API zeraValue zera_stringConcat(zeraVM* vm, zeraValue a, zeraValue b)"
       },
       {
         "name": "zera_arrayLength",
-        "signature": "ZERA_API int zera_arrayLength(zeraValue array)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 292
-        }
+        "signature": "ZERA_API int zera_arrayLength(zeraValue array)"
       },
       {
         "name": "zera_arrayGet",
-        "signature": "ZERA_API zeraValue zera_arrayGet(zeraValue array, int index)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 293
-        }
+        "signature": "ZERA_API zeraValue zera_arrayGet(zeraValue array, int index)"
       },
       {
         "name": "zera_arrayAppend",
-        "signature": "ZERA_API bool zera_arrayAppend(zeraVM* vm, zeraValue array, zeraValue val)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 294
-        }
+        "signature": "ZERA_API bool zera_arrayAppend(zeraVM* vm, zeraValue array, zeraValue val)"
       },
       {
         "name": "zera_arrayPop",
-        "signature": "ZERA_API bool zera_arrayPop(zeraValue array, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 295
-        }
+        "signature": "ZERA_API bool zera_arrayPop(zeraValue array, zeraValue* out)"
       },
       {
         "name": "zera_arrayClear",
-        "signature": "ZERA_API bool zera_arrayClear(zeraValue array)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 296
-        }
+        "signature": "ZERA_API bool zera_arrayClear(zeraValue array)"
       },
       {
         "name": "zera_rangeLength",
-        "signature": "ZERA_API int64_t zera_rangeLength(zeraValue range)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 297
-        }
+        "signature": "ZERA_API int64_t zera_rangeLength(zeraValue range)"
       },
       {
         "name": "zera_rangeToArray",
-        "signature": "ZERA_API zeraValue zera_rangeToArray(zeraVM* vm, zeraValue range)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 298
-        }
+        "signature": "ZERA_API zeraValue zera_rangeToArray(zeraVM* vm, zeraValue range)"
       },
       {
         "name": "zera_newVM",
-        "signature": "ZERA_API zeraVM* zera_newVM(void)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 310
-        }
+        "signature": "ZERA_API zeraVM* zera_newVM(void)"
       },
       {
         "name": "zera_freeVM",
-        "signature": "ZERA_API void zera_freeVM(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 311
-        }
+        "signature": "ZERA_API void zera_freeVM(zeraVM* vm)"
       },
       {
         "name": "zera_interpret",
-        "signature": "ZERA_API zeraResult zera_interpret(zeraVM* vm, const char* sourceName, const char* source)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 312
-        }
+        "signature": "ZERA_API zeraResult zera_interpret(zeraVM* vm, const char* sourceName, const char* source)"
       },
       {
         "name": "zera_interpretFile",
-        "signature": "ZERA_API zeraResult zera_interpretFile(zeraVM* vm, const char* path)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 313
-        }
+        "signature": "ZERA_API zeraResult zera_interpretFile(zeraVM* vm, const char* path)"
       },
       {
         "name": "zera_checkSource",
-        "signature": "ZERA_API zeraResult zera_checkSource(zeraVM* vm, const char* sourceName, const char* source)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 314
-        }
+        "signature": "ZERA_API zeraResult zera_checkSource(zeraVM* vm, const char* sourceName, const char* source)"
       },
       {
         "name": "zera_checkFile",
-        "signature": "ZERA_API zeraResult zera_checkFile(zeraVM* vm, const char* path)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 315
-        }
+        "signature": "ZERA_API zeraResult zera_checkFile(zeraVM* vm, const char* path)"
       },
       {
         "name": "zera_setDiagnosticHandler",
-        "signature": "ZERA_API void zera_setDiagnosticHandler(zeraVM* vm, zeraDiagnosticFn fn, void* userData, bool suppressStderr)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 316
-        }
+        "signature": "ZERA_API void zera_setDiagnosticHandler(zeraVM* vm, zeraDiagnosticFn fn, void* userData, bool suppressStderr)"
       },
       {
         "name": "zera_callGlobal",
-        "signature": "ZERA_API bool zera_callGlobal(zeraVM* vm, const char* name, int argCount, zeraValue* args, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 318
-        }
+        "signature": "ZERA_API bool zera_callGlobal(zeraVM* vm, const char* name, int argCount, zeraValue* args, zeraValue* out)"
       },
       {
         "name": "zera_callFromC",
-        "signature": "ZERA_API bool zera_callFromC(zeraVM* vm, zeraValue callee, int argCount, zeraValue* args, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 320
-        }
+        "signature": "ZERA_API bool zera_callFromC(zeraVM* vm, zeraValue callee, int argCount, zeraValue* args, zeraValue* out)"
       },
       {
         "name": "zera_push",
-        "signature": "ZERA_API void zera_push(zeraVM* vm, zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 322
-        }
+        "signature": "ZERA_API void zera_push(zeraVM* vm, zeraValue value)"
       },
       {
         "name": "zera_pop",
-        "signature": "ZERA_API zeraValue zera_pop(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 323
-        }
+        "signature": "ZERA_API zeraValue zera_pop(zeraVM* vm)"
       },
       {
         "name": "zera_defineBuiltin",
-        "signature": "ZERA_API void zera_defineBuiltin(zeraVM* vm, const char* name, int arity, zeraBuiltinFn function)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 324
-        }
+        "signature": "ZERA_API void zera_defineBuiltin(zeraVM* vm, const char* name, int arity, zeraBuiltinFn function)"
       },
       {
         "name": "zera_setGlobal",
-        "signature": "ZERA_API void zera_setGlobal(zeraVM* vm, const char* name, zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 325
-        }
+        "signature": "ZERA_API void zera_setGlobal(zeraVM* vm, const char* name, zeraValue value)"
       },
       {
         "name": "zera_getGlobal",
-        "signature": "ZERA_API bool zera_getGlobal(zeraVM* vm, const char* name, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 326
-        }
+        "signature": "ZERA_API bool zera_getGlobal(zeraVM* vm, const char* name, zeraValue* out)"
       },
       {
         "name": "zera_throwError",
-        "signature": "ZERA_API bool zera_throwError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 327
-        }
+        "signature": "ZERA_API bool zera_throwError(zeraVM* vm, zeraErrorKind kind, const char* format, ...)"
       },
       {
         "name": "zera_version",
-        "signature": "ZERA_API const char* zera_version(void)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 328
-        }
+        "signature": "ZERA_API const char* zera_version(void)"
       },
       {
         "name": "zera_setDebugFlags",
-        "signature": "ZERA_API void zera_setDebugFlags(zeraVM* vm, bool printCode, bool trace, bool stressGC, bool logGC)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 329
-        }
+        "signature": "ZERA_API void zera_setDebugFlags(zeraVM* vm, bool printCode, bool trace, bool stressGC, bool logGC)"
       },
       {
         "name": "zera_setArgs",
-        "signature": "ZERA_API void zera_setArgs(zeraVM* vm, int argc, const char* const* argv)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 330
-        }
+        "signature": "ZERA_API void zera_setArgs(zeraVM* vm, int argc, const char* const* argv)"
       },
       {
         "name": "zera_registerCModule",
-        "signature": "ZERA_API zeraObjModule* zera_registerCModule(zeraVM* vm, const char* name, const zeraModuleEntry* entries, int count)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 335
-        }
+        "signature": "ZERA_API zeraObjModule* zera_registerCModule(zeraVM* vm, const char* name, const zeraModuleEntry* entries, int count)"
       },
       {
         "name": "zera_registerStdModules",
-        "signature": "ZERA_API void zera_registerStdModules(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 337
-        }
+        "signature": "ZERA_API void zera_registerStdModules(zeraVM* vm)"
       },
       {
         "name": "zera_moduleExportFn",
-        "signature": "ZERA_API bool zera_moduleExportFn(zeraVM* vm, zeraObjModule* mod, const char* name, zeraBuiltinFn fn, int arity)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 338
-        }
+        "signature": "ZERA_API bool zera_moduleExportFn(zeraVM* vm, zeraObjModule* mod, const char* name, zeraBuiltinFn fn, int arity)"
       },
       {
         "name": "zera_moduleExportVal",
-        "signature": "ZERA_API bool zera_moduleExportVal(zeraVM* vm, zeraObjModule* mod, const char* name, zeraValue val)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 340
-        }
+        "signature": "ZERA_API bool zera_moduleExportVal(zeraVM* vm, zeraObjModule* mod, const char* name, zeraValue val)"
       },
       {
         "name": "zera_moduleExportEntries",
-        "signature": "ZERA_API bool zera_moduleExportEntries(zeraVM* vm, zeraObjModule* mod, const zeraModuleEntry* entries, int count)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 341
-        }
+        "signature": "ZERA_API bool zera_moduleExportEntries(zeraVM* vm, zeraObjModule* mod, const zeraModuleEntry* entries, int count)"
       },
       {
         "name": "zera_isCallable",
-        "signature": "ZERA_API bool zera_isCallable(zeraValue v)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 346
-        }
+        "signature": "ZERA_API bool zera_isCallable(zeraValue v)"
       },
       {
         "name": "zera_mapSetStr",
-        "signature": "ZERA_API bool zera_mapSetStr(zeraVM* vm, zeraValue map, const char* key, zeraValue val)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 347
-        }
+        "signature": "ZERA_API bool zera_mapSetStr(zeraVM* vm, zeraValue map, const char* key, zeraValue val)"
       },
       {
         "name": "zera_mapGetStr",
-        "signature": "ZERA_API bool zera_mapGetStr(zeraValue map, const char* key, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 348
-        }
+        "signature": "ZERA_API bool zera_mapGetStr(zeraValue map, const char* key, zeraValue* out)"
       },
       {
         "name": "zera_mapSetVal",
-        "signature": "ZERA_API bool zera_mapSetVal(zeraVM* vm, zeraValue map, zeraValue key, zeraValue val)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 350
-        }
+        "signature": "ZERA_API bool zera_mapSetVal(zeraVM* vm, zeraValue map, zeraValue key, zeraValue val)"
       },
       {
         "name": "zera_mapGetVal",
-        "signature": "ZERA_API bool zera_mapGetVal(zeraValue map, zeraValue key, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 351
-        }
+        "signature": "ZERA_API bool zera_mapGetVal(zeraValue map, zeraValue key, zeraValue* out)"
       },
       {
         "name": "zera_mapHasVal",
-        "signature": "ZERA_API bool zera_mapHasVal(zeraValue map, zeraValue key)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 352
-        }
+        "signature": "ZERA_API bool zera_mapHasVal(zeraValue map, zeraValue key)"
       },
       {
         "name": "zera_mapDeleteVal",
-        "signature": "ZERA_API bool zera_mapDeleteVal(zeraValue map, zeraValue key)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 353
-        }
+        "signature": "ZERA_API bool zera_mapDeleteVal(zeraValue map, zeraValue key)"
       },
       {
         "name": "zera_mapClearVal",
-        "signature": "ZERA_API bool zera_mapClearVal(zeraValue map)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 354
-        }
+        "signature": "ZERA_API bool zera_mapClearVal(zeraValue map)"
       },
       {
         "name": "zera_pinValue",
-        "signature": "ZERA_API int zera_pinValue(zeraVM* vm, zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 355
-        }
+        "signature": "ZERA_API int zera_pinValue(zeraVM* vm, zeraValue value)"
       },
       {
         "name": "zera_unpinValue",
-        "signature": "ZERA_API void zera_unpinValue(zeraVM* vm, int refId)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 356
-        }
+        "signature": "ZERA_API void zera_unpinValue(zeraVM* vm, int refId)"
       },
       {
         "name": "zera_getPinnedValue",
-        "signature": "ZERA_API zeraValue zera_getPinnedValue(zeraVM* vm, int refId)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 357
-        }
+        "signature": "ZERA_API zeraValue zera_getPinnedValue(zeraVM* vm, int refId)"
       },
       {
         "name": "zera_newFuture",
-        "signature": "ZERA_API zeraValue zera_newFuture(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 365
-        }
+        "signature": "ZERA_API zeraValue zera_newFuture(zeraVM* vm)"
       },
       {
         "name": "zera_resolveFuture",
-        "signature": "ZERA_API bool zera_resolveFuture(zeraVM* vm, zeraValue future, zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 366
-        }
+        "signature": "ZERA_API bool zera_resolveFuture(zeraVM* vm, zeraValue future, zeraValue value)"
       },
       {
         "name": "zera_rejectFuture",
-        "signature": "ZERA_API bool zera_rejectFuture(zeraVM* vm, zeraValue future, zeraValue error)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 367
-        }
+        "signature": "ZERA_API bool zera_rejectFuture(zeraVM* vm, zeraValue future, zeraValue error)"
       },
       {
         "name": "zera_rejectFutureError",
-        "signature": "ZERA_API bool zera_rejectFutureError(zeraVM* vm, zeraValue future, zeraErrorKind kind, const char* format, ...)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 368
-        }
+        "signature": "ZERA_API bool zera_rejectFutureError(zeraVM* vm, zeraValue future, zeraErrorKind kind, const char* format, ...)"
       },
       {
         "name": "zera_cancelTask",
-        "signature": "ZERA_API bool zera_cancelTask(zeraVM* vm, zeraValue task, const char* reason)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 369
-        }
+        "signature": "ZERA_API bool zera_cancelTask(zeraVM* vm, zeraValue task, const char* reason)"
       },
       {
         "name": "zera_loopSetTimer",
-        "signature": "ZERA_API uint64_t zera_loopSetTimer(zeraVM* vm, double delayMs, zeraValue futureOrFn, bool repeat)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 370
-        }
+        "signature": "ZERA_API uint64_t zera_loopSetTimer(zeraVM* vm, double delayMs, zeraValue futureOrFn, bool repeat)"
       },
       {
         "name": "zera_loopCancelTimer",
-        "signature": "ZERA_API bool zera_loopCancelTimer(zeraVM* vm, uint64_t timerId)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 371
-        }
+        "signature": "ZERA_API bool zera_loopCancelTimer(zeraVM* vm, uint64_t timerId)"
       },
       {
         "name": "zera_loopAddHook",
-        "signature": "ZERA_API int zera_loopAddHook(zeraVM* vm, zeraLoopTickFn tickFn, zeraLoopHasPendingFn pendingFn, zeraLoopCleanupFn cleanupFn, void* userData)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 372
-        }
+        "signature": "ZERA_API int zera_loopAddHook(zeraVM* vm, zeraLoopTickFn tickFn, zeraLoopHasPendingFn pendingFn, zeraLoopCleanupFn cleanupFn, void* userData)"
       },
       {
         "name": "zera_loopRemoveHook",
-        "signature": "ZERA_API void zera_loopRemoveHook(zeraVM* vm, int hookId)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 375
-        }
+        "signature": "ZERA_API void zera_loopRemoveHook(zeraVM* vm, int hookId)"
       },
       {
         "name": "zera_loopRun",
-        "signature": "ZERA_API bool zera_loopRun(zeraVM* vm, zeraValue targetTask, zeraValue* out)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 376
-        }
+        "signature": "ZERA_API bool zera_loopRun(zeraVM* vm, zeraValue targetTask, zeraValue* out)"
       },
       {
         "name": "zera_setStdlibDir",
-        "signature": "ZERA_API void zera_setStdlibDir(zeraVM* vm, const char* dir)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 382
-        }
+        "signature": "ZERA_API void zera_setStdlibDir(zeraVM* vm, const char* dir)"
       },
       {
         "name": "zera_setPackagesDir",
-        "signature": "ZERA_API void zera_setPackagesDir(zeraVM* vm, const char* dir)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 383
-        }
+        "signature": "ZERA_API void zera_setPackagesDir(zeraVM* vm, const char* dir)"
       },
       {
         "name": "zera_readFileBytes",
-        "signature": "ZERA_API char* zera_readFileBytes(const char* path, char* errBuf, size_t errCap)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 384
-        }
+        "signature": "ZERA_API char* zera_readFileBytes(const char* path, char* errBuf, size_t errCap)"
       },
       {
         "name": "zera_freeFileBytes",
-        "signature": "ZERA_API void zera_freeFileBytes(char* buffer)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 385
-        }
+        "signature": "ZERA_API void zera_freeFileBytes(char* buffer)"
       },
       {
         "name": "zera_collectGarbage",
-        "signature": "ZERA_API void zera_collectGarbage(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 386
-        }
+        "signature": "ZERA_API void zera_collectGarbage(zeraVM* vm)"
       },
       {
         "name": "zera_printValue",
-        "signature": "ZERA_API void zera_printValue(zeraValue value)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 387
-        }
+        "signature": "ZERA_API void zera_printValue(zeraValue value)"
       },
       {
         "name": "zera_repl",
-        "signature": "ZERA_API void zera_repl(zeraVM* vm)",
-        "source": {
-          "file": "include/zera.h",
-          "line": 388
-        }
+        "signature": "ZERA_API void zera_repl(zeraVM* vm)"
       }
     ]
   },
@@ -1403,1498 +839,538 @@
     {
       "name": "print",
       "arity": -1,
-      "cImpl": "zera_printBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 390
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 22
-      }
+      "cImpl": "zera_printBuiltin"
     },
     {
       "name": "type",
       "arity": 1,
-      "cImpl": "zera_typeBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 391
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 34
-      }
+      "cImpl": "zera_typeBuiltin"
     },
     {
       "name": "len",
       "arity": 1,
-      "cImpl": "zera_lenBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 392
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 42
-      }
+      "cImpl": "zera_lenBuiltin"
     },
     {
       "name": "str",
       "arity": 1,
-      "cImpl": "zera_strBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 393
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 65
-      }
+      "cImpl": "zera_strBuiltin"
     },
     {
       "name": "int",
       "arity": -1,
-      "cImpl": "zera_intBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 394
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 204
-      }
+      "cImpl": "zera_intBuiltin"
     },
     {
       "name": "float",
       "arity": 1,
-      "cImpl": "zera_floatBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 395
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 252
-      }
+      "cImpl": "zera_floatBuiltin"
     },
     {
       "name": "bool",
       "arity": 1,
-      "cImpl": "zera_boolBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 396
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 72
-      }
+      "cImpl": "zera_boolBuiltin"
     },
     {
       "name": "ord",
       "arity": 1,
-      "cImpl": "zera_ordBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 397
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 324
-      }
+      "cImpl": "zera_ordBuiltin"
     },
     {
       "name": "chr",
       "arity": 1,
-      "cImpl": "zera_chrBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 398
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 339
-      }
+      "cImpl": "zera_chrBuiltin"
     },
     {
       "name": "isNull",
       "arity": 1,
-      "cImpl": "zera_isNullBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 399
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isNullBuiltin"
     },
     {
       "name": "isBool",
       "arity": 1,
-      "cImpl": "zera_isBoolBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 400
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isBoolBuiltin"
     },
     {
       "name": "isNumber",
       "arity": 1,
-      "cImpl": "zera_isNumberBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 401
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isNumberBuiltin"
     },
     {
       "name": "isInt",
       "arity": 1,
-      "cImpl": "zera_isIntBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 402
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isIntBuiltin"
     },
     {
       "name": "isFloat",
       "arity": 1,
-      "cImpl": "zera_isFloatBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 403
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isFloatBuiltin"
     },
     {
       "name": "isString",
       "arity": 1,
-      "cImpl": "zera_isStringBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 404
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isStringBuiltin"
     },
     {
       "name": "isArray",
       "arity": 1,
-      "cImpl": "zera_isArrayBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 405
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isArrayBuiltin"
     },
     {
       "name": "isMap",
       "arity": 1,
-      "cImpl": "zera_isMapBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 406
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isMapBuiltin"
     },
     {
       "name": "isRange",
       "arity": 1,
-      "cImpl": "zera_isRangeBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 407
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isRangeBuiltin"
     },
     {
       "name": "isFunction",
       "arity": 1,
-      "cImpl": "zera_isFunctionBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 408
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isFunctionBuiltin"
     },
     {
       "name": "isClass",
       "arity": 1,
-      "cImpl": "zera_isClassBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 409
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isClassBuiltin"
     },
     {
       "name": "isHandle",
       "arity": 1,
-      "cImpl": "zera_isHandleBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 410
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isHandleBuiltin"
     },
     {
       "name": "isInstance",
       "arity": 1,
-      "cImpl": "zera_isInstanceBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 411
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isInstanceBuiltin"
     },
     {
       "name": "isObject",
       "arity": 1,
-      "cImpl": "zera_isObjectBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 412
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isObjectBuiltin"
     },
     {
       "name": "isModule",
       "arity": 1,
-      "cImpl": "zera_isModuleBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 413
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isModuleBuiltin"
     },
     {
       "name": "isCallable",
       "arity": 1,
-      "cImpl": "zera_isFunctionBuiltin",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 414
-      },
-      "implSource": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 1
-      }
+      "cImpl": "zera_isFunctionBuiltin"
     }
   ],
   "exceptions": [
     {
       "name": "Exception",
-      "parent": null,
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 470
-      }
+      "parent": null
     },
     {
       "name": "RuntimeError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 478
-      }
+      "parent": "Exception"
     },
     {
       "name": "TypeError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 479
-      }
+      "parent": "Exception"
     },
     {
       "name": "ValueError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 480
-      }
+      "parent": "Exception"
     },
     {
       "name": "ZeroDivisionError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 481
-      }
+      "parent": "Exception"
     },
     {
       "name": "IndexError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 482
-      }
+      "parent": "Exception"
     },
     {
       "name": "KeyError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 483
-      }
+      "parent": "Exception"
     },
     {
       "name": "NameError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 484
-      }
+      "parent": "Exception"
     },
     {
       "name": "AttributeError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 485
-      }
+      "parent": "Exception"
     },
     {
       "name": "AccessError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 486
-      }
+      "parent": "Exception"
     },
     {
       "name": "ImportError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 487
-      }
-    },
-    {
-      "name": "CancelledError",
-      "parent": "Exception",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 488
-      }
+      "parent": "Exception"
     },
     {
       "name": "TimeoutError",
-      "parent": "RuntimeError",
-      "source": {
-        "file": "src/vm/zera_builtins.c",
-        "line": 494
-      }
+      "parent": "RuntimeError"
     }
   ],
   "methods": {
     "Array": [
       {
         "name": "len",
-        "cImpl": "zera_arrLength",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 922
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 276
-        }
+        "cImpl": "zera_arrLength"
       },
       {
         "name": "append",
-        "cImpl": "zera_arrAppend",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 923
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 283
-        }
+        "cImpl": "zera_arrAppend"
       },
       {
         "name": "pop",
-        "cImpl": "zera_arrPop",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 924
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 290
-        }
+        "cImpl": "zera_arrPop"
       },
       {
         "name": "insert",
-        "cImpl": "zera_arrInsert",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 925
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 312
-        }
+        "cImpl": "zera_arrInsert"
       },
       {
         "name": "remove",
-        "cImpl": "zera_arrRemove",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 926
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 325
-        }
+        "cImpl": "zera_arrRemove"
       },
       {
         "name": "reverse",
-        "cImpl": "zera_arrReverse",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 927
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 342
-        }
+        "cImpl": "zera_arrReverse"
       },
       {
         "name": "index",
-        "cImpl": "zera_arrIndex",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 928
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 891
-        }
+        "cImpl": "zera_arrIndex"
       },
       {
         "name": "extend",
-        "cImpl": "zera_arrExtend",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 929
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 369
-        }
+        "cImpl": "zera_arrExtend"
       },
       {
         "name": "sort",
-        "cImpl": "zera_arrSort",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 930
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 590
-        }
+        "cImpl": "zera_arrSort"
       },
       {
         "name": "copy",
-        "cImpl": "zera_arrCopy",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 931
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 402
-        }
+        "cImpl": "zera_arrCopy"
       },
       {
         "name": "clear",
-        "cImpl": "zera_arrClear",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 932
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 416
-        }
+        "cImpl": "zera_arrClear"
       },
       {
         "name": "contains",
-        "cImpl": "zera_arrContains",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 933
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 424
-        }
+        "cImpl": "zera_arrContains"
       },
       {
         "name": "count",
-        "cImpl": "zera_arrCount",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 934
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 437
-        }
+        "cImpl": "zera_arrCount"
       },
       {
         "name": "concat",
-        "cImpl": "zera_arrConcat",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 935
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 385
-        }
+        "cImpl": "zera_arrConcat"
       },
       {
         "name": "slice",
-        "cImpl": "zera_arrSlice",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 936
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 448
-        }
+        "cImpl": "zera_arrSlice"
       },
       {
         "name": "join",
-        "cImpl": "zera_arrJoin",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 937
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 462
-        }
+        "cImpl": "zera_arrJoin"
       },
       {
         "name": "flatten",
-        "cImpl": "zera_arrFlatten",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 938
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 613
-        }
+        "cImpl": "zera_arrFlatten"
       },
       {
         "name": "unique",
-        "cImpl": "zera_arrUnique",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 939
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 655
-        }
+        "cImpl": "zera_arrUnique"
       },
       {
         "name": "sum",
-        "cImpl": "zera_arrSum",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 940
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 676
-        }
+        "cImpl": "zera_arrSum"
       },
       {
         "name": "max",
-        "cImpl": "zera_arrMax",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 941
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 741
-        }
+        "cImpl": "zera_arrMax"
       },
       {
         "name": "min",
-        "cImpl": "zera_arrMin",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 942
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 746
-        }
+        "cImpl": "zera_arrMin"
       },
       {
         "name": "all",
-        "cImpl": "zera_arrAll",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 943
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 751
-        }
+        "cImpl": "zera_arrAll"
       },
       {
         "name": "any",
-        "cImpl": "zera_arrAny",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 944
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 765
-        }
+        "cImpl": "zera_arrAny"
       },
       {
         "name": "reversed",
-        "cImpl": "zera_arrReversed",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 945
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 355
-        }
+        "cImpl": "zera_arrReversed"
       },
       {
         "name": "sorted",
-        "cImpl": "zera_arrSorted",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 946
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 597
-        }
+        "cImpl": "zera_arrSorted"
       },
       {
         "name": "filter",
-        "cImpl": "zera_arrFilter",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 947
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 779
-        }
+        "cImpl": "zera_arrFilter"
       },
       {
         "name": "map",
-        "cImpl": "zera_arrMap",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 948
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 801
-        }
+        "cImpl": "zera_arrMap"
       },
       {
         "name": "reduce",
-        "cImpl": "zera_arrReduce",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 949
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 824
-        }
+        "cImpl": "zera_arrReduce"
       },
       {
         "name": "find",
-        "cImpl": "zera_arrFind",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 950
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 887
-        }
+        "cImpl": "zera_arrFind"
       },
       {
         "name": "every",
-        "cImpl": "zera_arrEvery",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 951
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 913
-        }
+        "cImpl": "zera_arrEvery"
       },
       {
         "name": "some",
-        "cImpl": "zera_arrSome",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 952
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 917
-        }
+        "cImpl": "zera_arrSome"
       }
     ],
     "Map": [
       {
         "name": "len",
-        "cImpl": "zera_mapLengthM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1114
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 967
-        }
+        "cImpl": "zera_mapLengthM"
       },
       {
         "name": "has",
-        "cImpl": "zera_mapHasM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1115
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 974
-        }
+        "cImpl": "zera_mapHasM"
       },
       {
         "name": "clear",
-        "cImpl": "zera_mapClearM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1116
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 981
-        }
+        "cImpl": "zera_mapClearM"
       },
       {
         "name": "get",
-        "cImpl": "zera_mapGetM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1117
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 989
-        }
+        "cImpl": "zera_mapGetM"
       },
       {
         "name": "keys",
-        "cImpl": "zera_mapKeysM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1118
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1010
-        }
+        "cImpl": "zera_mapKeysM"
       },
       {
         "name": "values",
-        "cImpl": "zera_mapValuesM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1119
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1016
-        }
+        "cImpl": "zera_mapValuesM"
       },
       {
         "name": "items",
-        "cImpl": "zera_mapItemsM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1120
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1022
-        }
+        "cImpl": "zera_mapItemsM"
       },
       {
         "name": "copy",
-        "cImpl": "zera_mapCopyM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1121
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1044
-        }
+        "cImpl": "zera_mapCopyM"
       },
       {
         "name": "pop",
-        "cImpl": "zera_mapPopM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1122
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1059
-        }
+        "cImpl": "zera_mapPopM"
       },
       {
         "name": "setDefault",
-        "cImpl": "zera_mapSetDefaultM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1123
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1077
-        }
+        "cImpl": "zera_mapSetDefaultM"
       },
       {
         "name": "update",
-        "cImpl": "zera_mapUpdateM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1124
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1092
-        }
+        "cImpl": "zera_mapUpdateM"
       }
     ],
     "String": [
       {
         "name": "capitalize",
-        "cImpl": "zera_strCapitalize",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1725
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1150
-        }
+        "cImpl": "zera_strCapitalize"
       },
       {
         "name": "center",
-        "cImpl": "zera_strCenter",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1726
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1269
-        }
+        "cImpl": "zera_strCenter"
       },
       {
         "name": "charCodeAt",
-        "cImpl": "zera_strCharCodeAt",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1727
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1302
-        }
+        "cImpl": "zera_strCharCodeAt"
       },
       {
         "name": "contains",
-        "cImpl": "zera_strContains",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1728
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1381
-        }
+        "cImpl": "zera_strContains"
       },
       {
         "name": "count",
-        "cImpl": "zera_strCount",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1729
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1389
-        }
+        "cImpl": "zera_strCount"
       },
       {
         "name": "endsWith",
-        "cImpl": "zera_strEndsWith",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1730
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1428
-        }
+        "cImpl": "zera_strEndsWith"
       },
       {
         "name": "index",
-        "cImpl": "zera_strIndex",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1731
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1409
-        }
+        "cImpl": "zera_strIndex"
       },
       {
         "name": "isAlpha",
-        "cImpl": "zera_strIsAlpha",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1732
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1477
-        }
+        "cImpl": "zera_strIsAlpha"
       },
       {
         "name": "isAlnum",
-        "cImpl": "zera_strIsAlnum",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1733
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1480
-        }
+        "cImpl": "zera_strIsAlnum"
       },
       {
         "name": "isDigit",
-        "cImpl": "zera_strIsDigit",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1734
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1483
-        }
+        "cImpl": "zera_strIsDigit"
       },
       {
         "name": "isLower",
-        "cImpl": "zera_strIsLower",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1735
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1492
-        }
+        "cImpl": "zera_strIsLower"
       },
       {
         "name": "isSpace",
-        "cImpl": "zera_strIsSpace",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1736
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1486
-        }
+        "cImpl": "zera_strIsSpace"
       },
       {
         "name": "isUpper",
-        "cImpl": "zera_strIsUpper",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1737
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1489
-        }
+        "cImpl": "zera_strIsUpper"
       },
       {
         "name": "len",
-        "cImpl": "zera_strLength",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1738
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1321
-        }
+        "cImpl": "zera_strLength"
       },
       {
         "name": "lJust",
-        "cImpl": "zera_strLJust",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1739
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1273
-        }
+        "cImpl": "zera_strLJust"
       },
       {
         "name": "lower",
-        "cImpl": "zera_strLower",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1740
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1333
-        }
+        "cImpl": "zera_strLower"
       },
       {
         "name": "toLowerCase",
-        "cImpl": "zera_strLower",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1741
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1333
-        }
+        "cImpl": "zera_strLower"
       },
       {
         "name": "toLower",
-        "cImpl": "zera_strLower",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1742
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1333
-        }
+        "cImpl": "zera_strLower"
       },
       {
         "name": "lStrip",
-        "cImpl": "zera_strLStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1743
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1371
-        }
+        "cImpl": "zera_strLStrip"
       },
       {
         "name": "trimStart",
-        "cImpl": "zera_strLStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1744
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1371
-        }
+        "cImpl": "zera_strLStrip"
       },
       {
         "name": "trimLeft",
-        "cImpl": "zera_strLStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1745
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1371
-        }
+        "cImpl": "zera_strLStrip"
       },
       {
         "name": "repeat",
-        "cImpl": "zera_strRepeat",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1746
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1650
-        }
+        "cImpl": "zera_strRepeat"
       },
       {
         "name": "replace",
-        "cImpl": "zera_strReplace",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1747
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1539
-        }
+        "cImpl": "zera_strReplace"
       },
       {
         "name": "rJust",
-        "cImpl": "zera_strRJust",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1748
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1277
-        }
+        "cImpl": "zera_strRJust"
       },
       {
         "name": "rStrip",
-        "cImpl": "zera_strRStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1749
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1376
-        }
+        "cImpl": "zera_strRStrip"
       },
       {
         "name": "trimEnd",
-        "cImpl": "zera_strRStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1750
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1376
-        }
+        "cImpl": "zera_strRStrip"
       },
       {
         "name": "trimRight",
-        "cImpl": "zera_strRStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1751
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1376
-        }
+        "cImpl": "zera_strRStrip"
       },
       {
         "name": "slice",
-        "cImpl": "zera_strSlice",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1752
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1496
-        }
+        "cImpl": "zera_strSlice"
       },
       {
         "name": "split",
-        "cImpl": "zera_strSplit",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1753
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1581
-        }
+        "cImpl": "zera_strSplit"
       },
       {
         "name": "startsWith",
-        "cImpl": "zera_strStartsWith",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1754
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1419
-        }
+        "cImpl": "zera_strStartsWith"
       },
       {
         "name": "strip",
-        "cImpl": "zera_strStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1755
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1366
-        }
+        "cImpl": "zera_strStrip"
       },
       {
         "name": "trim",
-        "cImpl": "zera_strStrip",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1756
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1366
-        }
+        "cImpl": "zera_strStrip"
       },
       {
         "name": "subStr",
-        "cImpl": "zera_strSubStr",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1757
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1510
-        }
+        "cImpl": "zera_strSubStr"
       },
       {
         "name": "swapCase",
-        "cImpl": "zera_strSwapCase",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1758
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1208
-        }
+        "cImpl": "zera_strSwapCase"
       },
       {
         "name": "title",
-        "cImpl": "zera_strTitle",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1759
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1175
-        }
+        "cImpl": "zera_strTitle"
       },
       {
         "name": "upper",
-        "cImpl": "zera_strUpper",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1760
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1328
-        }
+        "cImpl": "zera_strUpper"
       },
       {
         "name": "toUpperCase",
-        "cImpl": "zera_strUpper",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1761
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1328
-        }
+        "cImpl": "zera_strUpper"
       },
       {
         "name": "toUpper",
-        "cImpl": "zera_strUpper",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1762
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1328
-        }
+        "cImpl": "zera_strUpper"
       },
       {
         "name": "zFill",
-        "cImpl": "zera_strZFill",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1763
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1281
-        }
+        "cImpl": "zera_strZFill"
       },
       {
         "name": "reverse",
-        "cImpl": "zera_strReverse",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1764
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1680
-        }
+        "cImpl": "zera_strReverse"
       },
       {
         "name": "concat",
-        "cImpl": "zera_strConcat",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1765
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1702
-        }
+        "cImpl": "zera_strConcat"
       },
       {
         "name": "join",
-        "cImpl": "zera_strJoin",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1766
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1715
-        }
+        "cImpl": "zera_strJoin"
       }
     ],
     "Range": [
       {
         "name": "len",
-        "cImpl": "zera_rangeLenM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1806
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1772
-        }
+        "cImpl": "zera_rangeLenM"
       },
       {
         "name": "isEmpty",
-        "cImpl": "zera_rangeIsEmptyM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1807
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1779
-        }
+        "cImpl": "zera_rangeIsEmptyM"
       },
       {
         "name": "contains",
-        "cImpl": "zera_rangeContainsM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1808
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1786
-        }
+        "cImpl": "zera_rangeContainsM"
       },
       {
         "name": "toArray",
-        "cImpl": "zera_rangeToArrayM",
-        "source": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1809
-        },
-        "implSource": {
-          "file": "src/vm/zera_methods.c",
-          "line": 1796
-        }
+        "cImpl": "zera_rangeToArrayM"
       }
     ]
   },
@@ -2919,15 +1395,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 17
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 39
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "isFalse",
@@ -2943,15 +1411,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 21
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 48
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "isNull",
@@ -2967,15 +1427,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 25
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 57
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "notNull",
@@ -2991,15 +1443,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 29
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 66
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "equal",
@@ -3020,15 +1464,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 33
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 75
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "notEqual",
@@ -3049,15 +1485,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 37
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 95
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "throws",
@@ -3078,15 +1506,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 41
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 148
-          }
+          "kind": "zera-fn"
         }
       ],
       "constants": [],
@@ -3096,15 +1516,7 @@
           "superclass": "Exception",
           "fields": [],
           "methods": [],
-          "isNativeValue": true,
-          "source": {
-            "file": "stdlib/assert/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/assert/assert.c",
-            "line": 221
-          }
+          "isNativeValue": true
         }
       ]
     },
@@ -3124,15 +1536,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 102
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sleep",
@@ -3144,29 +1548,13 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 125
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "yield",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 140
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "spawn",
@@ -3178,29 +1566,13 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 151
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "future",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 182
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "resolve",
@@ -3212,15 +1584,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 189
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "reject",
@@ -3232,75 +1596,43 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 204
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "gather",
           "params": [
             {
-              "name": "arg1",
-              "isRest": false,
+              "name": "args",
+              "isRest": true,
               "defaultValue": null
             }
           ],
-          "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 282
-          }
+          "arity": -1,
+          "kind": "native-reexport"
         },
         {
           "name": "allSettled",
           "params": [
             {
-              "name": "arg1",
-              "isRest": false,
+              "name": "args",
+              "isRest": true,
               "defaultValue": null
             }
           ],
-          "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 287
-          }
+          "arity": -1,
+          "kind": "native-reexport"
         },
         {
           "name": "race",
           "params": [
             {
-              "name": "arg1",
-              "isRest": false,
+              "name": "args",
+              "isRest": true,
               "defaultValue": null
             }
           ],
-          "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 292
-          }
+          "arity": -1,
+          "kind": "native-reexport"
         },
         {
           "name": "withTimeout",
@@ -3317,15 +1649,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 403
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "timeOut",
@@ -3342,15 +1666,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 16
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 345
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "interval",
@@ -3367,15 +1683,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 17
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 350
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "clearTimer",
@@ -3387,15 +1695,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 18
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 355
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "onError",
@@ -3407,15 +1707,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/asyncio/init.zera",
-            "line": 19
-          },
-          "cSource": {
-            "file": "stdlib/asyncio/asyncio.c",
-            "line": 454
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [],
@@ -3431,43 +1723,19 @@
           "name": "now",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 108
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "nowMs",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 114
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "monotonic",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 120
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sleep",
@@ -3479,15 +1747,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 136
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "year",
@@ -3498,15 +1758,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 301
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "month",
@@ -3517,15 +1769,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 302
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "day",
@@ -3536,15 +1780,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 303
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "hour",
@@ -3555,15 +1791,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 304
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "minute",
@@ -3574,15 +1802,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 305
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "second",
@@ -3593,15 +1813,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 306
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "weekday",
@@ -3612,15 +1824,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 307
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "toMap",
@@ -3631,15 +1835,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 16
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 198
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "format",
@@ -3655,15 +1851,7 @@
               "defaultValue": "\"%Y-%m-%d %H:%M:%S\""
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 18
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 177
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "fromParts",
@@ -3699,15 +1887,7 @@
               "defaultValue": "0"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 22
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 226
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "diffSeconds",
@@ -3724,15 +1904,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 26
-          },
-          "cSource": {
-            "file": "stdlib/datetime/datetime.c",
-            "line": 287
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isLeapYear",
@@ -3743,12 +1915,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 28
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "daysInMonth",
@@ -3764,12 +1931,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 32
-          },
-          "cSource": null
+          "kind": "zera-fn"
         }
       ],
       "constants": [],
@@ -3788,83 +1950,47 @@
                   "isRest": false,
                   "defaultValue": "Null"
                 }
-              ],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 42
-              }
+              ]
             },
             {
               "name": "year",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 46
-              }
+              "params": []
             },
             {
               "name": "month",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 47
-              }
+              "params": []
             },
             {
               "name": "day",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 48
-              }
+              "params": []
             },
             {
               "name": "hour",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 49
-              }
+              "params": []
             },
             {
               "name": "minute",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 50
-              }
+              "params": []
             },
             {
               "name": "second",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 51
-              }
+              "params": []
             },
             {
               "name": "weekday",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 52
-              }
+              "params": []
             },
             {
               "name": "toMap",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 53
-              }
+              "params": []
             },
             {
               "name": "format",
@@ -3875,17 +2001,9 @@
                   "isRest": false,
                   "defaultValue": "\"%Y-%m-%d %H:%M:%S\""
                 }
-              ],
-              "source": {
-                "file": "stdlib/datetime/init.zera",
-                "line": 54
-              }
+              ]
             }
-          ],
-          "source": {
-            "file": "stdlib/datetime/init.zera",
-            "line": 41
-          }
+          ]
         }
       ]
     },
@@ -3905,15 +2023,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 93
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isDir",
@@ -3925,15 +2035,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 93
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "create",
@@ -3949,15 +2051,7 @@
               "defaultValue": "False"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 101
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "remove",
@@ -3973,15 +2067,7 @@
               "defaultValue": "False"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 228
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "rename",
@@ -3998,15 +2084,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 252
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "list",
@@ -4018,15 +2096,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 16
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 278
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "walk",
@@ -4038,15 +2108,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/dir/init.zera",
-            "line": 17
-          },
-          "cSource": {
-            "file": "stdlib/dir/dir.c",
-            "line": 398
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [],
@@ -4068,15 +2130,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 48
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isFile",
@@ -4088,15 +2142,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 56
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "size",
@@ -4108,15 +2154,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 65
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "read",
@@ -4128,15 +2166,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 118
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "write",
@@ -4153,15 +2183,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 163
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "append",
@@ -4178,15 +2200,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 168
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "copy",
@@ -4203,15 +2217,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 173
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "remove",
@@ -4223,15 +2229,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 222
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "rename",
@@ -4248,15 +2246,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/fs/fs.c",
-            "line": 243
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "readLines",
@@ -4267,12 +2257,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 15
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "open",
@@ -4288,12 +2273,7 @@
               "defaultValue": "\"r\""
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 76
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "withFile",
@@ -4314,12 +2294,7 @@
               "defaultValue": "\"r\""
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 80
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "writeLines",
@@ -4340,12 +2315,7 @@
               "defaultValue": "\"\\n\""
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 94
-          },
-          "cSource": null
+          "kind": "zera-fn"
         }
       ],
       "constants": [],
@@ -4356,11 +2326,7 @@
           "fields": [
             {
               "name": "handle",
-              "visibility": "private",
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 36
-              }
+              "visibility": "private"
             }
           ],
           "methods": [
@@ -4378,11 +2344,7 @@
                   "isRest": false,
                   "defaultValue": "\"r\""
                 }
-              ],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 38
-              }
+              ]
             },
             {
               "name": "read",
@@ -4393,20 +2355,12 @@
                   "isRest": false,
                   "defaultValue": "Null"
                 }
-              ],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 44
-              }
+              ]
             },
             {
               "name": "readLine",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 51
-              }
+              "params": []
             },
             {
               "name": "write",
@@ -4417,11 +2371,7 @@
                   "isRest": false,
                   "defaultValue": null
                 }
-              ],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 55
-              }
+              ]
             },
             {
               "name": "writeLine",
@@ -4432,44 +2382,24 @@
                   "isRest": false,
                   "defaultValue": "\"\""
                 }
-              ],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 59
-              }
+              ]
             },
             {
               "name": "flush",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 63
-              }
+              "params": []
             },
             {
               "name": "close",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 67
-              }
+              "params": []
             },
             {
               "name": "isOpen",
               "visibility": "public",
-              "params": [],
-              "source": {
-                "file": "stdlib/fs/init.zera",
-                "line": 71
-              }
+              "params": []
             }
-          ],
-          "source": {
-            "file": "stdlib/fs/init.zera",
-            "line": 35
-          }
+          ]
         }
       ]
     },
@@ -4489,15 +2419,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 24
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "writeLine",
@@ -4509,15 +2431,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 28
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "writeErr",
@@ -4529,15 +2443,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 32
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "writeErrLine",
@@ -4549,15 +2455,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 36
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "readLine",
@@ -4568,15 +2466,7 @@
               "defaultValue": "\"\""
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 40
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "input",
@@ -4588,29 +2478,13 @@
             }
           ],
           "kind": "zera-alias",
-          "aliasOf": "readLine",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 40
-          }
+          "aliasOf": "readLine"
         },
         {
           "name": "flush",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/io/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/io/io.c",
-            "line": 85
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [],
@@ -4632,15 +2506,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/json/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/json/json.c",
-            "line": 509
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "decode",
@@ -4652,15 +2518,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/json/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/json/json.c",
-            "line": 332
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "pretty",
@@ -4676,15 +2534,7 @@
               "defaultValue": "2"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/json/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/json/json.c",
-            "line": 514
-          }
+          "kind": "zera-fn"
         }
       ],
       "constants": [],
@@ -4700,29 +2550,13 @@
           "name": "argv",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 27
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "executable",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 44
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "exit",
@@ -4733,15 +2567,7 @@
               "defaultValue": "0"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 59
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "scriptFile",
@@ -4752,15 +2578,7 @@
               "defaultValue": "0"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 19
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 107
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "scriptDir",
@@ -4771,154 +2589,64 @@
               "defaultValue": "0"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 26
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "callStackFiles",
           "params": [],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 37
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "gc",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 49
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 70
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "memBytes",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 50
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 81
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "nextGC",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 51
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 88
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "modules",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 52
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 95
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "globals",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 53
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 101
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [
         {
           "name": "VERSION",
-          "valuePreview": "_lang.VERSION",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 134
-          }
+          "valuePreview": "_lang.VERSION"
         },
         {
           "name": "VERSION_MAJOR",
-          "valuePreview": "_lang.VERSION_MAJOR",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 135
-          }
+          "valuePreview": "_lang.VERSION_MAJOR"
         },
         {
           "name": "VERSION_MINOR",
-          "valuePreview": "_lang.VERSION_MINOR",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 136
-          }
+          "valuePreview": "_lang.VERSION_MINOR"
         },
         {
           "name": "VERSION_PATCH",
-          "valuePreview": "_lang.VERSION_PATCH",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 137
-          }
+          "valuePreview": "_lang.VERSION_PATCH"
         },
         {
           "name": "PLATFORM",
-          "valuePreview": "_lang.PLATFORM",
-          "source": {
-            "file": "stdlib/lang/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/lang/lang.c",
-            "line": 138
-          }
+          "valuePreview": "_lang.PLATFORM"
         }
       ],
       "classes": []
@@ -4939,15 +2667,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 47
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sign",
@@ -4959,15 +2679,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 67
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "floor",
@@ -4979,15 +2691,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 91
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "ceil",
@@ -4999,15 +2703,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 103
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "round",
@@ -5023,15 +2719,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 127
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "trunc",
@@ -5043,15 +2731,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 19
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 115
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sqrt",
@@ -5063,15 +2743,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 20
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 169
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "cbrt",
@@ -5083,15 +2755,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 21
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 478
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "pow",
@@ -5108,15 +2772,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 22
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 180
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "exp",
@@ -5128,15 +2784,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 23
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 480
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "log",
@@ -5152,15 +2800,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 25
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 192
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "log2",
@@ -5172,15 +2812,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 28
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 212
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "log10",
@@ -5192,15 +2824,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 29
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 223
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sin",
@@ -5212,15 +2836,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 30
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 484
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "cos",
@@ -5232,15 +2848,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 31
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 485
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "tan",
@@ -5252,15 +2860,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 32
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 486
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "asin",
@@ -5272,15 +2872,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 33
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 234
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "acos",
@@ -5292,15 +2884,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 34
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 245
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "atan",
@@ -5312,15 +2896,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 35
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 489
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "atan2",
@@ -5337,15 +2913,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 36
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 256
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "hypot",
@@ -5362,15 +2930,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 37
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 264
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sinh",
@@ -5382,15 +2942,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 38
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 492
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "cosh",
@@ -5402,15 +2954,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 39
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 493
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "tanh",
@@ -5422,15 +2966,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 40
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 494
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "fmod",
@@ -5447,15 +2983,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 41
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 272
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "gcd",
@@ -5472,15 +3000,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 42
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 296
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "factorial",
@@ -5492,15 +3012,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 43
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 327
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "min",
@@ -5512,15 +3024,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 44
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 423
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "max",
@@ -5532,15 +3036,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 45
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 427
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isNan",
@@ -5552,15 +3048,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 46
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 431
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isInf",
@@ -5572,15 +3060,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 47
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 443
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isFinite",
@@ -5592,15 +3072,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 48
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 455
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "clamp",
@@ -5621,12 +3093,7 @@
               "defaultValue": "1"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 50
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "sum",
@@ -5637,12 +3104,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 66
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "prod",
@@ -5653,12 +3115,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 74
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "degToRad",
@@ -5669,12 +3126,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 82
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "radToDeg",
@@ -5685,12 +3137,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 86
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "lcm",
@@ -5706,12 +3153,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 90
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "isEven",
@@ -5722,12 +3164,7 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 95
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "isOdd",
@@ -5738,65 +3175,29 @@
               "defaultValue": null
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 102
-          },
-          "cSource": null
+          "kind": "zera-fn"
         }
       ],
       "constants": [
         {
           "name": "PI",
-          "valuePreview": "3.14159265358979323846",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 5
-          },
-          "cSource": null
+          "valuePreview": "3.14159265358979323846"
         },
         {
           "name": "E",
-          "valuePreview": "2.71828182845904523536",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 6
-          },
-          "cSource": null
+          "valuePreview": "2.71828182845904523536"
         },
         {
           "name": "TAU",
-          "valuePreview": "6.28318530717958647692",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 7
-          },
-          "cSource": null
+          "valuePreview": "6.28318530717958647692"
         },
         {
           "name": "INF",
-          "valuePreview": "_math.INF",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 469
-          }
+          "valuePreview": "_math.INF"
         },
         {
           "name": "NAN",
-          "valuePreview": "_math.NAN",
-          "source": {
-            "file": "stdlib/math/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/math/math.c",
-            "line": 470
-          }
+          "valuePreview": "_math.NAN"
         }
       ],
       "classes": []
@@ -5811,15 +3212,7 @@
           "name": "cwd",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 25
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "chdir",
@@ -5831,29 +3224,13 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 6
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 36
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "env",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 77
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "getEnv",
@@ -5869,15 +3246,7 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 111
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "setEnv",
@@ -5894,15 +3263,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 125
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "unsetEnv",
@@ -5914,71 +3275,31 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 158
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "pid",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 185
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "cpuCount",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 16
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 196
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "homeDir",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 17
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 212
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "tempDir",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 18
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 246
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "exec",
@@ -5990,15 +3311,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/os/init.zera",
-            "line": 19
-          },
-          "cSource": {
-            "file": "stdlib/os/os.c",
-            "line": 279
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [],
@@ -6020,15 +3333,7 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 7
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 173
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "baseName",
@@ -6040,15 +3345,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 8
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 252
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "dirName",
@@ -6060,15 +3357,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 262
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "extName",
@@ -6080,15 +3369,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 10
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 312
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "stem",
@@ -6100,15 +3381,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 328
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "split",
@@ -6120,15 +3393,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 12
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 276
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "splitExt",
@@ -6140,15 +3405,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 13
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 340
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "normalize",
@@ -6160,15 +3417,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 14
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 165
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "isAbs",
@@ -6180,15 +3429,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 157
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "resolve",
@@ -6200,29 +3441,13 @@
             }
           ],
           "arity": -1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 16
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 370
-          }
+          "kind": "native-reexport"
         }
       ],
       "constants": [
         {
           "name": "SEP",
-          "valuePreview": "_path.SEP",
-          "source": {
-            "file": "stdlib/path/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/path/path.c",
-            "line": 409
-          }
+          "valuePreview": "_path.SEP"
         }
       ],
       "classes": []
@@ -6242,29 +3467,13 @@
               "defaultValue": "Null"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 5
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 65
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "random",
           "params": [],
           "arity": 0,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 9
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 84
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "uniform",
@@ -6280,15 +3489,7 @@
               "defaultValue": "1.0"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 11
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 92
-          }
+          "kind": "zera-fn"
         },
         {
           "name": "randInt",
@@ -6305,15 +3506,7 @@
             }
           ],
           "arity": 2,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 15
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 105
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "randRange",
@@ -6334,12 +3527,7 @@
               "defaultValue": "1"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 17
-          },
-          "cSource": null
+          "kind": "zera-fn"
         },
         {
           "name": "choice",
@@ -6351,15 +3539,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 42
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 125
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "shuffle",
@@ -6371,15 +3551,7 @@
             }
           ],
           "arity": 1,
-          "kind": "native-reexport",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 43
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 141
-          }
+          "kind": "native-reexport"
         },
         {
           "name": "sample",
@@ -6395,15 +3567,7 @@
               "defaultValue": "1"
             }
           ],
-          "kind": "zera-fn",
-          "source": {
-            "file": "stdlib/random/init.zera",
-            "line": 45
-          },
-          "cSource": {
-            "file": "stdlib/random/random.c",
-            "line": 160
-          }
+          "kind": "zera-fn"
         }
       ],
       "constants": [],

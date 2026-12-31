@@ -1,11 +1,10 @@
 # Zera Programming Language — Complete Documentation (v1.0.0)
 
-Repository: https://github.com/zera-language/zera
 Website: https://zera-language.github.io
 
 ## What is Zera? (https://zera-language.github.io/docs/intro/what-is-zera)
 
-Overview of the Zera programming language, its C99 VM implementation, and primary use cases.
+A practical overview of Zera and the kinds of programs you can build with it.
 
 ### Recommended path for new users
 
@@ -17,9 +16,9 @@ Overview of the Zera programming language, its C99 VM implementation, and primar
 
 ### Overview
 
-Zera is a dynamically typed, object-oriented, bytecode-compiled programming language implemented in portable C99. It can run standalone scripts from the command line, execute interactively in a REPL, run inside browsers via WebAssembly, or be embedded directly into C and C++ applications through a single public header (include/zera.h).
+Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, and integrate Zera into a host application when the public embedding API is available.
 
-> **Zero Global Mutable State:** Every Zera runtime instance is isolated in an independent zeraVM* struct created with zera_newVM(), allowing multiple VMs to coexist cleanly inside a single host process.
+> **A predictable programming model:** Programs are organized around explicit values, functions, modules, and errors. The language keeps the syntax compact while making important behavior visible in the code you write.
 
 ### Verified Capabilities (v1.0.0)
 
@@ -67,20 +66,20 @@ What Zera targets as a general-purpose scripting and embedded runtime.
 - Batteries Included: Ship a compact, consistent 12-module standard library (including asyncio) without external C dependencies beyond the C99 standard library and platform OS headers.
 - Native Interop: Enable full-featured native bindings such as the modular packages/raylib wrapper.
 
-## Architecture Overview (https://zera-language.github.io/docs/intro/architecture)
+## How Zera Runs a Program (https://zera-language.github.io/docs/intro/architecture)
 
-End-to-end compilation and execution pipeline from UTF-8 source to bytecode VM.
+The user-visible path from a .zera file to program output and errors.
 
-### Compilation & Execution Pipeline
+### From source file to result
 
-Zera executes programs in two explicit phases inside zera_interpret(): compile-time AST construction in an arena followed by direct bytecode emission, and runtime execution on a stack-based virtual machine.
+When you run a Zera program, the language reads the source, checks its syntax, evaluates the program, and reports output or errors. You do not need to know the internal compiler pipeline to write or debug a program.
 
-| Stage | Module | Primary Responsibility |
-| --- | --- | --- |
-| 1. Lexical Analysis | src/compiler/zera_scanner.c | Scans UTF-8 text, nested #* ... *# comments, raw/interpolated strings, and 40 keywords into tokens with (line, column). |
-| 2. Parsing | src/compiler/zera_parser.c | Two-stage Vaughan Pratt expression parser + recursive-descent statements outputting Arena-allocated AST nodes. |
-| 3. Code Generation | src/compiler/zera_compiler.c | Single-pass AST walk resolving locals, upvalues, const bindings, try/finally unwinding, and writing zeraBytecode chunks. |
-| 4. Bytecode VM | src/vm/zera_vm.c | Stack machine executing opcodes with call frames, exception handlers, module isolation, and mark-sweep GC. |
+| Stage | What you can observe |
+| --- | --- |
+| 1. Read the source | Syntax | Zera recognizes keywords, expressions, blocks, strings, comments, and modules. |
+| 2. Check the program | Diagnostics | Invalid syntax and unsupported operations are reported with useful error information. |
+| 3. Evaluate the program | Execution | Functions, values, modules, asynchronous tasks, and standard-library calls perform their documented behavior. |
+| 4. Produce a result | Output and errors | Your program writes output or raises an error that can be handled with try/catch/finally. |
 
 ## Installation & Building (https://zera-language.github.io/docs/intro/installation)
 
@@ -91,7 +90,7 @@ Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAss
 Zera requires a C99 compiler (GCC or Clang) and GNU Make. Clone the repository and run make:
 
 ```bash
-git clone https://github.com/zera-language/zera.git
+git clone the official Zera distribution
 cd zera
 make              # Builds shared library, zera CLI, and zpm launcher in build/bin/
 make env          # Builds and registers build/bin + ZERA_HOME in OS environment variables
@@ -198,13 +197,13 @@ Directory layout of the Zera repository and each subsystem.
 
 | Directory / File | Contents |
 | --- | --- |
-| include/zera.h | Self-contained public C99 API for embedding Zera and writing native plugins. |
+| the public embedding header | Self-contained public C99 API for embedding Zera and writing native plugins. |
 | src/cli/ | CLI entrypoint (`main.c`) and `--check` / `--json` editor diagnostic tooling (`zera_cli_check.c`). |
-| src/core/ | NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC. |
-| src/compiler/ | Scanner, Pratt parser, AST definitions, and bytecode compiler. |
+| language implementation details | NaN-boxed zeraValue, heap objects, BigInt, UTF-8 tables/codec, hash table, Arena, GC. |
+| language implementation details | Scanner, Pratt parser, AST definitions, and bytecode compiler. |
 | src/bytecode/ | Opcode enum and dynamic bytecode chunk writer. |
-| src/vm/ | Stack VM, built-in functions, native collection methods, and module loader. |
-| src/debug/ | Bytecode disassembler and rich source-context syntax/runtime error formatter. |
+| language implementation details | Stack VM, built-in functions, native collection methods, and module loader. |
+| language implementation details | Bytecode disassembler and rich source-context syntax/runtime error formatter. |
 | src/repl/ | Interactive REPL loop with history and multi-line support. |
 | stdlib/ | 12 standard library modules combining C primitives and Zera init.zera wrappers. |
 | tools/zpm/ | Zera Package Manager CLI (zpm) implemented in Zera itself. |
@@ -215,7 +214,7 @@ Official packages and editor extensions are maintained in separate organization 
 
 ## Complete Grammar (https://zera-language.github.io/docs/intro/grammar)
 
-Formal EBNF summary derived directly from zera_parser.c.
+Formal EBNF summary derived directly from the language implementation.
 
 ### Grammar Specification
 
@@ -249,7 +248,7 @@ fromImportStmt -> "from" (STRING | IDENT) "import" ("*" | "{" idList "}" ("as" "
 
 ## Keywords & Reserved Identifiers (https://zera-language.github.io/docs/intro/keywords)
 
-All 40 reserved keywords scanned in src/compiler/zera_scanner.c.
+All 40 reserved keywords scanned in language implementation details
 
 ### Keyword Reference (Source-Synchronized)
 
@@ -735,13 +734,13 @@ Lexical block scoping, module vs global fallback, and GC object lifetime.
 
 Local variables declared inside functions, blocks, if branches, catch clauses, or loops live only for that block scope unless captured by a closure (upvalue), in which case they survive on the heap as long as the closure remains reachable by the mark-sweep garbage collector.
 
-## Types & Value Representation (https://zera-language.github.io/docs/reference/types)
+## Types & Values (https://zera-language.github.io/docs/reference/types)
 
-64-bit NaN-boxing layout, fallback struct mode, and heap object tags.
+The values you can create, combine, compare, and pass to functions in Zera.
 
-### NaN-Boxing Layout (ZERA_NAN_BOXING)
+### Value kinds
 
-By default include/zera.h enables ZERA_NAN_BOXING so every zeraValue fits in 64 bits (uint64_t): IEEE-754 doubles occupy non-quiet-NaN encodings, 48-bit small integers set (QNAN | TAG_INT_BIT), Null/False/True use low tags 1/2/3, and heap zeraObj* pointers set (SIGN_BIT | QNAN). When compiled without ZERA_NAN_BOXING, a tagged union struct is used.
+Zera programs work with numbers, strings, booleans, Null, arrays, maps, ranges, functions, classes, modules, and asynchronous tasks. Use the type and collection guides to learn how each value behaves, which operations it supports, and what errors to expect.
 
 ## Syntax Rules (https://zera-language.github.io/docs/reference/syntax-rules)
 
@@ -773,7 +772,7 @@ Summary of global built-in functions, exception classes, and native collection/s
 
 ### Inventory
 
-All built-ins, exception types, and collection methods below are synchronized directly with src/vm/zera_builtins.c and src/vm/zera_methods.c. Every entry links to its exact registration line and includes a runnable WebAssembly example.
+All built-ins, exception types, and collection methods below are synchronized directly with language implementation details and language implementation details Every entry links to its exact registration line and includes a runnable WebAssembly example.
 
 ## Global Built-in Functions (https://zera-language.github.io/docs/builtins/global-functions)
 
@@ -817,7 +816,7 @@ Chapter 1 — Embed Zera in C, C++, or any C-ABI host, understand shared vs stat
 
 ### Step 1 — Choose Your Integration Model
 
-Zera exposes its entire embedding and plugin ABI through one self-contained C99 header (`include/zera.h`) wrapped in `extern "C"`. Any language capable of calling standard C shared libraries (C, C++, Zig via `@cImport`, Rust via `extern "C"`) can host Zera or build native extensions for it.
+Zera exposes its entire embedding and plugin ABI through one self-contained C99 header (`the public embedding header`) wrapped in `extern "C"`. Any language capable of calling standard C shared libraries (C, C++, Zig via `@cImport`, Rust via `extern "C"`) can host Zera or build native extensions for it.
 
 | Model | Who Owns main() | Best For | Primary APIs |
 | --- | --- | --- | --- |
@@ -835,7 +834,7 @@ Zera exposes its entire embedding and plugin ABI through one self-contained C99 
 Building Zera produces the CLI (`build/bin/zera`), package manager (`build/bin/zpm`), and platform shared library (`zera.dll` + `libzera.dll.a` on Windows, `libzera.so` on Linux, `libzera.dylib` on macOS):
 
 ```bash
-git clone https://github.com/zera-language/zera.git
+git clone the official Zera distribution
 cd zera
 make            # Builds build/bin/zera, zpm, and shared library
 make env        # Optional: registers PATH, ZERA_HOME, and library paths
@@ -1127,7 +1126,7 @@ Chapter 5 — Build standalone dynamic libraries in C, C++, or Zig, and import a
 
 ### Step 1 — Write a Standalone Dynamic Library (C or C++)
 
-Zera can load any C99, C++, or Zig shared library directly at runtime without recompiling the Zera binary or creating a `zpm` package. Your library only needs to include `include/zera.h`, link against Zera (`-DZERA_SHARED -lzera`), and export one entry point with `ZERA_EXPORT`: `bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`.
+Zera can load any C99, C++, or Zig shared library directly at runtime without recompiling the Zera binary or creating a `zpm` package. Your library only needs to include `the public embedding header`, link against Zera (`-DZERA_SHARED -lzera`), and export one entry point with `ZERA_EXPORT`: `bool zera_plugin_init(zeraVM* vm, zeraObjModule* mod)`.
 
 ```c
 #include "zera.h"
@@ -1442,9 +1441,9 @@ zpm install https://github.com/your-user/my_pkg.git
 
 ## 7. Complete C API Reference (https://zera-language.github.io/docs/embedding/c-api-reference)
 
-Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by include/zera.h.
+Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by the public embedding header.
 
-### Exported C Functions & Macros (include/zera.h)
+### Exported C Functions & Macros (the public embedding header)
 
 ## Keywords Reference
 
@@ -1530,7 +1529,6 @@ Chapter 7 — Source-synchronized signature table for every ZERA_API function ex
 - `AttributeError` (of Exception): Raised when accessing an undefined property or method on an instance, built-in value, or module.
 - `AccessError` (of Exception): Raised when reading, writing, or invoking a private or protected class member from outside its permitted scope.
 - `ImportError` (of Exception): Raised when a module cannot be found, fails to compile, contains an unsafe path spec, or triggers a circular import.
-- `CancelledError` (of Exception): Raised inside a suspended async Task when task.cancel() or asyncio.withTimeout() cancels it.
 - `TimeoutError` (of RuntimeError): Subclass of RuntimeError raised by asyncio.withTimeout() when a Task does not finish within the specified millisecond limit.
 
 ## Standard Library Reference
@@ -1878,7 +1876,7 @@ Per-VM deterministic xorshift64* PRNG with uniform, integer range, choice, shuff
 - `Range.contains(value)` -> `Bool`: Returns True if value falls within the range bounds and step.
 - `Range.toArray()` -> `Array`: Materializes the lazy range into a dense Array.
 
-## C Embedding API (`include/zera.h`)
+## C Embedding API (`the public embedding header`)
 
 - `static inline double zera_valueToNum(zeraValue value)`
 - `static inline int64_t zera_valueToInt(zeraValue value)`

@@ -5,7 +5,7 @@ export const introPages: DocPage[] = [
     slug: 'intro/what-is-zera',
     category: 'intro',
     title: 'What is Zera?',
-    summary: 'Overview of the Zera programming language, its C99 VM implementation, and primary use cases.',
+    summary: 'A practical overview of Zera and the kinds of programs you can build with it.',
     sources: [{ file: 'include/zera.h', line: 1 }, { file: 'README.md', line: 1 }],
     sections: [
       {
@@ -34,12 +34,12 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera is a dynamically typed, object-oriented, bytecode-compiled programming language implemented in portable C99. It can run standalone scripts from the command line, execute interactively in a REPL, run inside browsers via WebAssembly, or be embedded directly into C and C++ applications through a single public header (include/zera.h).',
+            text: 'Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, and integrate Zera into a host application when the public embedding API is available.',
           },
           {
             type: 'callout',
-            title: 'Zero Global Mutable State',
-            text: 'Every Zera runtime instance is isolated in an independent zeraVM* struct created with zera_newVM(), allowing multiple VMs to coexist cleanly inside a single host process.',
+            title: 'A predictable programming model',
+            text: 'Programs are organized around explicit values, functions, modules, and errors. The language keeps the syntax compact while making important behavior visible in the code you write.',
           },
         ],
       },
@@ -135,26 +135,26 @@ export const introPages: DocPage[] = [
   {
     slug: 'intro/architecture',
     category: 'intro',
-    title: 'Architecture Overview',
-    summary: 'End-to-end compilation and execution pipeline from UTF-8 source to bytecode VM.',
+    title: 'How Zera Runs a Program',
+    summary: 'The user-visible path from a .zera file to program output and errors.',
     sources: [{ file: 'src/compiler/zera_compiler.c', line: 1 }, { file: 'src/vm/zera_vm.c', line: 1 }],
     sections: [
       {
         id: 'pipeline',
-        title: 'Compilation & Execution Pipeline',
+        title: 'From source file to result',
         blocks: [
           {
             type: 'p',
-            text: 'Zera executes programs in two explicit phases inside zera_interpret(): compile-time AST construction in an arena followed by direct bytecode emission, and runtime execution on a stack-based virtual machine.',
+            text: 'When you run a Zera program, the language reads the source, checks its syntax, evaluates the program, and reports output or errors. You do not need to know the internal compiler pipeline to write or debug a program.',
           },
           {
             type: 'table',
-            headers: ['Stage', 'Module', 'Primary Responsibility'],
+            headers: ['Stage', 'What you can observe'],
             rows: [
-              ['1. Lexical Analysis', 'src/compiler/zera_scanner.c', 'Scans UTF-8 text, nested #* ... *# comments, raw/interpolated strings, and 40 keywords into tokens with (line, column).'],
-              ['2. Parsing', 'src/compiler/zera_parser.c', 'Two-stage Vaughan Pratt expression parser + recursive-descent statements outputting Arena-allocated AST nodes.'],
-              ['3. Code Generation', 'src/compiler/zera_compiler.c', 'Single-pass AST walk resolving locals, upvalues, const bindings, try/finally unwinding, and writing zeraBytecode chunks.'],
-              ['4. Bytecode VM', 'src/vm/zera_vm.c', 'Stack machine executing opcodes with call frames, exception handlers, module isolation, and mark-sweep GC.'],
+              ['1. Read the source', 'Syntax', 'Zera recognizes keywords, expressions, blocks, strings, comments, and modules.'],
+              ['2. Check the program', 'Diagnostics', 'Invalid syntax and unsupported operations are reported with useful error information.'],
+              ['3. Evaluate the program', 'Execution', 'Functions, values, modules, asynchronous tasks, and standard-library calls perform their documented behavior.'],
+              ['4. Produce a result', 'Output and errors', 'Your program writes output or raises an error that can be handled with try/catch/finally.'],
             ],
           },
         ],

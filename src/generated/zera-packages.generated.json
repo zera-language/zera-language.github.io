@@ -1,7 +1,61 @@
 {
   "repoUrl": "https://github.com/zera-language/packages",
-  "generatedAt": "2026-12-29T22:24:01.469Z",
+  "generatedAt": "2026-12-31T19:21:25.521Z",
   "packages": [
+    {
+      "dir": "curl",
+      "name": "curl",
+      "version": "1.0.0",
+      "type": "native",
+      "description": "High-performance HTTP/HTTPS client package for Zera powered by libcurl and curl_multi with native async/await Event Loop integration, Sessions, streaming downloads, and TLS security.",
+      "author": {
+        "name": "Harizi Riyadh",
+        "email": "hariziriyadh@gmail.com"
+      },
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/zera-language/packages.git",
+        "directory": "curl",
+        "webUrl": "https://github.com/zera-language/packages/tree/main/curl",
+        "manifestUrl": "https://github.com/zera-language/packages/blob/main/curl/zpm.json"
+      },
+      "homepage": "https://zera-language.github.io",
+      "documentation": "https://zera-language.github.io/packages/curl",
+      "zera": {
+        "version": ">=1.0.0"
+      },
+      "build": {
+        "command": "make",
+        "clean": "make clean",
+        "output": {
+          "windows": "_curl.dll",
+          "linux": "_curl.so",
+          "macos": "_curl.dylib"
+        }
+      },
+      "dependencies": {},
+      "modules": [
+        "init.zera",
+        "lib/client.zera",
+        "lib/errors.zera",
+        "lib/response.zera",
+        "lib/session.zera",
+        "lib/utils.zera",
+        "tests/test_integration.zera",
+        "tests/test_unit.zera"
+      ],
+      "examples": [
+        "examples/01_rest_session_cli.zera",
+        "examples/02_parallel_fetcher.zera",
+        "examples/03_streaming_downloader.zera"
+      ],
+      "tests": [
+        "tests/test_integration.zera",
+        "tests/test_unit.zera"
+      ],
+      "readme": "# Zera `curl` Package\n\nHigh-performance async/sync HTTP client package for Zera powered by **libcurl** and **`curl_multi`**, integrated directly into Zera's `asyncio` Event Loop via `zera_loopAddHook` and `Future`.\n\n## Architecture\n\n- `init.zera` — Clean public API barrel (`DEFAULT_*`, `RequestError`, `HttpError`, `Response`, `BaseClient`, `Session`, verbs & concurrency helpers).\n- `lib/errors.zera` — Default constants & `RequestError` (`ValueError`), `HttpError` (`RuntimeError`).\n- `lib/utils.zera` — `mergeMaps`, `encodeQuery`, `validateUrl`, `joinUrl`, JSON/form payload encoding & `prepareRequest`.\n- `lib/response.zera` — `Response` class with lazy cached `.json()`, `.text()`, case-insensitive `.header()`, `.category()`, `.isRedirect()` / `.isClientError()` / `.isServerError()`, `.saveTo()`, and `.raiseForStatus()`.\n- `lib/client.zera` — `request`, `fetchSync`, `get`, `post`, `put`, `patch`, `delete`, `del`, `head`, `options`, `download`, `batch`, `allSettled`, `race`, `withTimeout`, automatic `retries` (`429`/`5xx` + network errors), and `version`.\n- `lib/session.zera` — `BaseClient` (`use(interceptor)`) & `Session` (`baseUrl`, persistent defaults & interceptors).\n- `src/curl_internal.h` & `src/_curl.c` — Pure C99 buffer/header primitives and `curl_multi` VM bindings.\n\n## Quick Start\n\n```zera\nimport curl\nimport asyncio\n\nasync fn main():\n    let api = new curl.Session({\n        \"baseUrl\": \"https://httpbin.org\",\n        \"retries\": 2,\n        \"timeoutMs\": 8000\n    })\n\n    let res = await api.get(\"/get\", { \"params\": { \"lang\": \"zera\" } })\n    print(res.status, res.category(), res.elapsedMs)\n    print(res.json())\nend\n\nasyncio.run(main())\n```\n\n## Examples & Testing\n\n- Examples: `examples/01_rest_session_cli.zera`, `examples/02_parallel_fetcher.zera`, `examples/03_streaming_downloader.zera`\n- Run full C native + Zera unit + HTTP integration suite:\n  ```powershell\n  make test-native\n  powershell -ExecutionPolicy Bypass -File tests\\run_tests.ps1\n  ```\n"
+    },
     {
       "dir": "raylib",
       "name": "raylib",
@@ -62,6 +116,63 @@
         "test_raylib.zera"
       ],
       "readme": "# raylib for Zera\n\nFast, clean, idiomatic **raylib 5.5** bindings for the **Zera Programming Language** covering 2D & 3D graphics, input, collisions, fonts, textures, shaders, models, audio, math, and palettes.\n\n---\n\n## Quick Start\n\n```zera\nimport raylib as rl\n\nrl.open(800, 450, \"Game\", 60)\nwhile rl.running():\n    rl.begin(rl.DARKBLUE)\n    rl.circle(400, 225, 30, rl.GOLD)\n    rl.endFrame()\nend\nrl.close()\n```\n\nOr use the one-call managed loop (`rl.run`) which guarantees `rl.close()` on exit or error:\n\n```zera\nimport raylib as rl\n\nrl.run(800, 450, \"Quick App\", fn():\n    rl.begin(rl.RAYWHITE)\n    rl.text(\"Hello Zera!\", 300, 210, 32, rl.DARKBLUE)\n    rl.endFrame()\nend)\n```\n\n---\n\n## Installation\n\nInstall directly into your project (`./zera_packages/raylib`) or globally via **Zera Package Manager (`zpm`)**:\n\n```bash\n# Local project install\nzpm install raylib\n\n# Global install\nzpm install -g raylib\n```\n\n### Native Requirements\n\nBuilding `_raylib` links against your system's **raylib 5.5** C library (`-lraylib`) and Zera's shared library (`-lzera`). `zpm install` runs `make` automatically.\n\n---\n\n## Loop & Window Management (`core`)\n\n| Function | Description |\n|---|---|\n| `rl.open(w, h, title = \"Zera\", fps = 60)` | Create window and set target FPS |\n| `rl.close()` | Close window and unload OpenGL context |\n| `rl.running()` | Returns `true` until user closes window or presses exit key |\n| `rl.shouldClose()` | Returns `true` when window close is requested |\n| `rl.begin(bg = Null)` | Begin frame drawing and optionally clear background to `bg` |\n| `rl.endFrame()` | End canvas drawing and swap buffers |\n| `rl.clear(color = rl.BLACK)` | Clear framebuffer to `color` |\n| `rl.run(w, h, title, frameFn, fps = 60)` | Managed `open` -> `while running()` -> `close` runner |\n| `rl.setFPS(fps)` / `rl.getFPS()` | Set target FPS / read current FPS |\n| `rl.dt()` / `rl.time()` / `rl.wait(sec)` | Frame delta time, elapsed seconds, sleep |\n| `rl.width()` / `rl.height()` | Logical window dimensions |\n| `rl.renderWidth()` / `rl.renderHeight()` | Actual HiDPI framebuffer dimensions |\n| `rl.setFlags(flags)` / `rl.setLogLevel(lvl)` | Configure window flags & raylib trace logging before `open()` |\n| `rl.setTitle(title)` / `rl.setSize(w, h)` / `rl.setPos(x, y)` | Modify window title, size, position |\n| `rl.setMinSize(w, h)` / `rl.setMaxSize(w, h)` / `rl.setOpacity(a)` | Constrain window dimensions and opacity |\n| `rl.toggleFullscreen()` / `rl.toggleBorderless()` | Toggle fullscreen / borderless windowed mode |\n| `rl.maximize()` / `rl.minimize()` / `rl.restore()` | Window state controls |\n| `rl.isReady()` / `rl.isResized()` / `rl.isFullscreen()` / `rl.isFocused()` | Query window status |\n| `rl.showCursor()` / `rl.hideCursor()` / `rl.enableCursor()` / `rl.disableCursor()` | Cursor visibility & locking |\n| `rl.clipboard()` / `rl.setClipboard(txt)` | Read/write system clipboard |\n| `rl.screenshot(path)` / `rl.openURL(url)` | Save PNG screenshot / open browser URL |\n| `rl.filesDropped()` / `rl.droppedFiles()` | Drag-and-drop file queries |\n| `rl.seed(n)` / `rl.rand(lo, hi)` | Seed PRNG and generate inclusive random integer |\n| `rl.compress(str)` / `rl.decompress(b64)` | Deflate compression + Base64 encoding |\n| `rl.toBase64(str)` / `rl.fromBase64(b64)` / `rl.crc32(str)` | Base64 & CRC32 utilities |\n\n### Camera, Texture & Shader Modes\n\nNo nested callbacks required — use clean `begin*()` / `end*()` pairs or camera/render-target methods:\n\n```zera\n# 2D Camera\ncam2.begin()\nrl.rect(100, 100, 40, 40, rl.GOLD)\ncam2.endMode()\n\n# 3D Camera\nrl.begin3D(cam3)\nrl.grid(10, 1.0)\nrl.cube([0, 0.5, 0], 1.0, 1.0, 1.0, rl.RED)\nrl.end3D()\n```\n\nAvailable mode functions:\n- `rl.begin2D(cam)` / `rl.end2D()`\n- `rl.begin3D(cam)` / `rl.end3D()`\n- `rl.beginTexture(rt)` / `rl.endTexture()`\n- `rl.beginShader(shader)` / `rl.endShader()`\n- `rl.beginBlend(mode)` / `rl.endBlend()`\n- `rl.beginScissor(x, y, w, h)` or `rl.beginScissor(box)` / `rl.endScissor()`\n\n---\n\n## 2D Shapes & Collisions (`shapes`)\n\nAll core shape functions accept either flat coordinates **or** `Vec2` / `Rect` / `[x, y, w, h]` values directly in C for maximum performance:\n\n| Function | Signature Forms |\n|---|---|\n| `rl.pixel` | `pixel(x, y, c = WHITE)` or `pixel(pos, c = WHITE)` |\n| `rl.line` | `line(x1, y1, x2, y2, c = WHITE, thick = 1)` or `line(p1, p2, c = WHITE, thick = 1)` |\n| `rl.lineStrip` / `rl.bezier` | `lineStrip(points, c)` / `bezier(p1, p2, thick, c)` |\n| `rl.circle` / `rl.circleLines` | `circle(x, y, r, c = WHITE)` or `circle(pos, r, c = WHITE)` |\n| `rl.circleGradient` | `circleGradient(x, y, r, inner, outer)` |\n| `rl.circleSector` / `rl.circleSectorLines` | `circleSector(center, r, startAng, endAng, segs = 16, c = WHITE)` |\n| `rl.ellipse` / `rl.ellipseLines` | `ellipse(cx, cy, rx, ry, c = WHITE)` |\n| `rl.ring` / `rl.ringLines` | `ring(center, innerR, outerR, startAng, endAng, segs = 16, c = WHITE)` |\n| `rl.rect` | `rect(x, y, w, h, c = WHITE, round = 0, segs = 8)` or `rect(box, c = WHITE, round = 0, segs = 8)` |\n| `rl.rectLines` | `rectLines(x, y, w, h, c = WHITE, thick = 1, round = 0, segs = 8)` |\n| `rl.rectPro` | `rectPro(box, origin, rotation, c = WHITE)` |\n| `rl.rectGradientV` / `rl.rectGradientH` | `rectGradientV(x, y, w, h, cTop, cBottom)` or `rectGradientV(box, cTop, cBottom)` |\n| `rl.rectGradientEx` | `rectGradientEx(box, tl, bl, tr, br)` |\n| `rl.triangle` / `rl.triangleLines` | `triangle(v1, v2, v3, c = WHITE)` |\n| `rl.triangleFan` / `rl.triangleStrip` | `triangleFan(points, c)` / `triangleStrip(points, c)` |\n| `rl.poly` / `rl.polyLines` | `poly(center, sides, r, rot = 0, c = WHITE)` |\n| `rl.spline` | `spline(points, thick = 2, c = WHITE, kind = \"catmull\")` (`\"linear\"`, `\"basis\"`, `\"catmull\"`, `\"quad\"`, `\"cubic\"`) |\n\n### 2D Collision Checks\n\n- `rl.hitRects(r1, r2)` -> `Bool`\n- `rl.hitCircles(c1, r1, c2, r2)` -> `Bool`\n- `rl.hitCircleRect(center, r, rect)` -> `Bool`\n- `rl.hitCircleLine(center, r, p1, p2)` -> `Bool`\n- `rl.hitPointRect(pt, rect)` / `rl.hitPointCircle(pt, center, r)`\n- `rl.hitPointTriangle(pt, p1, p2, p3)` / `rl.hitPointLine(pt, p1, p2, threshold = 1)`\n- `rl.hitPointPoly(pt, points)` -> `Bool`\n- `rl.hitLines(a1, a2, b1, b2)` -> `Vec2` or `Null`\n- `rl.overlapRect(r1, r2)` -> `Rect`\n\n---\n\n## Input (`input`)\n\n- **Keyboard:** `rl.keyPressed(key)`, `rl.keyDown(key)`, `rl.keyReleased(key)`, `rl.keyUp(key)`, `rl.keyPressedRepeat(key)`, `rl.lastKey()`, `rl.lastChar()`, `rl.setExitKey(key)`\n- **Mouse:** `rl.mousePressed(btn = 0)`, `rl.mouseDown(btn = 0)`, `rl.mouseReleased(btn = 0)`, `rl.mouseUp(btn = 0)`, `rl.mouseX()`, `rl.mouseY()`, `rl.mousePos()`, `rl.mouseDelta()`, `rl.setMousePos(x, y)`, `rl.mouseWheel()`, `rl.mouseWheelV()`, `rl.setCursor(cursor)`\n- **Gamepad:** `rl.gamepadReady(gp)`, `rl.gamepadName(gp)`, `rl.gamepadPressed(gp, btn)`, `rl.gamepadDown(gp, btn)`, `rl.gamepadReleased(gp, btn)`, `rl.gamepadUp(gp, btn)`, `rl.gamepadAxisCount(gp)`, `rl.gamepadAxis(gp, ax)`, `rl.gamepadVibrate(gp, l, r, sec)`\n- **Touch & Gestures:** `rl.touchX()`, `rl.touchY()`, `rl.touchPos(i = 0)`, `rl.touchCount()`, `rl.gestureDetected(g)`, `rl.gesture()`, `rl.gestureDrag()`, `rl.gesturePinch()`\n\n---\n\n## Text & Fonts (`text`)\n\n- `rl.text(msg, x, y, size = 20, color = rl.RAYWHITE)` or `rl.text(msg, pos, size = 20, color = rl.RAYWHITE)`\n- `rl.drawFPS(x = 10, y = 10)`\n- `rl.measureText(msg, size = 20)` -> `Int`\n- `rl.setLineSpacing(spacing)`\n- `rl.defaultFont()` / `rl.loadFont(path, size = 0)` -> `Font` (`draw`, `drawPro`, `measure`, `codepoint`, `glyphIndex`, `glyphRect`, `valid`, `unload`)\n- Utilities: `rl.toUpper`, `rl.toLower`, `rl.toPascal`, `rl.toSnake`, `rl.toCamel`, `rl.codepointCount`, `rl.codepoints`\n\n---\n\n## Images & Textures (`textures`)\n\n- `Image`: `rl.loadImage(path)`, `rl.imageColor(w, h, c)`, `rl.imageGradientLinear(...)`, `rl.imageGradientRadial(...)`, `rl.imageChecked(...)`, `rl.imageNoise(...)`, `rl.imagePerlin(...)`, `rl.imageCellular(...)`, `rl.imageText(...)`, `rl.imageFromScreen()`\n  - Methods: `.copy()`, `.crop(r)`, `.resize(w, h)`, `.flipV()`, `.flipH()`, `.rotate(deg)`, `.blur(r)`, `.tint(c)`, `.invert()`, `.grayscale()`, `.drawPixel(...)`, `.drawCircle(...)`, `.drawRect(...)`, `.drawText(...)`, `.toTexture()`, `.export(path)`, `.unload()`\n- `Texture`: `rl.loadTexture(path)` or `rl.textureFromImage(img)`\n  - Methods: `.draw(x = 0, y = 0, tint = WHITE, rot = 0, scale = 1)`, `.drawRect(src, pos, tint)`, `.drawPro(src, dst, org, rot, tint)`, `.mipmaps()`, `.filter(mode)`, `.wrap(mode)`, `.toImage()`, `.width()`, `.height()`, `.valid()`, `.unload()`\n- `RenderTexture`: `rl.loadRenderTexture(w, h)`\n  - Methods: `.begin()`, `.endMode()`, `.draw(x = 0, y = 0, tint = WHITE)`, `.drawRect(src, pos, tint)`, `.width()`, `.height()`, `.valid()`, `.unload()`\n\n---\n\n## 3D Shapes, Models & Meshes (`models`)\n\n- `rl.cube(pos, w, h, l, c = WHITE)` or `rl.cube(pos, sizeVec3, c = WHITE)` / `rl.cubeWires(...)`\n- `rl.sphere(pos, r = 1, c = WHITE, rings = 0, slices = 0)` / `rl.sphereWires(...)`\n- `rl.cylinder(pos, rTop, rBot, h, slices = 16, c = WHITE)` / `rl.capsule(...)` / `rl.plane(center, size2D, c)`\n- `rl.line3D(a, b, c)` / `rl.point3D(p, c)` / `rl.circle3D(...)` / `rl.triangle3D(...)` / `rl.ray3D(ray, c)` / `rl.grid(slices = 10, spacing = 1)`\n- Meshes: `rl.genMeshPoly`, `rl.genMeshPlane`, `rl.genMeshCube`, `rl.genMeshSphere`, `rl.genMeshHemiSphere`, `rl.genMeshCylinder`, `rl.genMeshCone`, `rl.genMeshTorus`, `rl.genMeshKnot`, `rl.genMeshHeightmap`, `rl.genMeshCubicmap` -> `Mesh` (`.toModel()`, `.draw(mat, transform)`, `.bbox()`, `.upload()`, `.export()`, `.unload()`)\n- Models & Materials: `rl.loadModel(path)`, `rl.loadModelFromMesh(mesh)`, `rl.loadMaterialDefault()`, `rl.loadAnimations(path)`\n- 3D Collisions & Raycasts: `rl.hitSpheres`, `rl.hitBoxes`, `rl.hitBoxSphere`, `rl.raySphere`, `rl.rayBox`, `rl.rayMesh`, `rl.rayTriangle`, `rl.rayQuad`\n\n---\n\n## Audio (`audio`)\n\n- `rl.openAudio()` / `rl.closeAudio()` / `rl.audioReady()` / `rl.setVolume(v)` / `rl.volume()`\n- `rl.loadWave(path)` -> `Wave` (`.copy()`, `.crop()`, `.format()`, `.info()`, `.toSound()`, `.export()`, `.unload()`)\n- `rl.loadSound(path)` / `rl.loadSoundFromWave(wave)` -> `Sound` (`.play()`, `.stop()`, `.pause()`, `.resume()`, `.playing()`, `.setVolume()`, `.setPitch()`, `.setPan()`, `.alias()`, `.unload()`)\n- `rl.loadMusic(path)` -> `Music` (`.play()`, `.update()`, `.stop()`, `.pause()`, `.resume()`, `.seek(sec)`, `.playing()`, `.setLoop(bool)`, `.length()`, `.played()`, `.unload()`)\n- `rl.loadAudioStream(sampleRate = 44100, sampleSize = 16, channels = 1)` -> `AudioStream`\n\n---\n\n## Colors & Math (`colors`, `math`)\n\n- **Palette Constants:** `LIGHTGRAY`, `GRAY`, `DARKGRAY`, `YELLOW`, `GOLD`, `ORANGE`, `PINK`, `RED`, `MAROON`, `GREEN`, `LIME`, `DARKGREEN`, `SKYBLUE`, `BLUE`, `DARKBLUE`, `PURPLE`, `VIOLET`, `DARKPURPLE`, `BEIGE`, `BROWN`, `DARKBROWN`, `WHITE`, `BLACK`, `BLANK`, `MAGENTA`, `RAYWHITE`\n- **Fast Helpers:** `rl.rgba(r, g, b, a = 255)`, `rl.rgb(r, g, b)`, `rl.fade(color, alpha)`, `rl.colorLerp(c1, c2, t)`, `rl.colorToHSV(c)`, `rl.colorFromHSV(h, s, v)`, `rl.colorsEqual(c1, c2)`\n- **Math Types & Factories:** `rl.vec2(x, y)`, `rl.vec3(x, y, z)`, `rl.vec4(x, y, z, w)`, `rl.box(x, y, w, h)` (`Rect`), `rl.ray(origin, dir)`, `rl.bbox(min, max)`, `rl.cam2D(target, offset, rot, zoom)`, `rl.cam3D(pos, target, up, fovy, proj)`, `rl.npatch(src, l, t, r, b, layout)`\n\n---\n\n## Running Examples & Tests\n\nRun any bundled example directly once `raylib` is installed in `zera_packages/`:\n\n```bash\nzera zera_packages/raylib/examples/raylib_demo.zera\nzera zera_packages/raylib/examples/raylib_games/snake/snake.zera\nzera zera_packages/raylib/examples/raylib_games/arkanoid/arkanoid.zera\nzera zera_packages/raylib/examples/raylib_games/tetris/tetris.zera\nzera zera_packages/raylib/examples/raylib_games/floppy/floppy.zera\nzera zera_packages/raylib/examples/raylib_games/minesweeper/minesweeper.zera\nzera zera_packages/raylib/examples/raylib_games/game_of_life/game_of_life.zera\n```\n\nRun the automated test suite (with hidden window flags):\n\n```bash\nzera test_raylib.zera\n```\n"
+    },
+    {
+      "dir": "webview",
+      "name": "webview",
+      "version": "1.0.0",
+      "type": "native",
+      "description": "Cross-platform desktop WebView package for Zera with WebView2/WebKit, first-class async/await Future integration, bidirectional JS bridge, dialogs, menus, and system tray.",
+      "author": {
+        "name": "Harizi Riyadh",
+        "email": "hariziriyadh@gmail.com"
+      },
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/zera-language/packages.git",
+        "directory": "webview",
+        "webUrl": "https://github.com/zera-language/packages/tree/main/webview",
+        "manifestUrl": "https://github.com/zera-language/packages/blob/main/webview/zpm.json"
+      },
+      "homepage": "https://zera-language.github.io",
+      "documentation": "https://zera-language.github.io/packages/webview",
+      "zera": {
+        "version": ">=1.0.0"
+      },
+      "build": {
+        "command": "make",
+        "clean": "make clean",
+        "output": {
+          "windows": "_webview.dll",
+          "linux": "_webview.so",
+          "macos": "_webview.dylib"
+        }
+      },
+      "dependencies": {},
+      "modules": [
+        "init.zera",
+        "lib/errors.zera",
+        "lib/os_ui.zera",
+        "lib/surface.zera",
+        "lib/utils.zera",
+        "lib/window.zera",
+        "tests/test_curl_webview_e2e.zera",
+        "tests/test_e2e.zera",
+        "tests/test_unit.zera"
+      ],
+      "examples": [
+        "examples/01_quick_notes.zera",
+        "examples/02_system_monitor_tray.zera",
+        "examples/03_http_studio.zera",
+        "examples/04_drop_asset_viewer.zera"
+      ],
+      "tests": [
+        "tests/test_curl_webview_e2e.zera",
+        "tests/test_e2e.zera",
+        "tests/test_unit.zera"
+      ],
+      "readme": "# Zera `webview` Package\r\n\r\nCross-platform desktop WebView framework for Zera featuring native Windows WebView2 (and WebKitGTK / Cocoa WebKit), deep `async` / `await` Event Loop integration, bidirectional JavaScript IPC, request interception, native OS dialogs, declarative menus, and system tray support.\r\n\r\n## Architecture\r\n\r\n- `init.zera` — Public API barrel (`DEFAULT_*`, `WebViewError`, `WindowClosedError`, `SecurityError`, `WebSurface`, `Window`, `Menu`, `Tray`, `buildMenu`, `open`, `windows`, `get`, OS dialogs & notifications).\r\n- `lib/errors.zera` — Dimension/zoom constants & exception hierarchy (`WebViewError`, `WindowClosedError`, `SecurityError`).\r\n- `lib/utils.zera` — Runtime JSON helpers, `mergeMaps`, `copyAllowedKeys`, validated file/dir checks (`fs`/`dir`/`path`), and arg application.\r\n- `lib/surface.zera` — `WebSurface` base class managing WebView2 navigation, `serveFolder`, `injectCss`, settings, screenshots, PDF export, cookies, safe IPC (`bind`/`expose`/`call`/`callAsync`/`emit`/`on`), and security policies (`trustedOrigins`, `allowedUrls`, `blockExternal`, `safeErrors`).\r\n- `lib/window.zera` — `Window of WebSurface` desktop chrome, lifecycle (`ready`, `show`, `hide`, `close`, `runAsync`), geometry, appearance, live `watchFolder`, window-owned `alert`/`confirm`, and active window registry.\r\n- `lib/os_ui.zera` — `Menu`, `buildMenu(items)`, `Tray`, OS file/folder/color/message dialogs, `notify`, `requestSingleInstance`, and `focusWindow`.\r\n- `src/wv_security.h`, `src/wv_window.cpp`, `src/wv_os_ui.cpp`, `src/wv_runtime.cpp`, `src/_webview.cpp` — Native C++14 WebView2 / Win32 / GTK / Cocoa layer.\r\n\r\n## Quick Start\r\n\r\n```zera\r\nimport webview\r\nimport asyncio\r\n\r\nasync fn main():\r\n    let win = new webview.Window({\r\n        \"title\": \"My Zera App\",\r\n        \"width\": 860,\r\n        \"height\": 580,\r\n        \"darkMode\": True,\r\n        \"html\": \"<h1>Hello from Zera</h1>\"\r\n    })\r\n    await win.runAsync()\r\nend\r\n\r\nasyncio.run(main())\r\n```\r\n\r\n## Examples & Testing\r\n\r\n- Examples: `examples/01_quick_notes.zera`, `examples/02_system_monitor_tray.zera`, `examples/03_http_studio.zera`, `examples/04_drop_asset_viewer.zera`\r\n- Run full C++ native + Zera unit + WebView2 E2E + `curl` integration suite:\r\n  ```powershell\r\n  make test-native\r\n  powershell -ExecutionPolicy Bypass -File tests\\run_tests.ps1\r\n  ```\r\n"
     }
   ]
 }

@@ -34,7 +34,7 @@ export const en: Translations = {
   },
   docs: {
     onThisPage: 'On this page',
-    sourceTrace: 'Source Reference',
+    sourceTrace: 'Documentation reference',
     versionLabel: 'Version',
     categories: {
       intro: 'Introduction',
@@ -67,7 +67,7 @@ export const en: Translations = {
   },
   footer: {
     author: 'Designed and developed by Harizi Riyadh (Algeria) — hariziriyadh@gmail.com',
-    licenseNote: 'Source-driven portal synchronized directly with the Zera C99 repository.',
+    licenseNote: 'User-focused documentation for learning and using Zera.',
     resources: 'Documentation',
     reference: 'API & Runtime',
     community: 'Project',

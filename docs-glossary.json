@@ -1,0 +1,24 @@
+{
+  "purpose": "Internal bilingual terminology glossary. Do not publish as a public page.",
+  "terms": [
+    { "english": "Compiler", "arabic": "المترجم", "keepEnglish": true, "definition": "A tool that translates source code into an executable representation." },
+    { "english": "Runtime", "arabic": "بيئة التشغيل", "keepEnglish": true, "definition": "The environment and services available while a program runs." },
+    { "english": "Virtual Machine", "arabic": "الآلة الافتراضية", "keepEnglish": true, "definition": "The execution environment used to run program instructions." },
+    { "english": "Token", "arabic": "رمز لغوي", "keepEnglish": true, "definition": "A meaningful unit recognized in source text." },
+    { "english": "Parser", "arabic": "محلل بناء الجملة", "keepEnglish": true, "definition": "A component that checks the grammatical structure of code." },
+    { "english": "String", "arabic": "نص", "keepEnglish": true, "definition": "A sequence of text characters represented as a Zera value." },
+    { "english": "Array", "arabic": "قائمة Array", "keepEnglish": true, "definition": "An ordered, mutable collection of values." },
+    { "english": "Map", "arabic": "قاموس Map", "keepEnglish": true, "definition": "A collection that associates keys with values." },
+    { "english": "Range", "arabic": "نطاق Range", "keepEnglish": true, "definition": "An arithmetic sequence defined by boundaries and an optional step." },
+    { "english": "Closure", "arabic": "Closure", "keepEnglish": true, "definition": "A function that retains access to values from its surrounding scope." },
+    { "english": "Exception Handling", "arabic": "معالجة الاستثناءات", "keepEnglish": true, "definition": "The use of try, catch, finally, and throw to manage exceptional situations." },
+    { "english": "Asynchronous Programming", "arabic": "البرمجة غير المتزامنة", "keepEnglish": true, "definition": "Writing work that can wait without blocking other scheduled work." },
+    { "english": "Event Loop", "arabic": "Event Loop", "keepEnglish": true, "definition": "The scheduler that coordinates asynchronous tasks and timers." },
+    { "english": "Module", "arabic": "وحدة Module", "keepEnglish": true, "definition": "A named scope that groups reusable program code." },
+    { "english": "Built-in Function", "arabic": "دالة مدمجة", "keepEnglish": true, "definition": "A function available directly from the language environment." },
+    { "english": "Method", "arabic": "طريقة Method", "keepEnglish": true, "definition": "A function associated with a value, class, or instance." },
+    { "english": "Scope", "arabic": "نطاق Scope", "keepEnglish": true, "definition": "The region of a program where a name can be accessed." },
+    { "english": "Identifier", "arabic": "معرّف", "keepEnglish": true, "definition": "A name used for a variable, function, class, module, or API item." },
+    { "english": "Playground", "arabic": "Playground", "keepEnglish": true, "definition": "The browser-based environment for trying Zera programs." }
+  ]
+}

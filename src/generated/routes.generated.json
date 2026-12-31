@@ -69,5 +69,7 @@
   "/playground",
   "/packages",
   "/packages/all",
-  "/packages/raylib"
+  "/packages/curl",
+  "/packages/raylib",
+  "/packages/webview"
 ]

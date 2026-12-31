@@ -317,14 +317,6 @@
         "expectedOutput": "ImportError"
       }
     },
-    "CancelledError": {
-      "parent": "Exception",
-      "description": "Raised inside a suspended async Task when task.cancel() or asyncio.withTimeout() cancels it.",
-      "example": {
-        "code": "import asyncio\nasync fn main():\n    async fn sleeper(): await asyncio.sleep(500) end\n    let t = sleeper()\n    asyncio.timeOut(fn() => t.cancel(\"stop\"), 1)\n    try:\n        await t\n    catch e of CancelledError:\n        print(e.type, e.message)\n    end\nend\nasyncio.run(main())",
-        "expectedOutput": "CancelledError stop"
-      }
-    },
     "TimeoutError": {
       "parent": "RuntimeError",
       "description": "Subclass of RuntimeError raised by asyncio.withTimeout() when a Task does not finish within the specified millisecond limit.",

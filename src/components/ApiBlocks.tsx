@@ -1,4 +1,3 @@
-import { ExternalLink } from 'lucide-react';
 import {
   apiMeta,
   docBuiltins,
@@ -10,41 +9,24 @@ import {
   extractedInternals,
   extractedKeywords,
   extractedMethods,
-  githubSourceUrl,
-  type SourceRef,
 } from '../lib/apiData';
 import { ZeraCodeBlock } from './ZeraCodeBlock';
 import { useAppContext } from '../i18n/I18nContext';
-
-function SourceLink({ source, label }: { source: SourceRef; label?: string }) {
-  return (
-    <a
-      href={githubSourceUrl(source)}
-      target="_blank"
-      rel="noreferrer"
-      className="source-badge"
-    >
-      <span>{label || `${source.file}:${source.line}`}</span>
-      <ExternalLink size={11} />
-    </a>
-  );
-}
+import { builtinAr, categoryAr, exceptionAr, keywordAr, methodAr, parameterAr } from '../i18n/coreApiAr';
 
 export function ApiBlocks({ component }: { component: string }) {
-  const { t } = useAppContext();
-
+  const { locale } = useAppContext();
+  const isAr = locale === 'ar';
+  const labels = isAr
+    ? { keyword: 'الكلمة المحجوزة', token: 'Token', category: 'الفئة', syntax: 'الصياغة', description: 'الوصف', level: 'المستوى', grammar: 'مستوى القواعد', forms: 'المعاملات / الصيغ', cFunction: 'دالة C', signature: 'التوقيع', global: 'الدوال العامة', builtins: 'الدوال المدمجة', exceptions: 'أصناف الاستثناءات', methods: 'الطرائق', parameters: 'المعاملات', returns: 'القيمة المعادة', errors: 'الأخطاء', noDescription: 'لا يوجد وصف متاح.' }
+    : { keyword: 'Keyword', token: 'Token', category: 'Category', syntax: 'Syntax', description: 'Description', level: 'Level', grammar: 'Grammar level', forms: 'Operators / Forms', cFunction: 'C Function', signature: 'Signature', global: 'Global Functions', builtins: 'built-in functions', exceptions: 'Exception Classes', methods: 'Native Methods', parameters: 'Parameters', returns: 'Returns', errors: 'Errors', noDescription: 'No description available.' };
   if (component === 'keywords') {
     return (
       <div className="data-table-wrap">
         <table className="data-table">
           <thead>
             <tr>
-              <th>Keyword</th>
-              <th>Token</th>
-              <th>Category</th>
-              <th>Syntax</th>
-              <th>Description</th>
-              <th>{t.docs.sourceTrace}</th>
+              <th>{labels.keyword}</th><th>{labels.token}</th><th>{labels.category}</th><th>{labels.syntax}</th><th>{labels.description}</th>
             </tr>
           </thead>
           <tbody>
@@ -54,10 +36,9 @@ export function ApiBlocks({ component }: { component: string }) {
                 <tr key={kw.keyword} id={`kw-${kw.keyword}`}>
                   <td><code className="inline-code">{kw.keyword}</code></td>
                   <td><code className="inline-code">{kw.token}</code></td>
-                  <td>{doc?.category || '—'}</td>
+                  <td>{isAr ? (categoryAr[doc?.category || ''] || doc?.category || '—') : (doc?.category || '—')}</td>
                   <td><code className="inline-code">{doc?.syntax || kw.keyword}</code></td>
-                  <td>{doc?.description || 'Incomplete documentation.'}</td>
-                  <td><SourceLink source={kw.source} /></td>
+                  <td>{isAr ? (keywordAr[kw.keyword] || doc?.description || 'لا يوجد وصف متاح.') : (doc?.description || 'Incomplete documentation.')}</td>
                 </tr>
               );
             })}
@@ -73,9 +54,7 @@ export function ApiBlocks({ component }: { component: string }) {
         <table className="data-table">
           <thead>
             <tr>
-              <th>Level</th>
-              <th>Identifier (zera_parser.c)</th>
-              <th>Operators / Forms</th>
+              <th>{labels.level}</th><th>{labels.grammar}</th><th>{labels.forms}</th>
             </tr>
           </thead>
           <tbody>
@@ -119,9 +98,7 @@ export function ApiBlocks({ component }: { component: string }) {
         <table className="data-table">
           <thead>
             <tr>
-              <th>C Function</th>
-              <th>Signature (include/zera.h)</th>
-              <th>Source</th>
+              <th>{labels.cFunction}</th><th>{labels.signature}</th>
             </tr>
           </thead>
           <tbody>
@@ -129,7 +106,6 @@ export function ApiBlocks({ component }: { component: string }) {
               <tr key={fn.name}>
                 <td><code className="inline-code">{fn.name}</code></td>
                 <td><code style={{ fontSize: '12px' }}>{fn.signature}</code></td>
-                <td><SourceLink source={fn.source} /></td>
               </tr>
             ))}
           </tbody>
@@ -142,15 +118,15 @@ export function ApiBlocks({ component }: { component: string }) {
     return (
       <div className="card-grid-3">
         <div className="card">
-          <h3>Global Functions</h3>
-          <p>{extractedBuiltins.length} built-in functions in <code className="inline-code">src/vm/zera_builtins.c</code></p>
+          <h3>{labels.global}</h3>
+          <p>{extractedBuiltins.length} {labels.builtins}.</p>
         </div>
         <div className="card">
-          <h3>Exception Classes</h3>
+          <h3>{labels.exceptions}</h3>
           <p>{extractedExceptions.length} exception types inheriting from <code className="inline-code">Exception</code></p>
         </div>
         <div className="card">
-          <h3>Native Methods</h3>
+          <h3>{labels.methods}</h3>
           <p>
             Array ({extractedMethods.Array.length}), Map ({extractedMethods.Map.length}), String ({extractedMethods.String.length}), Range ({extractedMethods.Range.length})
           </p>
@@ -168,28 +144,24 @@ export function ApiBlocks({ component }: { component: string }) {
             <div key={b.name} id={`builtin-${b.name}`} className="api-entry">
               <div className="api-entry-head">
                 <span className="api-sig">{doc?.signature || `${b.name}(...)`}</span>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  <SourceLink source={b.implSource} label={`impl: ${b.cImpl}`} />
-                  <SourceLink source={b.source} label={`reg: L${b.source.line}`} />
-                </div>
               </div>
-              <p style={{ margin: '0 0 10px' }}>{doc?.description || 'No description available.'}</p>
+              <p style={{ margin: '0 0 10px' }}>{isAr ? (builtinAr[b.name] || `تشرح هذه الصفحة سلوك الدالة ${b.name} في برنامج Zera.`) : (doc?.description || labels.noDescription)}</p>
               {doc?.params && doc.params.length > 0 && (
                 <p style={{ margin: '0 0 8px', fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-                  <strong>Parameters:</strong>{' '}
+                  <strong>{labels.parameters}:</strong>{' '}
                   {doc.params.map((p: any, idx: number) => (
                     <span key={p.name}>
                       {idx > 0 ? '; ' : ''}
-                      <code className="inline-code">{p.rest ? `...${p.name}` : p.name}: {p.type}</code> — {p.description}
+                      <code className="inline-code">{p.rest ? `...${p.name}` : p.name}: {p.type}</code> — {isAr ? parameterAr(p.name, p.type) : p.description}
                     </span>
                   ))}
                 </p>
               )}
               <p style={{ margin: '0 0 8px', fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-                <strong>Returns:</strong> <code className="inline-code">{doc?.returnType || 'Any'}</code>
+                <strong>{labels.returns}:</strong> <code className="inline-code">{doc?.returnType || 'Any'}</code>
                 {doc?.errors && doc.errors.length > 0 && (
                   <>
-                    {' · '}<strong>Errors:</strong> {doc.errors.join(' ')}
+                    {' · '}<strong>{labels.errors}:</strong> {doc.errors.join(' ')}
                   </>
                 )}
               </p>
@@ -218,9 +190,8 @@ export function ApiBlocks({ component }: { component: string }) {
                 <span className="api-sig">
                   class {exc.name}{exc.parent ? ` of ${exc.parent}` : ''}
                 </span>
-                <SourceLink source={exc.source} />
               </div>
-              <p style={{ margin: '0 0 10px' }}>{doc?.description}</p>
+              <p style={{ margin: '0 0 10px' }}>{isAr ? (exceptionAr[exc.name] || `يمثل ${exc.name} نوعاً من الأخطاء يمكن التقاطه داخل catch.`) : doc?.description}</p>
               {doc?.example?.code && (
                 <ZeraCodeBlock
                   code={doc.example.code}
@@ -247,13 +218,12 @@ export function ApiBlocks({ component }: { component: string }) {
             <div key={m.name} id={`method-${typeName}-${m.name}`} className="api-entry">
               <div className="api-entry-head">
                 <span className="api-sig">{doc?.signature || `${typeName}.${m.name}(...)`}</span>
-                <SourceLink source={m.implSource} label={`${m.cImpl} (L${m.implSource.line})`} />
               </div>
-              <p style={{ margin: '0 0 8px' }}>{doc?.description}</p>
+              <p style={{ margin: '0 0 8px' }}>{isAr ? methodAr(typeName, m.name) : doc?.description}</p>
               <p style={{ margin: '0 0 8px', fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-                <strong>Returns:</strong> <code className="inline-code">{doc?.returnType || 'Any'}</code>
+                <strong>{labels.returns}:</strong> <code className="inline-code">{doc?.returnType || 'Any'}</code>
                 {doc?.errors && doc.errors.length > 0 && (
-                  <> · <strong>Errors:</strong> {doc.errors.join(' ')}</>
+                  <> · <strong>{labels.errors}:</strong> {doc.errors.join(' ')}</>
                 )}
               </p>
               {doc?.example?.code && (

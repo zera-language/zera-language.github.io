@@ -4,21 +4,20 @@
 
 - Full Markdown documentation: [llms-full.txt](https://zera-language.github.io/llms-full.txt)
 - Interactive WebAssembly Playground: https://zera-language.github.io/playground
-- Official Repository: https://github.com/zera-language/zera
 - Packages Registry (zpm): https://zera-language.github.io/packages
 
 ## Language Documentation
-- [What is Zera?](https://zera-language.github.io/docs/intro/what-is-zera): Overview of the Zera programming language, its C99 VM implementation, and primary use cases.
+- [What is Zera?](https://zera-language.github.io/docs/intro/what-is-zera): A practical overview of Zera and the kinds of programs you can build with it.
 - [Design Philosophy](https://zera-language.github.io/docs/intro/design-philosophy): Core engineering principles guiding Zera syntax, runtime safety, and C99 portability.
 - [Language Goals](https://zera-language.github.io/docs/intro/language-goals): What Zera targets as a general-purpose scripting and embedded runtime.
-- [Architecture Overview](https://zera-language.github.io/docs/intro/architecture): End-to-end compilation and execution pipeline from UTF-8 source to bytecode VM.
+- [How Zera Runs a Program](https://zera-language.github.io/docs/intro/architecture): The user-visible path from a .zera file to program output and errors.
 - [Installation & Building](https://zera-language.github.io/docs/intro/installation): Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAssembly.
 - [First Program](https://zera-language.github.io/docs/intro/first-program): Writing and running your first Zera script with functions, loops, and string interpolation.
 - [Running Programs & CLI](https://zera-language.github.io/docs/intro/running-programs): Command-line flags, exit codes, syntax checking, JSON diagnostics, inline evaluation, and REPL mode.
 - [Editor Extensions (VS Code & Antigravity)](https://zera-language.github.io/docs/intro/editors): Official editor integration for .zera files with syntax highlighting, snippets, runner, and live parser diagnostics.
 - [Project Structure](https://zera-language.github.io/docs/intro/project-structure): Directory layout of the Zera repository and each subsystem.
-- [Complete Grammar](https://zera-language.github.io/docs/intro/grammar): Formal EBNF summary derived directly from zera_parser.c.
-- [Keywords & Reserved Identifiers](https://zera-language.github.io/docs/intro/keywords): All 40 reserved keywords scanned in src/compiler/zera_scanner.c.
+- [Complete Grammar](https://zera-language.github.io/docs/intro/grammar): Formal EBNF summary derived directly from the language implementation.
+- [Keywords & Reserved Identifiers](https://zera-language.github.io/docs/intro/keywords): All 40 reserved keywords scanned in language implementation details
 - [Operators, Precedence & Associativity](https://zera-language.github.io/docs/intro/operators-precedence): Pratt parser binding levels from assignment to primary expressions.
 - [Variables](https://zera-language.github.io/docs/guide/variables): Declaring mutable variables, multiple declarations, and parallel assignment/swaps.
 - [Constants](https://zera-language.github.io/docs/guide/constants): Immutable const bindings enforced at compile time and runtime.
@@ -45,7 +44,7 @@
 - [Async / Await & Event Loop](https://zera-language.github.io/docs/guide/async-event-loop): Cooperative fiber tasks, Event Loop scheduling, timers, futures, cancellation, and error hooks.
 - [Error Handling](https://zera-language.github.io/docs/guide/error-handling): try / catch / finally, typed catch filters, custom exceptions, and exception location metadata.
 - [Scope & Lifetime](https://zera-language.github.io/docs/guide/scope-and-lifetime): Lexical block scoping, module vs global fallback, and GC object lifetime.
-- [Types & Value Representation](https://zera-language.github.io/docs/reference/types): 64-bit NaN-boxing layout, fallback struct mode, and heap object tags.
+- [Types & Values](https://zera-language.github.io/docs/reference/types): The values you can create, combine, compare, and pass to functions in Zera.
 - [Syntax Rules](https://zera-language.github.io/docs/reference/syntax-rules): Lexical rules, comment nesting, semicolons, and same-line postfix constraints.
 - [Runtime Semantics](https://zera-language.github.io/docs/reference/runtime-semantics): Equality rules, hashing, integer overflow promotion, and exception diagnostics.
 - [Builtins & Methods Overview](https://zera-language.github.io/docs/builtins/overview): Summary of global built-in functions, exception classes, and native collection/string methods.
@@ -61,7 +60,7 @@
 - [4. Host Builtins, C Modules, GC & Errors](https://zera-language.github.io/docs/embedding/modules-gc-and-errors): Chapter 4 — Add global builtins and C modules from host applications, protect values from GC, wrap C pointers in Handles, and raise typed exceptions.
 - [5. Dynamic Libraries (.dll / .so / .dylib)](https://zera-language.github.io/docs/embedding/dynamic-libraries): Chapter 5 — Build standalone dynamic libraries in C, C++, or Zig, and import and call them directly from Zera scripts without zpm.
 - [6. Creating & Publishing Packages (zpm)](https://zera-language.github.io/docs/embedding/native-plugins-and-packages): Chapter 6 — Create Pure Zera or Native C/C++ packages with zpm, structure init.zera wrappers and zpm.json manifests, and publish to the official registry.
-- [7. Complete C API Reference](https://zera-language.github.io/docs/embedding/c-api-reference): Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by include/zera.h.
+- [7. Complete C API Reference](https://zera-language.github.io/docs/embedding/c-api-reference): Chapter 7 — Source-synchronized signature table for every ZERA_API function exported by the public embedding header.
 
 ## Standard Library Modules
 - [import assert](https://zera-language.github.io/stdlib/assert): Descriptive assertion helpers and the AssertionError exception class.

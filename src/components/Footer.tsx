@@ -47,11 +47,6 @@ export function Footer() {
             <ul className="footer-links">
               <li><Link to="/playground">{t.nav.playground}</Link></li>
               <li>
-                <a href={apiMeta.repoUrl} target="_blank" rel="noreferrer">
-                  {isAr ? 'مستودع اللغة (GitHub)' : 'Zera Language (GitHub)'}
-                </a>
-              </li>
-              <li>
                 <a href="https://github.com/zera-language/packages" target="_blank" rel="noreferrer">
                   {isAr ? 'مستودع الحزم' : 'Official Packages'}
                 </a>

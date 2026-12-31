@@ -4,17 +4,17 @@ export const referencePages: DocPage[] = [
   {
     slug: 'reference/types',
     category: 'reference',
-    title: 'Types & Value Representation',
-    summary: '64-bit NaN-boxing layout, fallback struct mode, and heap object tags.',
+    title: 'Types & Values',
+    summary: 'The values you can create, combine, compare, and pass to functions in Zera.',
     sources: [{ file: 'include/zera.h', line: 44 }],
     sections: [
       {
-        id: 'nan-boxing',
-        title: 'NaN-Boxing Layout (ZERA_NAN_BOXING)',
+        id: 'value-kinds',
+        title: 'Value kinds',
         blocks: [
           {
             type: 'p',
-            text: 'By default include/zera.h enables ZERA_NAN_BOXING so every zeraValue fits in 64 bits (uint64_t): IEEE-754 doubles occupy non-quiet-NaN encodings, 48-bit small integers set (QNAN | TAG_INT_BIT), Null/False/True use low tags 1/2/3, and heap zeraObj* pointers set (SIGN_BIT | QNAN). When compiled without ZERA_NAN_BOXING, a tagged union struct is used.',
+            text: 'Zera programs work with numbers, strings, booleans, Null, arrays, maps, ranges, functions, classes, modules, and asynchronous tasks. Use the type and collection guides to learn how each value behaves, which operations it supports, and what errors to expect.',
           },
         ],
       },

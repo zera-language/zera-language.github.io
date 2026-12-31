@@ -28,7 +28,3 @@ export const docExceptions = builtinsDoc.exceptions as Record<string, any>;
 export const docMethods = methodsDoc as Record<string, Record<string, any>>;
 export const docStdlib = stdlibDoc as Record<string, any>;
 export const showcaseExamples = showcaseData.items;
-
-export function githubSourceUrl(ref: SourceRef): string {
-  return `${generated.meta.blobBase}/${ref.file}#L${ref.line}`;
-}

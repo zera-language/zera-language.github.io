@@ -34,7 +34,7 @@ export const ar: Translations = {
   },
   docs: {
     onThisPage: 'في هذه الصفحة',
-    sourceTrace: 'مرجع الشيفرة المصدرية',
+    sourceTrace: 'مرجع التوثيق',
     versionLabel: 'الإصدار',
     categories: {
       intro: 'مقدمة',
@@ -67,7 +67,7 @@ export const ar: Translations = {
   },
   footer: {
     author: 'تصميم وتطوير حريزي رياض (الجزائر) — hariziriyadh@gmail.com',
-    licenseNote: 'بوابة توثيق متزامنة مباشرة مع الشيفرة المصدرية للغة Zera.',
+    licenseNote: 'توثيق عملي يركز على تعلم Zera واستخدامها.',
     resources: 'التوثيق',
     reference: 'المرجع وواجهة البرمجة',
     community: 'المشروع',

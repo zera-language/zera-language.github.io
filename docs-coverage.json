@@ -1,0 +1,3594 @@
+{
+  "generatedAt": "2026-12-31T19:20:13.582Z",
+  "languageVersion": "1.0.0",
+  "purpose": "Internal documentation project-management artifact. Do not publish.",
+  "summary": {
+    "total": 358,
+    "englishComplete": 358,
+    "arabicComplete": 238,
+    "technicallyVerified": 358,
+    "examplesVerified": 300
+  },
+  "entries": [
+    {
+      "identifier": "and",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-and",
+      "notes": ""
+    },
+    {
+      "identifier": "as",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-as",
+      "notes": ""
+    },
+    {
+      "identifier": "async",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-async",
+      "notes": ""
+    },
+    {
+      "identifier": "await",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-await",
+      "notes": ""
+    },
+    {
+      "identifier": "break",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-break",
+      "notes": ""
+    },
+    {
+      "identifier": "case",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-case",
+      "notes": ""
+    },
+    {
+      "identifier": "catch",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-catch",
+      "notes": ""
+    },
+    {
+      "identifier": "class",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-class",
+      "notes": ""
+    },
+    {
+      "identifier": "const",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-const",
+      "notes": ""
+    },
+    {
+      "identifier": "continue",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-continue",
+      "notes": ""
+    },
+    {
+      "identifier": "default",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-default",
+      "notes": ""
+    },
+    {
+      "identifier": "do",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-do",
+      "notes": ""
+    },
+    {
+      "identifier": "elif",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-elif",
+      "notes": ""
+    },
+    {
+      "identifier": "else",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-else",
+      "notes": ""
+    },
+    {
+      "identifier": "end",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-end",
+      "notes": ""
+    },
+    {
+      "identifier": "False",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-False",
+      "notes": ""
+    },
+    {
+      "identifier": "finally",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-finally",
+      "notes": ""
+    },
+    {
+      "identifier": "fn",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-fn",
+      "notes": ""
+    },
+    {
+      "identifier": "for",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-for",
+      "notes": ""
+    },
+    {
+      "identifier": "from",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-from",
+      "notes": ""
+    },
+    {
+      "identifier": "if",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-if",
+      "notes": ""
+    },
+    {
+      "identifier": "import",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-import",
+      "notes": ""
+    },
+    {
+      "identifier": "in",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-in",
+      "notes": ""
+    },
+    {
+      "identifier": "instanceof",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-instanceof",
+      "notes": ""
+    },
+    {
+      "identifier": "let",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-let",
+      "notes": ""
+    },
+    {
+      "identifier": "match",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-match",
+      "notes": ""
+    },
+    {
+      "identifier": "new",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-new",
+      "notes": ""
+    },
+    {
+      "identifier": "Null",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-Null",
+      "notes": ""
+    },
+    {
+      "identifier": "of",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-of",
+      "notes": ""
+    },
+    {
+      "identifier": "or",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-or",
+      "notes": ""
+    },
+    {
+      "identifier": "private",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-private",
+      "notes": ""
+    },
+    {
+      "identifier": "protected",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-protected",
+      "notes": ""
+    },
+    {
+      "identifier": "public",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-public",
+      "notes": ""
+    },
+    {
+      "identifier": "return",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-return",
+      "notes": ""
+    },
+    {
+      "identifier": "self",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-self",
+      "notes": ""
+    },
+    {
+      "identifier": "super",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-super",
+      "notes": ""
+    },
+    {
+      "identifier": "throw",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-throw",
+      "notes": ""
+    },
+    {
+      "identifier": "True",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-True",
+      "notes": ""
+    },
+    {
+      "identifier": "try",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-try",
+      "notes": ""
+    },
+    {
+      "identifier": "while",
+      "kind": "keyword",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/docs/intro/keywords#kw-while",
+      "notes": ""
+    },
+    {
+      "identifier": "print",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-print",
+      "notes": ""
+    },
+    {
+      "identifier": "type",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-type",
+      "notes": ""
+    },
+    {
+      "identifier": "len",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-len",
+      "notes": ""
+    },
+    {
+      "identifier": "str",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-str",
+      "notes": ""
+    },
+    {
+      "identifier": "int",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-int",
+      "notes": ""
+    },
+    {
+      "identifier": "float",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-float",
+      "notes": ""
+    },
+    {
+      "identifier": "bool",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-bool",
+      "notes": ""
+    },
+    {
+      "identifier": "ord",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-ord",
+      "notes": ""
+    },
+    {
+      "identifier": "chr",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-chr",
+      "notes": ""
+    },
+    {
+      "identifier": "isNull",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isNull",
+      "notes": ""
+    },
+    {
+      "identifier": "isBool",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isBool",
+      "notes": ""
+    },
+    {
+      "identifier": "isNumber",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isNumber",
+      "notes": ""
+    },
+    {
+      "identifier": "isInt",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isInt",
+      "notes": ""
+    },
+    {
+      "identifier": "isFloat",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isFloat",
+      "notes": ""
+    },
+    {
+      "identifier": "isString",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isString",
+      "notes": ""
+    },
+    {
+      "identifier": "isArray",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isArray",
+      "notes": ""
+    },
+    {
+      "identifier": "isMap",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isMap",
+      "notes": ""
+    },
+    {
+      "identifier": "isRange",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isRange",
+      "notes": ""
+    },
+    {
+      "identifier": "isFunction",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isFunction",
+      "notes": ""
+    },
+    {
+      "identifier": "isClass",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isClass",
+      "notes": ""
+    },
+    {
+      "identifier": "isHandle",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isHandle",
+      "notes": ""
+    },
+    {
+      "identifier": "isInstance",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isInstance",
+      "notes": ""
+    },
+    {
+      "identifier": "isObject",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isObject",
+      "notes": ""
+    },
+    {
+      "identifier": "isModule",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isModule",
+      "notes": ""
+    },
+    {
+      "identifier": "isCallable",
+      "kind": "builtin",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/global-functions#builtin-isCallable",
+      "notes": ""
+    },
+    {
+      "identifier": "Exception",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-Exception",
+      "notes": ""
+    },
+    {
+      "identifier": "RuntimeError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-RuntimeError",
+      "notes": ""
+    },
+    {
+      "identifier": "TypeError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-TypeError",
+      "notes": ""
+    },
+    {
+      "identifier": "ValueError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-ValueError",
+      "notes": ""
+    },
+    {
+      "identifier": "ZeroDivisionError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-ZeroDivisionError",
+      "notes": ""
+    },
+    {
+      "identifier": "IndexError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-IndexError",
+      "notes": ""
+    },
+    {
+      "identifier": "KeyError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-KeyError",
+      "notes": ""
+    },
+    {
+      "identifier": "NameError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-NameError",
+      "notes": ""
+    },
+    {
+      "identifier": "AttributeError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-AttributeError",
+      "notes": ""
+    },
+    {
+      "identifier": "AccessError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-AccessError",
+      "notes": ""
+    },
+    {
+      "identifier": "ImportError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-ImportError",
+      "notes": ""
+    },
+    {
+      "identifier": "TimeoutError",
+      "kind": "exception",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/exceptions#exc-TimeoutError",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.len",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-len",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.append",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-append",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.pop",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-pop",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.insert",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-insert",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.remove",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-remove",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.reverse",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-reverse",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.reversed",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-reversed",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.index",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-index",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.extend",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-extend",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.sort",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-sort",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.sorted",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-sorted",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.copy",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-copy",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.clear",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-clear",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.contains",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-contains",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.count",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-count",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.concat",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-concat",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.slice",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-slice",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.join",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-join",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.flatten",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-flatten",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.unique",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-unique",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.sum",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-sum",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.max",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-max",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.min",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-min",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.all",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-all",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.any",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-any",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.filter",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-filter",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.map",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-map",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.reduce",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-reduce",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.find",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-find",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.every",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-every",
+      "notes": ""
+    },
+    {
+      "identifier": "Array.some",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/array-methods#method-Array-some",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.len",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-len",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.has",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-has",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.clear",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-clear",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.get",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-get",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.keys",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-keys",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.values",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-values",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.items",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-items",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.copy",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-copy",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.pop",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-pop",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.setDefault",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-setDefault",
+      "notes": ""
+    },
+    {
+      "identifier": "Map.update",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/map-methods#method-Map-update",
+      "notes": ""
+    },
+    {
+      "identifier": "String.len",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-len",
+      "notes": ""
+    },
+    {
+      "identifier": "String.capitalize",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-capitalize",
+      "notes": ""
+    },
+    {
+      "identifier": "String.center",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-center",
+      "notes": ""
+    },
+    {
+      "identifier": "String.charCodeAt",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-charCodeAt",
+      "notes": ""
+    },
+    {
+      "identifier": "String.contains",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-contains",
+      "notes": ""
+    },
+    {
+      "identifier": "String.count",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-count",
+      "notes": ""
+    },
+    {
+      "identifier": "String.endsWith",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-endsWith",
+      "notes": ""
+    },
+    {
+      "identifier": "String.index",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-index",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isAlpha",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isAlpha",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isAlnum",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isAlnum",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isDigit",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isDigit",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isLower",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isLower",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isSpace",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isSpace",
+      "notes": ""
+    },
+    {
+      "identifier": "String.isUpper",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-isUpper",
+      "notes": ""
+    },
+    {
+      "identifier": "String.lJust",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-lJust",
+      "notes": ""
+    },
+    {
+      "identifier": "String.lower",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-lower",
+      "notes": ""
+    },
+    {
+      "identifier": "String.toLowerCase",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-toLowerCase",
+      "notes": ""
+    },
+    {
+      "identifier": "String.toLower",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-toLower",
+      "notes": ""
+    },
+    {
+      "identifier": "String.lStrip",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-lStrip",
+      "notes": ""
+    },
+    {
+      "identifier": "String.trimStart",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-trimStart",
+      "notes": ""
+    },
+    {
+      "identifier": "String.trimLeft",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-trimLeft",
+      "notes": ""
+    },
+    {
+      "identifier": "String.repeat",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-repeat",
+      "notes": ""
+    },
+    {
+      "identifier": "String.replace",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-replace",
+      "notes": ""
+    },
+    {
+      "identifier": "String.rJust",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-rJust",
+      "notes": ""
+    },
+    {
+      "identifier": "String.rStrip",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-rStrip",
+      "notes": ""
+    },
+    {
+      "identifier": "String.trimEnd",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-trimEnd",
+      "notes": ""
+    },
+    {
+      "identifier": "String.trimRight",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-trimRight",
+      "notes": ""
+    },
+    {
+      "identifier": "String.slice",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-slice",
+      "notes": ""
+    },
+    {
+      "identifier": "String.split",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-split",
+      "notes": ""
+    },
+    {
+      "identifier": "String.startsWith",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-startsWith",
+      "notes": ""
+    },
+    {
+      "identifier": "String.strip",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-strip",
+      "notes": ""
+    },
+    {
+      "identifier": "String.trim",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-trim",
+      "notes": ""
+    },
+    {
+      "identifier": "String.subStr",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-subStr",
+      "notes": ""
+    },
+    {
+      "identifier": "String.swapCase",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-swapCase",
+      "notes": ""
+    },
+    {
+      "identifier": "String.title",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-title",
+      "notes": ""
+    },
+    {
+      "identifier": "String.upper",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-upper",
+      "notes": ""
+    },
+    {
+      "identifier": "String.toUpperCase",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-toUpperCase",
+      "notes": ""
+    },
+    {
+      "identifier": "String.toUpper",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-toUpper",
+      "notes": ""
+    },
+    {
+      "identifier": "String.zFill",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-zFill",
+      "notes": ""
+    },
+    {
+      "identifier": "String.reverse",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-reverse",
+      "notes": ""
+    },
+    {
+      "identifier": "String.concat",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-concat",
+      "notes": ""
+    },
+    {
+      "identifier": "String.join",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/string-methods#method-String-join",
+      "notes": ""
+    },
+    {
+      "identifier": "Range.len",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/range-methods#method-Range-len",
+      "notes": ""
+    },
+    {
+      "identifier": "Range.isEmpty",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/range-methods#method-Range-isEmpty",
+      "notes": ""
+    },
+    {
+      "identifier": "Range.contains",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/range-methods#method-Range-contains",
+      "notes": ""
+    },
+    {
+      "identifier": "Range.toArray",
+      "kind": "native method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/docs/builtins/range-methods#method-Range-toArray",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/assert",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.isTrue",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-isTrue",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.isFalse",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-isFalse",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.isNull",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-isNull",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.notNull",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-notNull",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.equal",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-equal",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.notEqual",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-notEqual",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.throws",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#fn-throws",
+      "notes": ""
+    },
+    {
+      "identifier": "assert.AssertionError",
+      "kind": "stdlib class",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/assert#class-AssertionError",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/asyncio",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.run",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-run",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.sleep",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-sleep",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.yield",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-yield",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.spawn",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-spawn",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.future",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-future",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.resolve",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-resolve",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.reject",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-reject",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.gather",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-gather",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.allSettled",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-allSettled",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.race",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-race",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.withTimeout",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-withTimeout",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.timeOut",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-timeOut",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.interval",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-interval",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.clearTimer",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-clearTimer",
+      "notes": ""
+    },
+    {
+      "identifier": "asyncio.onError",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/asyncio#fn-onError",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/datetime",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.now",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-now",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.nowMs",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-nowMs",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.monotonic",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-monotonic",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.sleep",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-sleep",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.year",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-year",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.month",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-month",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.day",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-day",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.hour",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-hour",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.minute",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-minute",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.second",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-second",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.weekday",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-weekday",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.toMap",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-toMap",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.format",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-format",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.fromParts",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-fromParts",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.diffSeconds",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-diffSeconds",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.isLeapYear",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-isLeapYear",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.daysInMonth",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#fn-daysInMonth",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime",
+      "kind": "stdlib class",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.init",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.year",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.month",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.day",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.hour",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.minute",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.second",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.weekday",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.toMap",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "datetime.DateTime.format",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/datetime#class-DateTime",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/dir",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.exists",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-exists",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.isDir",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-isDir",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.create",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-create",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.remove",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-remove",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.rename",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-rename",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.list",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-list",
+      "notes": ""
+    },
+    {
+      "identifier": "dir.walk",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/dir#fn-walk",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/fs",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.exists",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-exists",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.isFile",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-isFile",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.size",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-size",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.read",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-read",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.write",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-write",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.append",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-append",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.copy",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-copy",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.remove",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-remove",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.rename",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-rename",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.readLines",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-readLines",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.open",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-open",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.withFile",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-withFile",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.writeLines",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#fn-writeLines",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File",
+      "kind": "stdlib class",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.init",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.read",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.readLine",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.write",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.writeLine",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.flush",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.close",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "fs.File.isOpen",
+      "kind": "stdlib class method",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Not applicable",
+      "location": "/stdlib/fs#class-File",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/io",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io",
+      "notes": ""
+    },
+    {
+      "identifier": "io.write",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-write",
+      "notes": ""
+    },
+    {
+      "identifier": "io.writeLine",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-writeLine",
+      "notes": ""
+    },
+    {
+      "identifier": "io.writeErr",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-writeErr",
+      "notes": ""
+    },
+    {
+      "identifier": "io.writeErrLine",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-writeErrLine",
+      "notes": ""
+    },
+    {
+      "identifier": "io.readLine",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-readLine",
+      "notes": ""
+    },
+    {
+      "identifier": "io.input",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-input",
+      "notes": ""
+    },
+    {
+      "identifier": "io.flush",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/io#fn-flush",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/json",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/json",
+      "notes": ""
+    },
+    {
+      "identifier": "json.encode",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/json#fn-encode",
+      "notes": ""
+    },
+    {
+      "identifier": "json.decode",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/json#fn-decode",
+      "notes": ""
+    },
+    {
+      "identifier": "json.pretty",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/json#fn-pretty",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/math",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math",
+      "notes": ""
+    },
+    {
+      "identifier": "math.abs",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-abs",
+      "notes": ""
+    },
+    {
+      "identifier": "math.sign",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-sign",
+      "notes": ""
+    },
+    {
+      "identifier": "math.floor",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-floor",
+      "notes": ""
+    },
+    {
+      "identifier": "math.ceil",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-ceil",
+      "notes": ""
+    },
+    {
+      "identifier": "math.round",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-round",
+      "notes": ""
+    },
+    {
+      "identifier": "math.trunc",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-trunc",
+      "notes": ""
+    },
+    {
+      "identifier": "math.sqrt",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-sqrt",
+      "notes": ""
+    },
+    {
+      "identifier": "math.cbrt",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-cbrt",
+      "notes": ""
+    },
+    {
+      "identifier": "math.pow",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-pow",
+      "notes": ""
+    },
+    {
+      "identifier": "math.exp",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-exp",
+      "notes": ""
+    },
+    {
+      "identifier": "math.log",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-log",
+      "notes": ""
+    },
+    {
+      "identifier": "math.log2",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-log2",
+      "notes": ""
+    },
+    {
+      "identifier": "math.log10",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-log10",
+      "notes": ""
+    },
+    {
+      "identifier": "math.sin",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-sin",
+      "notes": ""
+    },
+    {
+      "identifier": "math.cos",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-cos",
+      "notes": ""
+    },
+    {
+      "identifier": "math.tan",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-tan",
+      "notes": ""
+    },
+    {
+      "identifier": "math.asin",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-asin",
+      "notes": ""
+    },
+    {
+      "identifier": "math.acos",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-acos",
+      "notes": ""
+    },
+    {
+      "identifier": "math.atan",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-atan",
+      "notes": ""
+    },
+    {
+      "identifier": "math.atan2",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-atan2",
+      "notes": ""
+    },
+    {
+      "identifier": "math.hypot",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-hypot",
+      "notes": ""
+    },
+    {
+      "identifier": "math.sinh",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-sinh",
+      "notes": ""
+    },
+    {
+      "identifier": "math.cosh",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-cosh",
+      "notes": ""
+    },
+    {
+      "identifier": "math.tanh",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-tanh",
+      "notes": ""
+    },
+    {
+      "identifier": "math.fmod",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-fmod",
+      "notes": ""
+    },
+    {
+      "identifier": "math.gcd",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-gcd",
+      "notes": ""
+    },
+    {
+      "identifier": "math.factorial",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-factorial",
+      "notes": ""
+    },
+    {
+      "identifier": "math.min",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-min",
+      "notes": ""
+    },
+    {
+      "identifier": "math.max",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-max",
+      "notes": ""
+    },
+    {
+      "identifier": "math.isNan",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-isNan",
+      "notes": ""
+    },
+    {
+      "identifier": "math.isInf",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-isInf",
+      "notes": ""
+    },
+    {
+      "identifier": "math.isFinite",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-isFinite",
+      "notes": ""
+    },
+    {
+      "identifier": "math.clamp",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-clamp",
+      "notes": ""
+    },
+    {
+      "identifier": "math.sum",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-sum",
+      "notes": ""
+    },
+    {
+      "identifier": "math.prod",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-prod",
+      "notes": ""
+    },
+    {
+      "identifier": "math.degToRad",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-degToRad",
+      "notes": ""
+    },
+    {
+      "identifier": "math.radToDeg",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-radToDeg",
+      "notes": ""
+    },
+    {
+      "identifier": "math.lcm",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-lcm",
+      "notes": ""
+    },
+    {
+      "identifier": "math.isEven",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-isEven",
+      "notes": ""
+    },
+    {
+      "identifier": "math.isOdd",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#fn-isOdd",
+      "notes": ""
+    },
+    {
+      "identifier": "math.PI",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#const-PI",
+      "notes": ""
+    },
+    {
+      "identifier": "math.E",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#const-E",
+      "notes": ""
+    },
+    {
+      "identifier": "math.TAU",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#const-TAU",
+      "notes": ""
+    },
+    {
+      "identifier": "math.INF",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#const-INF",
+      "notes": ""
+    },
+    {
+      "identifier": "math.NAN",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/math#const-NAN",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/os",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os",
+      "notes": ""
+    },
+    {
+      "identifier": "os.cwd",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-cwd",
+      "notes": ""
+    },
+    {
+      "identifier": "os.chdir",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-chdir",
+      "notes": ""
+    },
+    {
+      "identifier": "os.env",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-env",
+      "notes": ""
+    },
+    {
+      "identifier": "os.getEnv",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-getEnv",
+      "notes": ""
+    },
+    {
+      "identifier": "os.setEnv",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-setEnv",
+      "notes": ""
+    },
+    {
+      "identifier": "os.unsetEnv",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-unsetEnv",
+      "notes": ""
+    },
+    {
+      "identifier": "os.pid",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-pid",
+      "notes": ""
+    },
+    {
+      "identifier": "os.cpuCount",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-cpuCount",
+      "notes": ""
+    },
+    {
+      "identifier": "os.homeDir",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-homeDir",
+      "notes": ""
+    },
+    {
+      "identifier": "os.tempDir",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-tempDir",
+      "notes": ""
+    },
+    {
+      "identifier": "os.exec",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/os#fn-exec",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/path",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path",
+      "notes": ""
+    },
+    {
+      "identifier": "path.join",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-join",
+      "notes": ""
+    },
+    {
+      "identifier": "path.baseName",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-baseName",
+      "notes": ""
+    },
+    {
+      "identifier": "path.dirName",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-dirName",
+      "notes": ""
+    },
+    {
+      "identifier": "path.extName",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-extName",
+      "notes": ""
+    },
+    {
+      "identifier": "path.stem",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-stem",
+      "notes": ""
+    },
+    {
+      "identifier": "path.split",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-split",
+      "notes": ""
+    },
+    {
+      "identifier": "path.splitExt",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-splitExt",
+      "notes": ""
+    },
+    {
+      "identifier": "path.normalize",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-normalize",
+      "notes": ""
+    },
+    {
+      "identifier": "path.isAbs",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-isAbs",
+      "notes": ""
+    },
+    {
+      "identifier": "path.resolve",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#fn-resolve",
+      "notes": ""
+    },
+    {
+      "identifier": "path.SEP",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/path#const-SEP",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/random",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random",
+      "notes": ""
+    },
+    {
+      "identifier": "random.seed",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-seed",
+      "notes": ""
+    },
+    {
+      "identifier": "random.random",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-random",
+      "notes": ""
+    },
+    {
+      "identifier": "random.uniform",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-uniform",
+      "notes": ""
+    },
+    {
+      "identifier": "random.randInt",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-randInt",
+      "notes": ""
+    },
+    {
+      "identifier": "random.randRange",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-randRange",
+      "notes": ""
+    },
+    {
+      "identifier": "random.choice",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-choice",
+      "notes": ""
+    },
+    {
+      "identifier": "random.shuffle",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-shuffle",
+      "notes": ""
+    },
+    {
+      "identifier": "random.sample",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/random#fn-sample",
+      "notes": ""
+    },
+    {
+      "identifier": "stdlib/lang",
+      "kind": "stdlib module",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.argv",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-argv",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.executable",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-executable",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.exit",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-exit",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.scriptFile",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-scriptFile",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.scriptDir",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-scriptDir",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.callStackFiles",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-callStackFiles",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.gc",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-gc",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.memBytes",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-memBytes",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.nextGC",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-nextGC",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.modules",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-modules",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.globals",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-globals",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.VERSION",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#const-VERSION",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.VERSION_MAJOR",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#const-VERSION_MAJOR",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.VERSION_MINOR",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#const-VERSION_MINOR",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.VERSION_PATCH",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#const-VERSION_PATCH",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.PLATFORM",
+      "kind": "stdlib constant",
+      "english": "Complete",
+      "arabic": "In progress",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#const-PLATFORM",
+      "notes": ""
+    }
+  ]
+}

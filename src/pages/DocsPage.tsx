@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Search, Menu, X, ChevronRight, ExternalLink } from 'lucide-react';
+import { Search, Menu, X, ChevronRight } from 'lucide-react';
 import {
   ALL_DOC_PAGES,
   DOC_CATEGORIES,
   findDocPage,
   getAdjacentPages,
 } from '../docs/registry';
+import { getLocalizedDocPage, getLocalizedDocPages } from '../docs/localized';
 import {
   apiMeta,
   extractedBuiltins,
   extractedKeywords,
   extractedStdlib,
-  githubSourceUrl,
 } from '../lib/apiData';
 import { useAppContext } from '../i18n/I18nContext';
 import { ZeraCodeBlock } from '../components/ZeraCodeBlock';
@@ -73,20 +73,24 @@ function renderBlock(block: DocContentBlock, idx: number) {
 
 export function DocsPage() {
   const { '*': splat } = useParams();
-  const { t } = useAppContext();
+  const { t, locale } = useAppContext();
   const [query, setQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const activeSlug = splat && splat.length > 0 ? splat : ALL_DOC_PAGES[0].slug;
-  const page = findDocPage(activeSlug) || ALL_DOC_PAGES[0];
-  const { prev, next } = getAdjacentPages(page.slug);
+  const sourcePage = findDocPage(activeSlug) || ALL_DOC_PAGES[0];
+  const page = getLocalizedDocPage(sourcePage, locale);
+  const adjacent = getAdjacentPages(sourcePage.slug);
+  const prev = adjacent.prev ? getLocalizedDocPage(adjacent.prev, locale) : undefined;
+  const next = adjacent.next ? getLocalizedDocPage(adjacent.next, locale) : undefined;
+  const localizedPages = getLocalizedDocPages(ALL_DOC_PAGES, locale);
 
   const searchResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return null;
     const matches: { label: string; meta: string; to: string }[] = [];
 
-    for (const p of ALL_DOC_PAGES) {
+    for (const p of localizedPages) {
       if (p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)) {
         matches.push({ label: p.title, meta: t.docs.categories[p.category], to: `/docs/${p.slug}` });
       }
@@ -112,7 +116,7 @@ export function DocsPage() {
       }
     }
     return matches.slice(0, 20);
-  }, [query, t.docs.categories]);
+  }, [query, localizedPages, t.docs.categories]);
 
   return (
     <div className="docs-shell">
@@ -161,7 +165,7 @@ export function DocsPage() {
             {DOC_CATEGORIES.map((cat) => (
               <div key={cat.key} className="sidebar-group">
                 <div className="sidebar-group-title">{t.docs.categories[cat.key]}</div>
-                {cat.pages.map((p) => (
+                {getLocalizedDocPages(cat.pages, locale).map((p) => (
                   <Link
                     key={p.slug}
                     to={`/docs/${p.slug}`}
@@ -202,23 +206,6 @@ export function DocsPage() {
           <p style={{ color: 'var(--text-secondary)', fontSize: '16px', marginBottom: '14px' }}>
             {page.summary}
           </p>
-
-          {page.sources && page.sources.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '22px' }}>
-              {page.sources.map((src) => (
-                <a
-                  key={`${src.file}:${src.line}`}
-                  href={githubSourceUrl(src)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="source-badge"
-                >
-                  <span>{t.docs.sourceTrace}: {src.file}#L{src.line}</span>
-                  <ExternalLink size={11} />
-                </a>
-              ))}
-            </div>
-          )}
 
           {page.sections.map((sec) => (
             <section key={sec.id} id={sec.id}>

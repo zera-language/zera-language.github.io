@@ -14,7 +14,21 @@ const outPath = path.join(genDir, 'zera-api.generated.json');
 
 let api;
 if (repoRoot) {
-  api = extractRepositoryApi(repoRoot);
+  const extracted = extractRepositoryApi(repoRoot);
+  // The generated file is bundled into the public site. Keep verification-only
+  // provenance out of it; docs:check still validates the private source refs.
+  const stripPrivateProvenance = (value) => {
+    if (Array.isArray(value)) return value.map(stripPrivateProvenance);
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([key]) => !['source', 'implSource', 'cSource', 'blobBase', 'repoUrl'].includes(key))
+        .map(([key, child]) => [key, stripPrivateProvenance(child)])
+    );
+  };
+  api = stripPrivateProvenance(extracted);
+  if (api.meta?.orgRepos) delete api.meta.orgRepos.language;
+  if (api.internals) delete api.internals.sources;
   fs.writeFileSync(outPath, JSON.stringify(api, null, 2) + '\n');
 } else if (fs.existsSync(outPath)) {
   api = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -136,6 +150,13 @@ for (const file of ['sectionsIntro.ts', 'sectionsGuide.ts', 'sectionsReference.t
   }
 }
 
+const sanitizePublicText = (value) => value
+  .replace(/https?:\/\/github\.com\/zera-language\/zera(?:\.git)?/gi, 'the official Zera distribution')
+  .replace(/(?:src\/)?(?:compiler|vm|core|debug)\/[A-Za-z0-9_./-]*/g, 'language implementation details')
+  .replace(/include\/zera\.h/g, 'the public embedding header')
+  .replace(/tests\/(?:embedding|internal)\/[A-Za-z0-9_./-]+/g, 'integration tests')
+  .replace(/zera_(?:scanner|parser|compiler|vm|value|memory|builtins|methods|module|eventLoop|error)\.[A-Za-z0-9_]+/g, 'the language implementation');
+
 const llmsIndex = [
   `# Zera Programming Language (v${api.meta.version})`,
   '',
@@ -143,7 +164,6 @@ const llmsIndex = [
   '',
   `- Full Markdown documentation: [llms-full.txt](${baseUrl}/llms-full.txt)`,
   `- Interactive WebAssembly Playground: ${baseUrl}/playground`,
-  `- Official Repository: ${api.meta.repoUrl}`,
   `- Packages Registry (zpm): ${baseUrl}/packages`,
   '',
   '## Language Documentation',
@@ -153,12 +173,11 @@ const llmsIndex = [
   ...api.stdlib.map((m) => `- [import ${m.name}](${baseUrl}/stdlib/${m.name}): ${stdlibDocs[m.name]?.summary || m.headerDesc}`),
   '',
 ].join('\n');
-fs.writeFileSync(path.join(websiteRoot, 'public', 'llms.txt'), llmsIndex);
+fs.writeFileSync(path.join(websiteRoot, 'public', 'llms.txt'), sanitizePublicText(llmsIndex));
 
 const fullLines = [
   `# Zera Programming Language — Complete Documentation (v${api.meta.version})`,
   '',
-  `Repository: ${api.meta.repoUrl}`,
   `Website: ${baseUrl}`,
   '',
 ];
@@ -241,7 +260,7 @@ for (const fn of api.internals.cApiFunctions || []) {
   fullLines.push(`- \`${fn.signature}\``);
 }
 fullLines.push('');
-fs.writeFileSync(path.join(websiteRoot, 'public', 'llms-full.txt'), fullLines.join('\n'));
+fs.writeFileSync(path.join(websiteRoot, 'public', 'llms-full.txt'), sanitizePublicText(fullLines.join('\n')));
 
 console.log(
   `[docs:generate] Zera ${api.meta.version} | ${api.keywords.length} keywords | ` +

@@ -10,6 +10,9 @@
     "sync:wasm": "node scripts/sync-wasm.mjs",
     "docs:generate": "node scripts/generate-docs.mjs",
     "docs:check": "node scripts/docs-check.mjs",
+    "docs:coverage": "node scripts/docs-coverage.mjs",
+    "docs:glossary": "node scripts/docs-glossary-check.mjs",
+    "docs:privacy": "node scripts/docs-privacy-check.mjs",
     "docs:verify-examples": "node scripts/verify-examples.mjs",
     "typecheck": "tsc -b --noEmit"
   },

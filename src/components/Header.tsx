@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Globe, ExternalLink } from 'lucide-react';
+import { Menu, X, Sun, Moon, Globe } from 'lucide-react';
 import { ZeraLogo } from './ZeraLogo';
 import { useAppContext } from '../i18n/I18nContext';
 import { apiMeta } from '../lib/apiData';
@@ -40,16 +40,6 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <a
-            href={apiMeta.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="nav-item"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
-          >
-            <span>{t.nav.github}</span>
-            <ExternalLink size={12} />
-          </a>
         </nav>
 
         <div className="header-actions">
