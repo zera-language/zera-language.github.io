@@ -3,9 +3,9 @@
     {
       "id": "hero",
       "file": "hello.zera",
-      "title": "Arbitrary Precision & OOP",
-      "code": "import math\n\nclass Account:\n    private balance = 0\n\n    init(owner, initial = 0):\n        self.owner = owner\n        self.balance = initial\n    end\n\n    deposit(amount):\n        self.balance += amount\n        return self.balance\n    end\nend\n\nlet acc = new Account(\"Zera\", 1_000_000_000_000_000_000)\nacc.deposit(math.factorial(15))\nprint(\"${acc.owner}: ${acc.deposit(0)}\")",
-      "expectedOutput": "Zera: 1000001307674368000"
+      "title": "Closures, Defaults & Interpolation",
+      "code": "fn makeCounter(start = 0):\n    let total = start\n    return fn(step = 1):\n        total += step\n        return total\n    end\nend\n\nlet counter = makeCounter(10)\nprint(\"${counter(2)} / ${counter(3)}\")",
+      "expectedOutput": "12 / 15"
     },
     {
       "id": "closures",
