@@ -28,7 +28,8 @@ jobs:
         uses: actions/checkout@v4
         continue-on-error: true
         with:
-          repository: ${{ vars.ZERA_CORE_REPO || 'zera-language/zera' }}
+          repository: ${{ vars.ZERA_CORE_REPO || 'zera-language/core' }}
+          token: ${{ secrets.ZERA_CORE_TOKEN || github.token }}
           path: zera
 
       - name: Checkout Zera packages repository (for live zpm.json sync)
@@ -38,12 +39,21 @@ jobs:
           repository: ${{ vars.ZERA_PACKAGES_REPO || 'zera-language/packages' }}
           path: zera-packages
 
+      - name: Detect local WebAssembly build sources
+        id: wasm_src
+        run: |
+          if [ -f zera/wasm/Makefile ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Emscripten SDK
-        if: steps.core_checkout.outcome == 'success'
+        if: steps.core_checkout.outcome == 'success' && steps.wasm_src.outputs.available == 'true'
         uses: mymindstorm/setup-emsdk@v14
 
       - name: Build Zera WebAssembly artifacts
-        if: steps.core_checkout.outcome == 'success'
+        if: steps.core_checkout.outcome == 'success' && steps.wasm_src.outputs.available == 'true'
         run: make -C zera/wasm
 
       - name: Setup Node.js
