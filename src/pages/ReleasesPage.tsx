@@ -267,6 +267,16 @@ export function ReleasesPage() {
   }, [platformGroups, clientOs, selectedRelease]);
 
   const verClean = (selectedRelease?.tagName || 'v1.0.0').replace(/^v/, '');
+  const oneLineCommands: Record<'windows' | 'posix', { fileName: string; code: string }> = {
+    windows: {
+      fileName: 'powershell (one-line)',
+      code: 'irm https://zera-language.github.io/install.ps1 | iex',
+    },
+    posix: {
+      fileName: 'bash / zsh (one-line)',
+      code: 'curl -fsSL https://zera-language.github.io/install.sh | sh',
+    },
+  };
   const installCommands: Record<PlatformKey, { fileName: string; code: string }> = {
     windows: {
       fileName: 'powershell',
@@ -541,12 +551,12 @@ export function ReleasesPage() {
             })}
           </div>
 
-          {/* Quick Install Steps */}
+          {/* Quick One-Line Installer + Manual Install Steps */}
           <div style={{ marginTop: '28px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
               <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
                 <Terminal size={18} />
-                <span>{isAr ? 'خطوات التثبيت والتحقق (SHA-256)' : 'Install & Verify (SHA-256)'}</span>
+                <span>{isAr ? 'التثبيت السريع بسطر واحد (والتحقق SHA-256)' : 'Quick One-Line Install (Auto SHA-256 Verify)'}</span>
               </h3>
               <div style={{ display: 'flex', gap: '8px' }}>
                 {(['windows', 'linux', 'macos'] as PlatformKey[]).map((key) => (
@@ -562,11 +572,19 @@ export function ReleasesPage() {
               </div>
             </div>
             <ZeraCodeBlock
-              code={installCommands[installTab].code}
-              fileName={installCommands[installTab].fileName}
+              code={installTab === 'windows' ? oneLineCommands.windows.code : oneLineCommands.posix.code}
+              fileName={installTab === 'windows' ? oneLineCommands.windows.fileName : oneLineCommands.posix.fileName}
               language="bash"
               lineNumbers={false}
             />
+            <div style={{ marginTop: '12px' }}>
+              <ZeraCodeBlock
+                code={installCommands[installTab].code}
+                fileName={installCommands[installTab].fileName}
+                language="bash"
+                lineNumbers={false}
+              />
+            </div>
           </div>
         </div>
       </section>

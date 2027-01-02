@@ -23,13 +23,26 @@ jobs:
         with:
           path: site
 
+      - name: Check Zera Core checkout credentials
+        id: core_auth
+        env:
+          CORE_TOKEN: ${{ secrets.ZERA_CORE_TOKEN }}
+        run: |
+          if [ -n "$CORE_TOKEN" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "ZERA_CORE_TOKEN is not set; using pre-synced WASM and generated API snapshots."
+          fi
+
       - name: Checkout Zera language repository (for live source sync)
         id: core_checkout
+        if: steps.core_auth.outputs.has_token == 'true'
         uses: actions/checkout@v4
         continue-on-error: true
         with:
           repository: ${{ vars.ZERA_CORE_REPO || 'zera-language/core' }}
-          token: ${{ secrets.ZERA_CORE_TOKEN || github.token }}
+          token: ${{ secrets.ZERA_CORE_TOKEN }}
           path: zera
 
       - name: Checkout Zera packages repository (for live zpm.json sync)
