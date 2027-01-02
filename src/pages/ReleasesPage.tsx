@@ -347,7 +347,7 @@ export function ReleasesPage() {
               : 'Choose any available Zera release for Windows, Linux, or macOS. Every distribution includes the zera CLI, zpm package manager, 12-module standard library, plus include/zera.h and runtime shared/import libraries.'}
           </p>
 
-          <div className="hero-cta" style={{ marginBottom: '12px' }}>
+            <div className="hero-cta" style={{ marginBottom: '12px' }}>
             {recommendedAsset ? (
               <a href={recommendedAsset.downloadUrl} className="btn btn-primary">
                 <Download size={15} />
@@ -358,10 +358,10 @@ export function ReleasesPage() {
                 </span>
               </a>
             ) : (
-              <a href={`${releasesRepoUrl}/releases`} target="_blank" rel="noreferrer" className="btn btn-primary">
-                <Download size={15} />
-                <span>{isAr ? 'تصفح الإصدارات على GitHub' : 'Browse Releases on GitHub'}</span>
-              </a>
+              <Link to="/playground" className="btn btn-primary">
+                <Terminal size={15} />
+                <span>{isAr ? 'جرّب في المتصفح حتى الإطلاق (سبتمبر 2027)' : 'Try in Playground (Releasing Sep 2027)'}</span>
+              </Link>
             )}
             <a href={`${releasesRepoUrl}/releases`} target="_blank" rel="noreferrer" className="btn">
               <FolderGit2 size={15} />
@@ -373,6 +373,33 @@ export function ReleasesPage() {
               <span>{isAr ? 'تحديث القائمة' : 'Refresh Releases'}</span>
             </button>
           </div>
+
+          {releases.length === 0 && (
+            <div
+              style={{
+                marginTop: '14px',
+                marginBottom: '12px',
+                padding: '14px 18px',
+                borderRadius: '10px',
+                border: '1px solid var(--accent)',
+                background: 'var(--accent-subtle)',
+                color: 'var(--text-primary)',
+                fontSize: '14.5px',
+                lineHeight: 1.65,
+              }}
+            >
+              <strong>
+                {isAr
+                  ? 'موعد الإطلاق الرسمي للنسخة الأولى (v1.0.0): شهر سبتمبر 2027'
+                  : 'First Official Release (v1.0.0): Scheduled for September 2027'}
+              </strong>
+              <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '13.5px' }}>
+                {isAr
+                  ? 'يجري حالياً استكمال وتجهيز النواة والمثبتات لـ Windows وLinux وmacOS لضمان أفضل استقرار قبل الإطلاق الرسمي في سبتمبر 2027. يمكنك تجربة اللغة الآن مباشرة عبر Playground.'
+                  : 'Core stability and installers for Windows, Linux, and macOS are currently being finalized ahead of the September 2027 launch. You can try Zera today in the browser Playground.'}
+              </p>
+            </div>
+          )}
 
           <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
             {syncState === 'live' && (isAr ? 'متزامن مباشرة مع مستودع الإصدارات zera-language/zera.' : 'Synced live with github.com/zera-language/zera.')}
@@ -499,9 +526,13 @@ export function ReleasesPage() {
                           color: 'var(--text-muted)',
                         }}
                       >
-                        {isAr
-                          ? `حزمة ${plat.title} لم تُرفع بعد ضمن إصدار ${selectedRelease?.tagName || 'v1.0.0'}.`
-                          : `${plat.title} archive not yet attached to ${selectedRelease?.tagName || 'v1.0.0'}.`}
+                        {releases.length === 0
+                          ? (isAr
+                              ? `ستتوفر النسخة الأولى لـ ${plat.title} في سبتمبر 2027.`
+                              : `First ${plat.title} release arriving in September 2027.`)
+                          : (isAr
+                              ? `حزمة ${plat.title} لم تُرفع بعد ضمن إصدار ${selectedRelease?.tagName || 'v1.0.0'}.`
+                              : `${plat.title} archive not yet attached to ${selectedRelease?.tagName || 'v1.0.0'}.`)}
                       </div>
                     )}
                   </div>
@@ -583,8 +614,8 @@ export function ReleasesPage() {
             <div style={{ padding: '24px', borderRadius: '12px', border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}>
               <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
                 {isAr
-                  ? 'لا توجد إصدارات منشورة محلياً بعد. يمكنك مراجعة صفحة الإصدارات مباشرة على GitHub.'
-                  : 'No published releases found yet. Visit the GitHub Releases page directly.'}
+                  ? 'ستتوفر النسخة الرسمية الأولى في شهر سبتمبر 2027. يمكنك متابعة المستودع على GitHub أو تجربة اللغة حالياً عبر Playground.'
+                  : 'The first official release will be published in September 2027. Follow updates on GitHub Releases or experiment in the WebAssembly Playground.'}
               </p>
             </div>
           ) : (
