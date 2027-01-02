@@ -1,7 +1,7 @@
 {
   "repoUrl": "https://github.com/zera-language/zera",
   "apiUrl": "https://api.github.com/repos/zera-language/zera/releases?per_page=20",
-  "generatedAt": "2027-01-02T11:35:41.292Z",
+  "generatedAt": "2027-01-02T11:38:29.123Z",
   "releases": [
     {
       "tagName": "v1.0.0",

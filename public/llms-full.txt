@@ -87,7 +87,7 @@ Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAss
 
 ### Current availability & licensing
 
-Zera Core binaries are closed-source while the core stabilizes (open-source planned when stable), and official releases are published at the official Zera distribution/releases and on the website Releases page (/releases). You can also try Zera instantly in the browser WebAssembly Playground without installing anything.
+Zera Core binaries are closed-source while the core stabilizes (open-source planned when stable), and official releases are published at the official Zera distribution/releases and on the website Download page (/download). You can also try Zera instantly in the browser WebAssembly Playground without installing anything.
 
 ```bash
 Open the Playground

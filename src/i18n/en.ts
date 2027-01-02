@@ -9,7 +9,7 @@ export const en: Translations = {
     stdlib: 'Standard Library',
     playground: 'Playground',
     packages: 'Packages',
-    releases: 'Releases',
+    download: 'Download',
     github: 'GitHub',
   },
   actions: {

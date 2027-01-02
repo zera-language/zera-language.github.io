@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileArchive,
   FolderGit2,
+  Laptop,
   RefreshCw,
   ShieldCheck,
   Terminal,
@@ -37,6 +38,8 @@ export interface ReleaseEntry {
   assets: ReleaseAsset[];
 }
 
+type PlatformKey = 'windows' | 'linux' | 'macos';
+
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
   if (bytes < 1024) return `${bytes} B`;
@@ -59,24 +62,40 @@ function formatDate(iso: string, locale: 'en' | 'ar'): string {
   }
 }
 
-function detectAssetPlatform(name: string, isAr: boolean): string {
+function classifyAsset(name: string): PlatformKey | 'other' {
+  const lower = name.toLowerCase();
+  if (lower.includes('linux')) return 'linux';
+  if (lower.includes('macos') || lower.includes('darwin')) return 'macos';
+  if (lower.includes('win') || lower.includes('.exe') || lower.includes('.zip') || lower.includes('portable')) {
+    return 'windows';
+  }
+  return 'other';
+}
+
+function detectAssetLabel(name: string, isAr: boolean): string {
   const lower = name.toLowerCase();
   if (lower.endsWith('.sha256')) return isAr ? 'بصمة التحقق SHA-256' : 'SHA-256 Checksum';
   if (lower.includes('linux')) {
-    if (lower.includes('arm64') || lower.includes('aarch64')) return 'Linux (arm64 .tar.gz)';
-    return 'Linux (x64 .tar.gz)';
+    return lower.includes('arm64') || lower.includes('aarch64') ? 'Linux (arm64)' : 'Linux (x64)';
   }
   if (lower.includes('macos') || lower.includes('darwin')) {
-    if (lower.includes('arm64')) return 'macOS (Apple Silicon arm64)';
-    return 'macOS (Intel x64)';
+    return lower.includes('arm64') ? 'macOS (Apple Silicon)' : 'macOS (Intel x64)';
   }
   if (lower.endsWith('.exe')) {
-    return lower.includes('x86') ? 'Windows x86 (Installer)' : 'Windows x64 (Installer)';
+    return lower.includes('x86') ? 'Windows x86 (Setup)' : 'Windows x64 (Setup)';
   }
   if (lower.endsWith('.zip')) {
     return lower.includes('x86') ? 'Windows x86 (Portable)' : 'Windows x64 (Portable)';
   }
-  return isAr ? 'حزمة إصدار' : 'Release Asset';
+  return isAr ? 'ملف إصدار' : 'Release Asset';
+}
+
+function detectClientPlatform(): PlatformKey {
+  if (typeof navigator === 'undefined') return 'windows';
+  const ua = `${navigator.userAgent || ''} ${navigator.platform || ''}`.toLowerCase();
+  if (ua.includes('mac')) return 'macos';
+  if (ua.includes('linux') || ua.includes('x11')) return 'linux';
+  return 'windows';
 }
 
 function renderReleaseInline(text: string) {
@@ -153,7 +172,18 @@ export function ReleasesPage() {
   const isAr = locale === 'ar';
 
   const [releases, setReleases] = useState<ReleaseEntry[]>(extractedReleases as ReleaseEntry[]);
+  const [selectedTag, setSelectedTag] = useState<string>(
+    () => (extractedReleases[0] as ReleaseEntry | undefined)?.tagName || ''
+  );
+  const [clientOs, setClientOs] = useState<PlatformKey>('windows');
+  const [installTab, setInstallTab] = useState<PlatformKey>('windows');
   const [syncState, setSyncState] = useState<'snapshot' | 'syncing' | 'live' | 'offline'>('snapshot');
+
+  useEffect(() => {
+    const detected = detectClientPlatform();
+    setClientOs(detected);
+    setInstallTab(detected);
+  }, []);
 
   const fetchLiveReleases = useCallback(async () => {
     setSyncState('syncing');
@@ -186,6 +216,11 @@ export function ReleasesPage() {
         }));
 
       setReleases(mapped);
+      setSelectedTag((prev) =>
+        mapped.some((r) => r.tagName === prev)
+          ? prev
+          : (mapped.find((r) => !r.prerelease) || mapped[0])?.tagName || ''
+      );
       setSyncState('live');
     } catch {
       setSyncState('offline');
@@ -201,49 +236,125 @@ export function ReleasesPage() {
     [releases]
   );
 
-  const primaryAssets = useMemo(() => {
-    if (!latest) return [];
-    return latest.assets.filter((a) => !a.name.toLowerCase().endsWith('.sha256'));
-  }, [latest]);
+  const selectedRelease = useMemo(
+    () => releases.find((r) => r.tagName === selectedTag) || latest,
+    [releases, selectedTag, latest]
+  );
 
-  const verifySnippet = latest
-    ? [
-        '# Windows PowerShell (verify SHA-256)',
-        `Get-FileHash .\\${primaryAssets[0]?.name || 'Zera-1.0.0-x64-Portable.zip'} -Algorithm SHA256`,
-        '',
-        '# Linux / macOS (.tar.gz)',
-        'sha256sum -c *.sha256   # or: shasum -a 256 -c *.sha256',
-      ].join('\n')
-    : '';
+  const platformGroups = useMemo(() => {
+    const assets = selectedRelease?.assets || [];
+    const byPlatform: Record<PlatformKey, { packages: ReleaseAsset[]; checksums: ReleaseAsset[] }> = {
+      windows: { packages: [], checksums: [] },
+      linux: { packages: [], checksums: [] },
+      macos: { packages: [], checksums: [] },
+    };
+    for (const asset of assets) {
+      const p = classifyAsset(asset.name);
+      if (p === 'other') continue;
+      if (asset.name.toLowerCase().endsWith('.sha256')) {
+        byPlatform[p].checksums.push(asset);
+      } else {
+        byPlatform[p].packages.push(asset);
+      }
+    }
+    return byPlatform;
+  }, [selectedRelease]);
+
+  const recommendedAsset = useMemo(() => {
+    const list = platformGroups[clientOs].packages;
+    if (list.length > 0) return list[0];
+    return (selectedRelease?.assets || []).find((a) => !a.name.toLowerCase().endsWith('.sha256')) || null;
+  }, [platformGroups, clientOs, selectedRelease]);
+
+  const verClean = (selectedRelease?.tagName || 'v1.0.0').replace(/^v/, '');
+  const installCommands: Record<PlatformKey, { fileName: string; code: string }> = {
+    windows: {
+      fileName: 'powershell',
+      code: [
+        `# 1. Verify SHA-256 checksum`,
+        `Get-FileHash .\\Zera-${verClean}-x64-Portable.zip -Algorithm SHA256`,
+        ``,
+        `# 2. Extract and run directly`,
+        `Expand-Archive .\\Zera-${verClean}-x64-Portable.zip -DestinationPath $env:LOCALAPPDATA\\Programs\\Zera`,
+        `& "$env:LOCALAPPDATA\\Programs\\Zera\\Zera-${verClean}-x64\\bin\\zera.exe" --version`,
+      ].join('\n'),
+    },
+    linux: {
+      fileName: 'bash',
+      code: [
+        `# Extract, verify, and install to ~/.local/share/zera/${verClean}`,
+        `sha256sum -c Zera-${verClean}-linux-x64.tar.gz.sha256`,
+        `tar -xzf Zera-${verClean}-linux-x64.tar.gz`,
+        `cd Zera-${verClean}-linux-x64 && ./install.sh`,
+        `zera --version`,
+      ].join('\n'),
+    },
+    macos: {
+      fileName: 'zsh',
+      code: [
+        `# Extract, verify, and install to ~/.local/share/zera/${verClean}`,
+        `shasum -a 256 -c Zera-${verClean}-macos-arm64.tar.gz.sha256`,
+        `tar -xzf Zera-${verClean}-macos-arm64.tar.gz`,
+        `cd Zera-${verClean}-macos-arm64 && ./install.sh`,
+        `zera --version`,
+      ].join('\n'),
+    },
+  };
+
+  const platformMeta: Array<{
+    key: PlatformKey;
+    title: string;
+    subtitle: string;
+    formats: string;
+  }> = [
+    {
+      key: 'windows',
+      title: 'Windows',
+      subtitle: isAr ? 'Windows 10 / 11 (x64 & x86)' : 'Windows 10 / 11 (x64 & x86)',
+      formats: isAr ? 'ملف محمول (.zip) ومثبّت (.exe)' : 'Portable (.zip) & Installer (.exe)',
+    },
+    {
+      key: 'linux',
+      title: 'Linux',
+      subtitle: isAr ? 'x64 وARM64 مع install.sh' : 'x64 & arm64 with install.sh',
+      formats: isAr ? 'أرشيف .tar.gz جاهز للتشغيل' : 'Portable .tar.gz archive',
+    },
+    {
+      key: 'macos',
+      title: 'macOS',
+      subtitle: isAr ? 'Apple Silicon (arm64) وIntel (x64)' : 'Apple Silicon (arm64) & Intel (x64)',
+      formats: isAr ? 'أرشيف .tar.gz مع @rpath' : 'Portable .tar.gz bundle',
+    },
+  ];
 
   return (
     <div>
-      {/* Hero */}
+      {/* Download Hero */}
       <section className="hero">
         <div className="container" style={{ maxWidth: '1040px' }}>
           <div className="hero-eyebrow">
             <Download size={18} />
-            <span>{isAr ? 'الإصدارات الرسمية لـ ZERA' : 'OFFICIAL ZERA RELEASES'}</span>
+            <span>{isAr ? 'مركز تحميل لغة ZERA' : 'DOWNLOAD ZERA'}</span>
           </div>
           <h1>
             {isAr
-              ? 'تنزيل أحدث إصدارات لغة Zera'
-              : 'Download official Zera releases.'}
+              ? 'تحميل لغة Zera وإصداراتها الرسمية'
+              : 'Download Zera.'}
           </h1>
           <p className="hero-lead" style={{ maxWidth: '66ch' }}>
             {isAr
-              ? 'تتم مزامنة هذه الصفحة مباشرة مع مستودع الإصدارات الرسمي zera-language/zera. تضم التوزيعات المثبّتة برنامج التشغيل zera ومدير الحزم zpm والمكتبة القياسية وترويسة zera.h مع المكتبات الديناميكية لبناء الحزم والتضمين.'
-              : 'Synchronized directly with github.com/zera-language/zera. Every distribution bundles the zera CLI, zpm package manager, 12-module standard library, plus include/zera.h and runtime shared/import libraries for native addons and C embedding.'}
+              ? 'اختر الإصدار المناسب لنظام تشغيلك (Windows أو Linux أو macOS). تشمل كل حزمة مترجم ووقت تشغيل zera، ومدير الحزم zpm، والمكتبة القياسية الكاملة، وترويسة zera.h مع المكتبات الديناميكية.'
+              : 'Choose any available Zera release for Windows, Linux, or macOS. Every distribution includes the zera CLI, zpm package manager, 12-module standard library, plus include/zera.h and runtime shared/import libraries.'}
           </p>
 
           <div className="hero-cta" style={{ marginBottom: '12px' }}>
-            {primaryAssets[0] ? (
-              <a href={primaryAssets[0].downloadUrl} className="btn btn-primary">
+            {recommendedAsset ? (
+              <a href={recommendedAsset.downloadUrl} className="btn btn-primary">
                 <Download size={15} />
                 <span>
                   {isAr
-                    ? `تنزيل ${latest?.tagName} (${primaryAssets[0].name})`
-                    : `Download ${latest?.tagName} (${primaryAssets[0].name})`}
+                    ? `تحميل ${selectedRelease?.tagName} (${recommendedAsset.name})`
+                    : `Download ${selectedRelease?.tagName} (${recommendedAsset.name})`}
                 </span>
               </a>
             ) : (
@@ -259,24 +370,178 @@ export function ReleasesPage() {
             </a>
             <button type="button" className="btn" onClick={fetchLiveReleases} disabled={syncState === 'syncing'}>
               <RefreshCw size={14} />
-              <span>{isAr ? 'تحديث من GitHub' : 'Refresh from GitHub'}</span>
+              <span>{isAr ? 'تحديث القائمة' : 'Refresh Releases'}</span>
             </button>
           </div>
 
           <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-            {syncState === 'live' && (isAr ? 'متزامن مباشرة مع GitHub Releases API.' : 'Synced live from GitHub Releases API.')}
-            {syncState === 'syncing' && (isAr ? 'جارٍ التحقق من أحدث الإصدارات على GitHub...' : 'Checking GitHub Releases for latest updates...')}
+            {syncState === 'live' && (isAr ? 'متزامن مباشرة مع مستودع الإصدارات zera-language/zera.' : 'Synced live with github.com/zera-language/zera.')}
+            {syncState === 'syncing' && (isAr ? 'جارٍ جلب أحدث الإصدارات من GitHub...' : 'Fetching latest available releases from GitHub...')}
             {(syncState === 'snapshot' || syncState === 'offline') && (
               isAr
-                ? `يعرض آخر لقطة محفوظة (${formatDate(releasesGeneratedAt, locale)}).`
-                : `Showing latest verified release snapshot (${formatDate(releasesGeneratedAt, locale)}).`
+                ? `يعرض الإصدارات المسجّلة (${formatDate(releasesGeneratedAt, locale)}).`
+                : `Showing synced release catalog (${formatDate(releasesGeneratedAt, locale)}).`
             )}
           </p>
         </div>
       </section>
 
-      {/* Licensing notice */}
+      {/* Version Selector + Platform Cards */}
       <section className="section">
+        <div className="container" style={{ maxWidth: '1040px' }}>
+          <div className="section-header" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px' }}>
+            <div>
+              <h2>{isAr ? 'الإصدارات المتاحة للتنزيل' : 'Available Versions'}</h2>
+              <p>
+                {isAr
+                  ? 'بدّل بين الإصدارات المتوفرة لعرض ملفات التنزيل الخاصة بكل نظام.'
+                  : 'Select a published version to download packages for your platform.'}
+              </p>
+            </div>
+
+            {releases.length > 0 && (
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {releases.map((rel) => {
+                  const active = selectedRelease?.tagName === rel.tagName;
+                  return (
+                    <button
+                      key={rel.tagName}
+                      type="button"
+                      className={active ? 'btn btn-primary btn-sm' : 'btn btn-sm'}
+                      onClick={() => setSelectedTag(rel.tagName)}
+                    >
+                      <span>{rel.tagName}</span>
+                      {rel.tagName === latest?.tagName && (
+                        <span>{isAr ? ' (الأحدث)' : ' (Latest)'}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div className="home-feature-grid" style={{ marginTop: '18px' }}>
+            {platformMeta.map((plat) => {
+              const group = platformGroups[plat.key];
+              const isCurrentOs = clientOs === plat.key;
+              return (
+                <article
+                  key={plat.key}
+                  className="home-feature-card"
+                  style={{
+                    borderColor: isCurrentOs ? 'var(--accent)' : undefined,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '14px',
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <div className="home-feature-icon"><Laptop size={19} /></div>
+                      {isCurrentOs && (
+                        <span
+                          style={{
+                            fontSize: '11.5px',
+                            padding: '2px 8px',
+                            borderRadius: '999px',
+                            background: 'var(--accent-subtle)',
+                            color: 'var(--accent)',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {isAr ? 'جهازك الحالي' : 'Your OS'}
+                        </span>
+                      )}
+                    </div>
+                    <h3>{plat.title}</h3>
+                    <p>{plat.subtitle}</p>
+                    <p style={{ marginTop: '4px', fontSize: '12.5px', color: 'var(--text-muted)' }}>{plat.formats}</p>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {group.packages.length > 0 ? (
+                      group.packages.map((asset) => {
+                        const sha = group.checksums.find((c) => c.name === `${asset.name}.sha256`);
+                        return (
+                          <div key={asset.name} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                            <a
+                              href={asset.downloadUrl}
+                              className={isCurrentOs ? 'btn btn-primary btn-sm' : 'btn btn-sm'}
+                              style={{ justifyContent: 'space-between', width: '100%' }}
+                            >
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                <Download size={13} />
+                                <span>{detectAssetLabel(asset.name, isAr)}</span>
+                              </span>
+                              <span style={{ opacity: 0.85, fontSize: '11.5px' }}>{formatBytes(asset.size)}</span>
+                            </a>
+                            {sha && (
+                              <a
+                                href={sha.downloadUrl}
+                                style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: 0 }}
+                              >
+                                SHA-256 ({sha.name})
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <div
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: '8px',
+                          background: 'var(--bg-surface)',
+                          border: '1px dashed var(--border-strong)',
+                          fontSize: '13px',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
+                        {isAr
+                          ? `حزمة ${plat.title} لم تُرفع بعد ضمن إصدار ${selectedRelease?.tagName || 'v1.0.0'}.`
+                          : `${plat.title} archive not yet attached to ${selectedRelease?.tagName || 'v1.0.0'}.`}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Quick Install Steps */}
+          <div style={{ marginTop: '28px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+                <Terminal size={18} />
+                <span>{isAr ? 'خطوات التثبيت والتحقق (SHA-256)' : 'Install & Verify (SHA-256)'}</span>
+              </h3>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                {(['windows', 'linux', 'macos'] as PlatformKey[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={installTab === key ? 'btn btn-primary btn-sm' : 'btn btn-sm'}
+                    onClick={() => setInstallTab(key)}
+                  >
+                    {key === 'windows' ? 'Windows' : key === 'linux' ? 'Linux' : 'macOS'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <ZeraCodeBlock
+              code={installCommands[installTab].code}
+              fileName={installCommands[installTab].fileName}
+              language="bash"
+              lineNumbers={false}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Licensing notice */}
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: '1040px' }}>
           <div
             style={{
@@ -295,22 +560,22 @@ export function ReleasesPage() {
             </div>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.6 }}>
               {isAr
-                ? 'نواة لغة Zera مغلقة المصدر حالياً وتُوزّع كثنائيات جاهزة (وسيتم فتح مصدرها للعموم مستقبلاً عند اكتمال استقرارها). كما تشمل الحزم المثبتة مجلد include/zera.h والمكتبات المشتركة (zera.dll وlibzera.dll.a وlibzera.so وlibzera.dylib) لتعمل الحزم الأصلية والتضمين دون الحاجة لسورس النواة. وتبقى الحزم الرسمية وإضافات المحررات مفتوحة المصدر.'
-                : 'Zera Core binaries are currently proprietary software while the core language stabilizes (full open-source release is planned once stable). Official packages bundle include/zera.h and runtime shared/import libraries (zera.dll, libzera.dll.a, libzera.so, libzera.dylib) so C embedding and zpm native addons work cleanly without core source. Packages and editor extensions are open source.'}
+                ? 'نواة لغة Zera مغلقة المصدر حالياً وتُوزّع كثنائيات جاهزة (وسيتم فتح مصدرها مستقبلاً عند اكتمال استقرارها). تشمل الحزم المثبتة ترويسة include/zera.h والمكتبات الديناميكية لتشغيل الحزم الأصلية والتضمين بدون الحاجة لسورس النواة. وتبقى الحزم وإضافات المحررات مفتوحة المصدر.'
+                : 'Zera Core binaries are currently proprietary software while the language stabilizes (full open-source release is planned once stable). Official packages bundle include/zera.h and shared/import libraries (zera.dll, libzera.dll.a, libzera.so, libzera.dylib) so C embedding and zpm native addons work without core source. Packages and editor extensions are open source.'}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Latest & All Releases */}
+      {/* All Releases History */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: '1040px' }}>
           <div className="section-header">
-            <h2>{isAr ? `سجل الإصدارات (${releases.length})` : `Published Releases (${releases.length})`}</h2>
+            <h2>{isAr ? `جميع الإصدارات (${releases.length})` : `All Releases (${releases.length})`}</h2>
             <p>
               {isAr
-                ? 'اختر الحزمة المناسبة لنظام تشغيلك، وتحقق من البصمة الرقمية SHA-256 قبل التشغيل.'
-                : 'Download binaries for your platform and verify integrity with the published SHA-256 checksum.'}
+                ? 'السجل الكامل لإصدارات اللغة وملفاتها المنشورة على GitHub Releases.'
+                : 'Complete release history and binary assets published on GitHub Releases.'}
             </p>
           </div>
 
@@ -330,7 +595,7 @@ export function ReleasesPage() {
                   style={{
                     padding: '24px',
                     borderRadius: '14px',
-                    border: index === 0 ? '1px solid var(--accent)' : '1px solid var(--border-subtle)',
+                    border: rel.tagName === selectedRelease?.tagName ? '1px solid var(--accent)' : '1px solid var(--border-subtle)',
                     background: 'var(--bg-surface)',
                   }}
                 >
@@ -398,7 +663,7 @@ export function ReleasesPage() {
                           {rel.assets.map((asset) => (
                             <tr key={asset.name}>
                               <td><code className="inline-code">{asset.name}</code></td>
-                              <td>{detectAssetPlatform(asset.name, isAr)}</td>
+                              <td>{detectAssetLabel(asset.name, isAr)}</td>
                               <td>{formatBytes(asset.size)}</td>
                               <td>{asset.downloadCount}</td>
                               <td>
@@ -415,21 +680,6 @@ export function ReleasesPage() {
                   )}
                 </article>
               ))}
-            </div>
-          )}
-
-          {verifySnippet && (
-            <div style={{ marginTop: '28px' }}>
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <Terminal size={18} />
-                <span>{isAr ? 'التحقق من سلامة الملف (SHA-256)' : 'Verify Download Integrity (SHA-256)'}</span>
-              </h3>
-              <ZeraCodeBlock
-                code={verifySnippet}
-                fileName="verify-checksum"
-                language="bash"
-                lineNumbers={false}
-              />
             </div>
           )}
 

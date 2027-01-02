@@ -9,7 +9,7 @@ export const ar: Translations = {
     stdlib: 'المكتبة القياسية',
     playground: 'ساحة التجربة',
     packages: 'الحزم',
-    releases: 'الإصدارات',
+    download: 'التحميل',
     github: 'GitHub',
   },
   actions: {

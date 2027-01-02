@@ -311,7 +311,7 @@ textarea {
 .home-example-tabs button { padding: 7px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 12px; white-space: nowrap; }
 .home-example-tabs button:hover, .home-example-tabs button.active { border-color: var(--border); background: var(--bg-elevated); color: var(--text-primary); }
 
-.home-resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.home-resource-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .home-resource-card { display: flex; align-items: center; gap: 14px; padding: 18px; color: var(--accent); }
 .home-resource-card div { flex: 1; }
 .home-resource-card h3 { margin: 0 0 4px; font-size: 15px; }

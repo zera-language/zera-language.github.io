@@ -53,6 +53,7 @@ export function App() {
                 <Route path="/stdlib" element={<StdlibPage />} />
                 <Route path="/stdlib/:modName" element={<StdlibPage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
+                <Route path="/download" element={<ReleasesPage />} />
                 <Route path="/releases" element={<ReleasesPage />} />
                 <Route path="/packages" element={<PackagesPage />} />
                 <Route path="/packages/:pkgName" element={<PackagesPage />} />

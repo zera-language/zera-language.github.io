@@ -37,7 +37,7 @@ const arabicSections: Record<string, (page: DocPage) => DocSection[]> = {
   ],
   'intro/installation': () => [
     { id: 'native-build', title: 'التوفر الحالي ونموذج الترخيص', blocks: [
-      { type: 'p', text: 'نواة لغة Zera مغلقة المصدر حالياً وتُوزّع كثنائيات جاهزة عبر صفحة الإصدارات الرسمية (/releases) ومستودع الإصدارات العام zera-language/zera (مع خطة لفتح المصدر مستقبلاً فور استقرار اللغة)، وهي متاحة أيضاً للتجربة الفورية في المتصفح عبر Playground المبني على WebAssembly.' },
+      { type: 'p', text: 'نواة لغة Zera مغلقة المصدر حالياً وتُوزّع كثنائيات جاهزة عبر صفحة التحميل الرسمية (/download) ومستودع الإصدارات العام zera-language/zera (مع خطة لفتح المصدر مستقبلاً فور استقرار اللغة)، وهي متاحة أيضاً للتجربة الفورية في المتصفح عبر Playground المبني على WebAssembly.' },
       { type: 'code', title: 'terminal', language: 'bash', code: '# عند تثبيت حزمة التوزيع الرسمية محلياً\nzera hello.zera' },
       { type: 'callout', title: 'التضمين والحزم والمحررات', text: 'تتضمّن التوزيعات المثبتة ملف zera.h داخل مجلد include والمكتبات الديناميكية (zera.dll وlibzera.dll.a وlibzera.so وlibzera.dylib) لدعم التضمين في C/C++ وبناء الحزم الأصلية عبر zpm دون الحاجة لسورس النواة. كما تبقى الحزم (zera-language/packages) وإضافات المحررات (zera-language/editors) مفتوحة المصدر.' },
     ] },

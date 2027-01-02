@@ -9,7 +9,7 @@ export interface Translations {
     stdlib: string;
     playground: string;
     packages: string;
-    releases: string;
+    download: string;
     github: string;
   };
   actions: {

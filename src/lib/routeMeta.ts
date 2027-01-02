@@ -83,11 +83,11 @@ export function getRouteSeoMeta(pathname: string): RouteSeoMeta {
     };
   }
 
-  if (clean === '/releases') {
+  if (clean === '/download' || clean === '/releases') {
     return {
-      title: 'Releases & Downloads — Zera Programming Language',
-      description: 'Download official Zera binary releases, portable archives, and SHA-256 checksums for Windows, Linux, and macOS.',
-      canonicalPath: '/releases',
+      title: 'Download Zera — Official Releases',
+      description: 'Download official Zera binary releases, installers, portable archives, and SHA-256 checksums for Windows, Linux, and macOS.',
+      canonicalPath: '/download',
     };
   }
 

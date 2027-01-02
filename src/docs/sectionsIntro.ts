@@ -169,7 +169,7 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera Core binaries are closed-source while the core stabilizes (open-source planned when stable), and official releases are published at https://github.com/zera-language/zera/releases and on the website Releases page (/releases). You can also try Zera instantly in the browser WebAssembly Playground without installing anything.',
+            text: 'Zera Core binaries are closed-source while the core stabilizes (open-source planned when stable), and official releases are published at https://github.com/zera-language/zera/releases and on the website Download page (/download). You can also try Zera instantly in the browser WebAssembly Playground without installing anything.',
           },
           {
             type: 'code',

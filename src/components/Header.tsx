@@ -13,7 +13,7 @@ export function Header() {
     { to: '/', label: t.nav.home, end: true },
     { to: '/docs', label: t.nav.docs, end: false },
     { to: '/stdlib', label: t.nav.stdlib, end: false },
-    { to: '/releases', label: t.nav.releases, end: true },
+    { to: '/download', label: t.nav.download, end: true },
     { to: '/playground', label: t.nav.playground, end: true },
     { to: '/packages', label: t.nav.packages, end: true },
   ];
