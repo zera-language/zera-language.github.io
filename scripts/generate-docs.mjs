@@ -168,7 +168,7 @@ const sanitizePublicText = (value) => value
 const llmsIndex = [
   `# Zera Programming Language (v${api.meta.version})`,
   '',
-  '> Embeddable C99 bytecode programming language with native UTF-8, arbitrary-precision BigInt, OOP visibility controls, cooperative async/await Event Loop, 12-module standard library, C plugins, and WebAssembly support.',
+  '> Zera programming language (proprietary core binaries until stable with open-source planned; open-source packages and editor extensions), featuring a public C ABI for embedding and native plugins, UTF-8, arbitrary-precision BigInt, OOP visibility controls, async/await Event Loop, 12-module standard library, and WebAssembly Playground support.',
   '',
   `- Full Markdown documentation: [llms-full.txt](${baseUrl}/llms-full.txt)`,
   `- Interactive WebAssembly Playground: ${baseUrl}/playground`,

@@ -67,7 +67,7 @@ export const en: Translations = {
   },
   footer: {
     author: 'Designed and developed by Harizi Riyadh (Algeria) — hariziriyadh@gmail.com',
-    licenseNote: 'User-focused documentation for learning and using Zera.',
+    licenseNote: 'Zera Core binaries are closed-source until stable (open-source planned); packages and editor extensions are open source.',
     resources: 'Documentation',
     reference: 'API & Runtime',
     community: 'Project',

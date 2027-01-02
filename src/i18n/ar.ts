@@ -67,7 +67,7 @@ export const ar: Translations = {
   },
   footer: {
     author: 'تصميم وتطوير حريزي رياض (الجزائر) — hariziriyadh@gmail.com',
-    licenseNote: 'توثيق عملي يركز على تعلم Zera واستخدامها.',
+    licenseNote: 'نواة Zera مغلقة المصدر حالياً حتى استقرارها (وسيُفتح مصدرها مستقبلاً)؛ بينما الحزم وإضافات المحررات مفتوحة المصدر.',
     resources: 'التوثيق',
     reference: 'المرجع وواجهة البرمجة',
     community: 'المشروع',

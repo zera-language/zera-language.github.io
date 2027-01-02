@@ -98,19 +98,19 @@ function PackageReadme({ markdown }: { markdown: string }) {
       continue;
     }
 
-    if (trimmed.startsWith('## ')) {
-      elements.push(<h2 key={`h2-${i}`}>{renderInlineText(trimmed.slice(3))}</h2>);
+    const hMatch = trimmed.match(/^(#{2,6})\s+(.+)$/);
+    if (hMatch) {
+      const level = hMatch[1].length;
+      if (level === 2) {
+        elements.push(<h2 key={`h2-${i}`}>{renderInlineText(hMatch[2])}</h2>);
+      } else {
+        elements.push(<h3 key={`h3-${i}`} style={{ marginTop: '20px', marginBottom: '10px' }}>{renderInlineText(hMatch[2])}</h3>);
+      }
       i += 1;
       continue;
     }
 
-    if (trimmed.startsWith('### ')) {
-      elements.push(<h3 key={`h3-${i}`} style={{ marginTop: '20px', marginBottom: '10px' }}>{renderInlineText(trimmed.slice(4))}</h3>);
-      i += 1;
-      continue;
-    }
-
-    if (trimmed.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|---')) {
+    if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:-]+(?:\|[\s:-]*)*$/.test(lines[i + 1].trim())) {
       const parseRow = (rowStr: string) =>
         rowStr
           .trim()
@@ -160,17 +160,19 @@ function PackageReadme({ markdown }: { markdown: string }) {
     while (
       i < lines.length &&
       lines[i].trim() &&
-      !lines[i].trim().startsWith('#') &&
       !lines[i].trim().startsWith('```') &&
       !lines[i].trim().startsWith('- ') &&
-      !lines[i].trim().startsWith('|') &&
-      lines[i].trim() !== '---'
+      lines[i].trim() !== '---' &&
+      !(lines[i].trim().startsWith('|') && i + 1 < lines.length && /^\|[\s:-]+(?:\|[\s:-]*)*$/.test(lines[i + 1].trim())) &&
+      !/^#{1,6}\s+/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());
       i += 1;
     }
     if (paraLines.length > 0) {
       elements.push(<p key={`p-${i}`}>{renderInlineText(paraLines.join(' '))}</p>);
+    } else {
+      i += 1;
     }
   }
 

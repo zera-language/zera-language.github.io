@@ -71,7 +71,6 @@
   "/playground",
   "/packages",
   "/packages/all",
-  "/packages/curl",
   "/packages/raylib",
   "/packages/webview"
 ]

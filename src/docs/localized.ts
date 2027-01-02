@@ -36,10 +36,10 @@ const arabicSections: Record<string, (page: DocPage) => DocSection[]> = {
     },
   ],
   'intro/installation': () => [
-    { id: 'native-build', title: 'التوفر الحالي', blocks: [
-      { type: 'p', text: 'الإصدار 1.0.0 متاح حالياً للتجربة في المتصفح عبر Playground المبني على WebAssembly. لا ينشر الموقع حالياً مثبتاً أصلياً أو تعليمات تتطلب نسخ مستودع تنفيذ اللغة وبناءه من المصدر.' },
-      { type: 'code', title: 'terminal', language: 'bash', code: '# عند توفر توزيع محلي لديك\nzera hello.zera' },
-      { type: 'callout', title: 'المثبتات الرسمية مستقبلاً', text: 'مخطط توفير مثبتات رسمية لـ Windows وLinux وmacOS في توزيع مستقبلي. لن نضع رابط تنزيل قبل أن يصبح متاحاً فعلاً.' },
+    { id: 'native-build', title: 'التوفر الحالي ونموذج الترخيص', blocks: [
+      { type: 'p', text: 'نواة لغة Zera مغلقة المصدر حالياً وتُوزّع كثنائيات جاهزة (مع خطة لفتح مصدرها بالكامل فور استقرار اللغة)، وهي متاحة أيضاً للتجربة الفورية في المتصفح عبر Playground المبني على WebAssembly. لا يحتاج المستخدمون إلى استنساخ مستودع النواة أو بنائه من المصدر.' },
+      { type: 'code', title: 'terminal', language: 'bash', code: '# عند تثبيت حزمة التوزيع الرسمية محلياً\nzera hello.zera' },
+      { type: 'callout', title: 'التضمين والحزم والمحررات', text: 'تتضمّن التوزيعات المثبتة ملف zera.h داخل مجلد include والمكتبات الديناميكية (zera.dll وlibzera.dll.a وlibzera.so وlibzera.dylib) لدعم التضمين في C/C++ وبناء الحزم الأصلية عبر zpm دون الحاجة لسورس النواة. كما تبقى الحزم (zera-language/packages) وإضافات المحررات (zera-language/editors) مفتوحة المصدر.' },
     ] },
     { id: 'playground-and-packages', title: 'Playground والحزم', blocks: [
       { type: 'p', text: 'يتيح Playground كتابة أمثلة Zera وتشغيلها داخل المتصفح. أما zpm فيتطلب توزيعاً محلياً يتضمن zera وzpm؛ وتشرح صفحات الحزم أوامره دون اعتبار الحزمة بديلاً عن runtime اللغة.' },

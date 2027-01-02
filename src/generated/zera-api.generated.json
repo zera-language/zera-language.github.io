@@ -12,7 +12,7 @@
     "minor": 0,
     "patch": 0,
     "apiVersion": 100,
-    "generatedAt": "2026-12-31T20:25:50.501Z"
+    "generatedAt": "2027-01-02T11:21:27.922Z"
   },
   "keywords": [
     {
@@ -2387,7 +2387,7 @@
     },
     {
       "name": "lang",
-      "headerDesc": "lang - Runtime environment, CLI arguments, and VM/GC introspection.",
+      "headerDesc": "lang - Runtime environment, CLI arguments, VM/GC introspection, and editor tooling.",
       "functions": [
         {
           "name": "argv",
@@ -2468,6 +2468,113 @@
           "params": [],
           "arity": 0,
           "kind": "native-reexport"
+        },
+        {
+          "name": "stdLibs",
+          "params": [
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "localPackages",
+          "params": [
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "globalPackages",
+          "params": [
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "members",
+          "params": [
+            {
+              "name": "target",
+              "isRest": false,
+              "defaultValue": null
+            },
+            {
+              "name": "includePrivate",
+              "isRest": false,
+              "defaultValue": "False"
+            },
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "inspectModule",
+          "params": [
+            {
+              "name": "target",
+              "isRest": false,
+              "defaultValue": null
+            },
+            {
+              "name": "includePrivate",
+              "isRest": false,
+              "defaultValue": "False"
+            },
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "inspect",
+          "params": [
+            {
+              "name": "target",
+              "isRest": false,
+              "defaultValue": null
+            },
+            {
+              "name": "includePrivate",
+              "isRest": false,
+              "defaultValue": "False"
+            },
+            {
+              "name": "contextPath",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
+        },
+        {
+          "name": "typeMethods",
+          "params": [
+            {
+              "name": "typeName",
+              "isRest": false,
+              "defaultValue": "Null"
+            }
+          ],
+          "kind": "zera-fn"
         }
       ],
       "constants": [

@@ -41,7 +41,7 @@ export const embeddingPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'C embedding requires a native Zera distribution that includes the public header, the CLI, and the shared or static library for your operating system. The website currently provides the WebAssembly Playground, not a downloadable native SDK or source-build instructions.',
+            text: 'C embedding and native packages do not require access to Zera Core implementation source code. Each native Zera distribution bundles the public C header (`zera.h` inside its `include` folder) alongside the runtime shared/import library (`zera.dll` + `libzera.dll.a` on Windows, `libzera.so` on Linux, `libzera.dylib` on macOS). The website currently provides the WebAssembly Playground for browser trials.',
           },
           {
             type: 'code',

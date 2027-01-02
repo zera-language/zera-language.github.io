@@ -9,14 +9,14 @@ A practical overview of Zera and the kinds of programs you can build with it.
 ### Recommended path for new users
 
 1. Use the Playground to validate the language without installing a local toolchain.
-2. For local development, use an available Zera distribution and follow its included launcher instructions. The website does not currently publish a downloadable native installer.
-3. Create a file such as hello.zera, run it with the available zera CLI, and continue with Running Programs & CLI for supported commands.
+2. For local development, use an official Zera binary distribution (proprietary core binaries with open-source planned when stable; packages and editors are open source).
+3. Create a file such as hello.zera, run it with the zera CLI, and continue with Running Programs & CLI for supported commands.
 
-> **Windows note:** The browser Playground is available now through WebAssembly. Official Windows, Linux, and macOS binary installers are planned for a future distribution and are not available from this website yet.
+> **Distribution & Licensing:** Zera Core binaries and the browser WebAssembly Playground are available to use under the Zera license while core source remains closed until full stability. Official binary distributions bundle the `zera.h` C header and shared/import libraries so C/C++ embedding and open-source `zpm` native packages work out of the box.
 
 ### Overview
 
-Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, and integrate Zera into a host application when the public embedding API is available.
+Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, extend Zera with open-source packages (`zera-language/packages`), or integrate Zera into a C/C++ host using the distributed public C ABI (`zera.h` and shared/import libraries).
 
 > **A predictable programming model:** Programs are organized around explicit values, functions, modules, and errors. The language keeps the syntax compact while making important behavior visible in the code you write.
 
@@ -85,17 +85,18 @@ When you run a Zera program, the language reads the source, checks its syntax, e
 
 Prerequisites and build commands for Windows, Linux, macOS, packages, and WebAssembly.
 
-### Current availability
+### Current availability & licensing
 
-Zera 1.0.0 is currently available to try in the browser through the WebAssembly Playground. A public native distribution may be used when you already have one, but this website does not provide a download or ask users to clone the language implementation repository.
+Zera Core is currently distributed as proprietary prebuilt binaries (with open-source release planned once the language reaches full stability) and is available in the browser through the WebAssembly Playground. You do not need to clone or build Zera Core from source.
 
 ```bash
 Open the Playground
 
-# Then write and run a .zera program in the editor.
+# Or with an installed Zera binary distribution:
+zera hello.zera
 ```
 
-For local work, use the Zera package and runtime distribution supplied to your team or project. Official binary installers for Windows, Linux, and macOS are planned for a future release; no installer link is claimed here until one is published.
+Local installations include the `zera` runtime, `zpm`, the standard library, the public `zera.h` header (`include`), and the shared/import libraries (`zera.dll`, `libzera.dll.a`, `libzera.so`, `libzera.dylib`) needed for C/C++ embedding and native packages. Packages (`zera-language/packages`) and editor extensions (`zera-language/editors`) remain open source.
 
 ### Playground and packages
 
@@ -844,7 +845,7 @@ Zera exposes its embedding and plugin ABI through one public C header with C lin
 
 ### Step 2 — Obtain the host library
 
-C embedding requires a native Zera distribution that includes the public header, the CLI, and the shared or static library for your operating system. The website currently provides the WebAssembly Playground, not a downloadable native SDK or source-build instructions.
+C embedding and native packages do not require access to Zera Core implementation source code. Each native Zera distribution bundles the public C header (`zera.h` inside its `include` folder) alongside the runtime shared/import library (`zera.dll` + `libzera.dll.a` on Windows, `libzera.so` on Linux, `libzera.dylib` on macOS). The website currently provides the WebAssembly Playground for browser trials.
 
 ```bash
 # Use the paths supplied by your Zera distribution
@@ -1689,6 +1690,13 @@ Runtime version/platform constants, CLI arguments, script caller information, an
 - `lang.nextGC()` -> `Int`: Returns the current byte threshold for the next automatic cleanup.
 - `lang.modules()` -> `Array`: Returns the names of modules loaded by the current program.
 - `lang.globals()` -> `Array`: Returns the names currently available in the global scope.
+- `lang.stdLibs(contextPath = Null)` -> `Array`: Discovers available standard library module names from resolved search roots.
+- `lang.localPackages(contextPath = Null)` -> `Array`: Discovers package names installed in local project zera_packages directories.
+- `lang.globalPackages(contextPath = Null)` -> `Array`: Discovers package names installed in global Zera packages directories.
+- `lang.members(target, includePrivate = False, contextPath = Null)` -> `Array`: Returns sorted public (and optionally protected/private) member or method names for a module, class, instance, or value.
+- `lang.inspectModule(target, includePrivate = False, contextPath = Null)` -> `Map | Null`: Loads and inspects a stdlib, local, global, or file module, returning metadata and symbols or Null if not found.
+- `lang.inspect(target, includePrivate = False, contextPath = Null)` -> `Map`: Returns detailed reflection metadata for a module, class, instance, function, or value.
+- `lang.typeMethods(typeName = Null)` -> `Array | Map`: Returns sorted built-in method names for a Zera type name, or a Map of all types when omitted.
 
 ### Module `math` (https://zera-language.github.io/stdlib/math)
 

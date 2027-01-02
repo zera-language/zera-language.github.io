@@ -1,61 +1,7 @@
 {
   "repoUrl": "https://github.com/zera-language/packages",
-  "generatedAt": "2026-12-31T20:25:50.515Z",
+  "generatedAt": "2027-01-02T11:21:27.939Z",
   "packages": [
-    {
-      "dir": "curl",
-      "name": "curl",
-      "version": "1.0.0",
-      "type": "native",
-      "description": "High-performance HTTP/HTTPS client package for Zera powered by libcurl and curl_multi with native async/await Event Loop integration, Sessions, streaming downloads, and TLS security.",
-      "author": {
-        "name": "Harizi Riyadh",
-        "email": "hariziriyadh@gmail.com"
-      },
-      "license": "MIT",
-      "repository": {
-        "type": "git",
-        "url": "https://github.com/zera-language/packages.git",
-        "directory": "curl",
-        "webUrl": "https://github.com/zera-language/packages/tree/main/curl",
-        "manifestUrl": "https://github.com/zera-language/packages/blob/main/curl/zpm.json"
-      },
-      "homepage": "https://zera-language.github.io",
-      "documentation": "https://zera-language.github.io/packages/curl",
-      "zera": {
-        "version": ">=1.0.0"
-      },
-      "build": {
-        "command": "make",
-        "clean": "make clean",
-        "output": {
-          "windows": "_curl.dll",
-          "linux": "_curl.so",
-          "macos": "_curl.dylib"
-        }
-      },
-      "dependencies": {},
-      "modules": [
-        "init.zera",
-        "lib/client.zera",
-        "lib/errors.zera",
-        "lib/response.zera",
-        "lib/session.zera",
-        "lib/utils.zera",
-        "tests/test_integration.zera",
-        "tests/test_unit.zera"
-      ],
-      "examples": [
-        "examples/01_rest_session_cli.zera",
-        "examples/02_parallel_fetcher.zera",
-        "examples/03_streaming_downloader.zera"
-      ],
-      "tests": [
-        "tests/test_integration.zera",
-        "tests/test_unit.zera"
-      ],
-      "readme": "# Zera `curl` Package\n\nHigh-performance async/sync HTTP client package for Zera powered by **libcurl** and **`curl_multi`**, integrated directly into Zera's `asyncio` Event Loop via `zera_loopAddHook` and `Future`.\n\n## Architecture\n\n- `init.zera` — Clean public API barrel (`DEFAULT_*`, `RequestError`, `HttpError`, `Response`, `BaseClient`, `Session`, verbs & concurrency helpers).\n- `lib/errors.zera` — Default constants & `RequestError` (`ValueError`), `HttpError` (`RuntimeError`).\n- `lib/utils.zera` — `mergeMaps`, `encodeQuery`, `validateUrl`, `joinUrl`, JSON/form payload encoding & `prepareRequest`.\n- `lib/response.zera` — `Response` class with lazy cached `.json()`, `.text()`, case-insensitive `.header()`, `.category()`, `.isRedirect()` / `.isClientError()` / `.isServerError()`, `.saveTo()`, and `.raiseForStatus()`.\n- `lib/client.zera` — `request`, `fetchSync`, `get`, `post`, `put`, `patch`, `delete`, `del`, `head`, `options`, `download`, `batch`, `allSettled`, `race`, `withTimeout`, automatic `retries` (`429`/`5xx` + network errors), and `version`.\n- `lib/session.zera` — `BaseClient` (`use(interceptor)`) & `Session` (`baseUrl`, persistent defaults & interceptors).\n- `src/curl_internal.h` & `src/_curl.c` — Pure C99 buffer/header primitives and `curl_multi` VM bindings.\n\n## Quick Start\n\n```zera\nimport curl\nimport asyncio\n\nasync fn main():\n    let api = new curl.Session({\n        \"baseUrl\": \"https://httpbin.org\",\n        \"retries\": 2,\n        \"timeoutMs\": 8000\n    })\n\n    let res = await api.get(\"/get\", { \"params\": { \"lang\": \"zera\" } })\n    print(res.status, res.category(), res.elapsedMs)\n    print(res.json())\nend\n\nasyncio.run(main())\n```\n\n## Examples & Testing\n\n- Examples: `examples/01_rest_session_cli.zera`, `examples/02_parallel_fetcher.zera`, `examples/03_streaming_downloader.zera`\n- Run full C native + Zera unit + HTTP integration suite:\n  ```powershell\n  make test-native\n  powershell -ExecutionPolicy Bypass -File tests\\run_tests.ps1\n  ```\n"
-    },
     {
       "dir": "raylib",
       "name": "raylib",
@@ -120,7 +66,7 @@
     {
       "dir": "webview",
       "name": "webview",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "type": "native",
       "description": "Cross-platform desktop WebView package for Zera with WebView2/WebKit, first-class async/await Future integration, bidirectional JS bridge, dialogs, menus, and system tray.",
       "author": {
@@ -157,7 +103,6 @@
         "lib/surface.zera",
         "lib/utils.zera",
         "lib/window.zera",
-        "tests/test_curl_webview_e2e.zera",
         "tests/test_e2e.zera",
         "tests/test_unit.zera"
       ],
@@ -168,11 +113,10 @@
         "examples/04_drop_asset_viewer.zera"
       ],
       "tests": [
-        "tests/test_curl_webview_e2e.zera",
         "tests/test_e2e.zera",
         "tests/test_unit.zera"
       ],
-      "readme": "# Zera `webview` Package\r\n\r\nCross-platform desktop WebView framework for Zera featuring native Windows WebView2 (and WebKitGTK / Cocoa WebKit), deep `async` / `await` Event Loop integration, bidirectional JavaScript IPC, request interception, native OS dialogs, declarative menus, and system tray support.\r\n\r\n## Architecture\r\n\r\n- `init.zera` — Public API barrel (`DEFAULT_*`, `WebViewError`, `WindowClosedError`, `SecurityError`, `WebSurface`, `Window`, `Menu`, `Tray`, `buildMenu`, `open`, `windows`, `get`, OS dialogs & notifications).\r\n- `lib/errors.zera` — Dimension/zoom constants & exception hierarchy (`WebViewError`, `WindowClosedError`, `SecurityError`).\r\n- `lib/utils.zera` — Runtime JSON helpers, `mergeMaps`, `copyAllowedKeys`, validated file/dir checks (`fs`/`dir`/`path`), and arg application.\r\n- `lib/surface.zera` — `WebSurface` base class managing WebView2 navigation, `serveFolder`, `injectCss`, settings, screenshots, PDF export, cookies, safe IPC (`bind`/`expose`/`call`/`callAsync`/`emit`/`on`), and security policies (`trustedOrigins`, `allowedUrls`, `blockExternal`, `safeErrors`).\r\n- `lib/window.zera` — `Window of WebSurface` desktop chrome, lifecycle (`ready`, `show`, `hide`, `close`, `runAsync`), geometry, appearance, live `watchFolder`, window-owned `alert`/`confirm`, and active window registry.\r\n- `lib/os_ui.zera` — `Menu`, `buildMenu(items)`, `Tray`, OS file/folder/color/message dialogs, `notify`, `requestSingleInstance`, and `focusWindow`.\r\n- `src/wv_security.h`, `src/wv_window.cpp`, `src/wv_os_ui.cpp`, `src/wv_runtime.cpp`, `src/_webview.cpp` — Native C++14 WebView2 / Win32 / GTK / Cocoa layer.\r\n\r\n## Quick Start\r\n\r\n```zera\r\nimport webview\r\nimport asyncio\r\n\r\nasync fn main():\r\n    let win = new webview.Window({\r\n        \"title\": \"My Zera App\",\r\n        \"width\": 860,\r\n        \"height\": 580,\r\n        \"darkMode\": True,\r\n        \"html\": \"<h1>Hello from Zera</h1>\"\r\n    })\r\n    await win.runAsync()\r\nend\r\n\r\nasyncio.run(main())\r\n```\r\n\r\n## Examples & Testing\r\n\r\n- Examples: `examples/01_quick_notes.zera`, `examples/02_system_monitor_tray.zera`, `examples/03_http_studio.zera`, `examples/04_drop_asset_viewer.zera`\r\n- Run full C++ native + Zera unit + WebView2 E2E + `curl` integration suite:\r\n  ```powershell\r\n  make test-native\r\n  powershell -ExecutionPolicy Bypass -File tests\\run_tests.ps1\r\n  ```\r\n"
+      "readme": "# Zera `webview` Package\r\n\r\nDesktop WebView framework for Zera featuring deep `async` / `await` Event Loop integration, bidirectional JavaScript IPC, native OS dialogs, declarative menus, and system tray support.\r\n\r\n- **Beginner Bilingual Website (Arabic & English):** [`docs/index.html`](docs/index.html) ([GitHub Pages](https://zera-language.github.io/packages/webview/))\r\n\r\n## Screenshots (Captured via `win.screenshot`)\r\n\r\n| QuickNotes (`examples/01_quick_notes.zera`) | API Interceptor Studio (`examples/03_http_studio.zera`) |\r\n| :---: | :---: |\r\n| ![Zera QuickNotes](docs/assets/quick_notes.png) | ![Zera API Studio](docs/assets/api_studio.png) |\r\n\r\n## Platform Support\r\n\r\n| Platform | Engine / UI Backend | Support Level |\r\n| :--- | :--- | :--- |\r\n| **Windows** | Microsoft Edge **WebView2** (COM) + Win32 | Full desktop feature set (verified live: `onRequest`, `serveFolder`, screenshots, PDF export, cookies, drag-and-drop, native tray/menus, frameless Aero Snap, iframe IPC isolation, folder watcher) |\r\n| **Linux** | **WebKitGTK** (`webkit2gtk-4.1` / `4.0`) + **GTK3** | Modular backend (`wv_backend_linux.cpp`): window lifecycle, `eval`/`callAsync`, `trustedOrigins` + iframe isolation, `zera://` custom URI scheme (`serveFolder`/`onRequest`), Cairo PNG screenshot, PDF print, cookies, `inotify` `watchFolder`, GTK menus/dialogs |\r\n| **macOS** | **WKWebView** + **Cocoa AppKit** (`wv_backend_mac.mm`) | Native Objective-C++ Cocoa backend: `NSWindow`, `WKNavigationDelegate`, iframe isolation, `loadFileURL` folder serving, snapshot/PDF, `WKHTTPCookieStore`, `kqueue` `watchFolder`, native `NSAlert`/`NSOpenPanel`/`NSMenu`/`NSStatusItem` tray |\r\n| **Android** | *Not supported* | Desktop-only native shared library (`_webview.dll` / `_webview.so` / `_webview.dylib`) — mobile Android JNI/Activity WebView bindings are not included |\r\n\r\n## Architecture\r\n\r\n- `init.zera` — Public API barrel (`DEFAULT_*`, `WebViewError`, `WindowClosedError`, `SecurityError`, `WebSurface`, `Window`, `Menu`, `Tray`, `buildMenu`, `open`, `windows`, `get`, OS dialogs & notifications).\r\n- `lib/errors.zera` — Dimension/zoom constants & exception hierarchy (`WebViewError`, `WindowClosedError`, `SecurityError`).\r\n- `lib/utils.zera` — Runtime JSON helpers, `mergeMaps`, `copyAllowedKeys`, validated file/dir checks (`fs`/`dir`/`path`), and arg application.\r\n- `lib/surface.zera` — `WebSurface` base class managing navigation, `serveFolder`, `injectCss`, settings, screenshots, PDF export, cookies, safe IPC (`bind`/`expose`/`call`/`callAsync`/`emit`/`on`), and security policies (`trustedOrigins`, `allowedUrls`, `blockExternal`, `safeErrors`).\r\n- `lib/window.zera` — `Window of WebSurface` desktop chrome, lifecycle (`ready`, `show`, `hide`, `close`, `runAsync`), geometry, appearance, live `watchFolder`, window-owned `alert`/`confirm`, and active window registry.\r\n- `lib/os_ui.zera` — `Menu`, `buildMenu(items)`, `Tray`, OS file/folder/color/message dialogs, `notify`, `requestSingleInstance`, and `focusWindow`.\r\n- `src/` — Modular C++14 / Objective-C++ core: `wv_backend.h`, `wv_backend_win.cpp`, `wv_backend_linux.cpp`, `wv_backend_mac.mm`, `wv_window.cpp`, `wv_os_ui.cpp`, `wv_runtime.cpp`, `wv_security.h`, `_webview.cpp`.\r\n\r\n## Quick Start\r\n\r\n```zera\r\nimport webview\r\nimport asyncio\r\n\r\nasync fn main():\r\n    let win = new webview.Window({\r\n        \"title\": \"My Zera App\",\r\n        \"width\": 860,\r\n        \"height\": 580,\r\n        \"darkMode\": True,\r\n        \"html\": \"<h1>Hello from Zera</h1>\"\r\n    })\r\n    await win.runAsync()\r\nend\r\n\r\nasyncio.run(main())\r\n```\r\n\r\n## Examples & Testing\r\n\r\n- Examples: `examples/01_quick_notes.zera`, `examples/02_system_monitor_tray.zera`, `examples/03_http_studio.zera`, `examples/04_drop_asset_viewer.zera`\r\n- Run full C++ native + Zera unit + WebView2 E2E suite:\r\n  ```powershell\r\n  make test-native\r\n  powershell -ExecutionPolicy Bypass -File tests\\run_tests.ps1\r\n  ```\r\n"
     }
   ]
 }

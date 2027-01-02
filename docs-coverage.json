@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-31T20:18:52.329Z",
+  "generatedAt": "2027-01-02T11:21:22.187Z",
   "languageVersion": "1.0.0",
   "purpose": "Internal documentation project-management artifact. Do not publish.",
   "summary": {
-    "total": 477,
-    "englishComplete": 477,
-    "arabicComplete": 258,
-    "technicallyVerified": 477,
-    "examplesVerified": 300
+    "total": 484,
+    "englishComplete": 484,
+    "arabicComplete": 265,
+    "technicallyVerified": 484,
+    "examplesVerified": 307
   },
   "entries": [
     {
@@ -3538,6 +3538,76 @@
       "technicalVerification": "Verified",
       "exampleVerification": "Verified by docs:verify-examples",
       "location": "/stdlib/lang#fn-globals",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.stdLibs",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-stdLibs",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.localPackages",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-localPackages",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.globalPackages",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-globalPackages",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.members",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-members",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.inspectModule",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-inspectModule",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.inspect",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-inspect",
+      "notes": ""
+    },
+    {
+      "identifier": "lang.typeMethods",
+      "kind": "stdlib function",
+      "english": "Complete",
+      "arabic": "Complete",
+      "technicalVerification": "Verified",
+      "exampleVerification": "Verified by docs:verify-examples",
+      "location": "/stdlib/lang#fn-typeMethods",
       "notes": ""
     },
     {

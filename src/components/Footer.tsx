@@ -70,7 +70,12 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>{t.footer.author}</span>
-          <span>Zera {apiMeta.version} · Open Source</span>
+          <span>
+            Zera {apiMeta.version} ·{' '}
+            {isAr
+              ? 'النواة مغلقة المصدر مؤقتاً · الحزم والمحررات مفتوحة المصدر'
+              : 'Proprietary Core (Open Source Planned) · Open-Source Packages & Editors'}
+          </span>
         </div>
       </div>
     </footer>

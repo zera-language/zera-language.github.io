@@ -16,14 +16,14 @@ export const introPages: DocPage[] = [
             ordered: true,
             items: [
               'Use the Playground to validate the language without installing a local toolchain.',
-              'For local development, use an available Zera distribution and follow its included launcher instructions. The website does not currently publish a downloadable native installer.',
-              'Create a file such as hello.zera, run it with the available zera CLI, and continue with Running Programs & CLI for supported commands.',
+              'For local development, use an official Zera binary distribution (proprietary core binaries with open-source planned when stable; packages and editors are open source).',
+              'Create a file such as hello.zera, run it with the zera CLI, and continue with Running Programs & CLI for supported commands.',
             ],
           },
           {
             type: 'callout',
-            title: 'Windows note',
-            text: 'The browser Playground is available now through WebAssembly. Official Windows, Linux, and macOS binary installers are planned for a future distribution and are not available from this website yet.',
+            title: 'Distribution & Licensing',
+            text: 'Zera Core binaries and the browser WebAssembly Playground are available to use under the Zera license while core source remains closed until full stability. Official binary distributions bundle the `zera.h` C header and shared/import libraries so C/C++ embedding and open-source `zpm` native packages work out of the box.',
           },
         ],
       },
@@ -33,7 +33,7 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, and integrate Zera into a host application when the public embedding API is available.',
+            text: 'Zera is a dynamically typed programming language for readable scripts, reusable modules, and small applications. You can run programs from the command line, experiment in the browser Playground, extend Zera with open-source packages (`zera-language/packages`), or integrate Zera into a C/C++ host using the distributed public C ABI (`zera.h` and shared/import libraries).',
           },
           {
             type: 'callout',
@@ -165,21 +165,21 @@ export const introPages: DocPage[] = [
     sections: [
       {
         id: 'native-build',
-        title: 'Current availability',
+        title: 'Current availability & licensing',
         blocks: [
           {
             type: 'p',
-            text: 'Zera 1.0.0 is currently available to try in the browser through the WebAssembly Playground. A public native distribution may be used when you already have one, but this website does not provide a download or ask users to clone the language implementation repository.',
+            text: 'Zera Core is currently distributed as proprietary prebuilt binaries (with open-source release planned once the language reaches full stability) and is available in the browser through the WebAssembly Playground. You do not need to clone or build Zera Core from source.',
           },
           {
             type: 'code',
             title: 'terminal',
             language: 'bash',
-            code: 'Open the Playground\n\n# Then write and run a .zera program in the editor.',
+            code: 'Open the Playground\n\n# Or with an installed Zera binary distribution:\nzera hello.zera',
           },
           {
             type: 'p',
-            text: 'For local work, use the Zera package and runtime distribution supplied to your team or project. Official binary installers for Windows, Linux, and macOS are planned for a future release; no installer link is claimed here until one is published.',
+            text: 'Local installations include the `zera` runtime, `zpm`, the standard library, the public `zera.h` header (`include`), and the shared/import libraries (`zera.dll`, `libzera.dll.a`, `libzera.so`, `libzera.dylib`) needed for C/C++ embedding and native packages. Packages (`zera-language/packages`) and editor extensions (`zera-language/editors`) remain open source.',
           },
         ],
       },
