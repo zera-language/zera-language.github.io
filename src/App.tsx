@@ -14,6 +14,9 @@ const PlaygroundPage = lazy(() =>
 const PackagesPage = lazy(() =>
   import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage }))
 );
+const ReleasesPage = lazy(() =>
+  import('./pages/ReleasesPage').then((m) => ({ default: m.ReleasesPage }))
+);
 
 function RouteLoading() {
   return (
@@ -50,6 +53,7 @@ export function App() {
                 <Route path="/stdlib" element={<StdlibPage />} />
                 <Route path="/stdlib/:modName" element={<StdlibPage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
+                <Route path="/releases" element={<ReleasesPage />} />
                 <Route path="/packages" element={<PackagesPage />} />
                 <Route path="/packages/:pkgName" element={<PackagesPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />

@@ -69,6 +69,7 @@
   "/stdlib/path",
   "/stdlib/random",
   "/playground",
+  "/releases",
   "/packages",
   "/packages/all",
   "/packages/raylib",

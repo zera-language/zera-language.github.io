@@ -4,6 +4,7 @@
 
 - Full Markdown documentation: [llms-full.txt](https://zera-language.github.io/llms-full.txt)
 - Interactive WebAssembly Playground: https://zera-language.github.io/playground
+- Official Releases & Downloads: https://zera-language.github.io/releases (the official Zera distribution/releases)
 - Packages Registry (zpm): https://zera-language.github.io/packages
 
 ## Language Documentation

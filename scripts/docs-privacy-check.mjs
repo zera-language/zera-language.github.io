@@ -9,7 +9,7 @@ const publicFiles = [
   path.join(root, 'src', 'generated', 'zera-api.generated.json'),
 ];
 const forbidden = [
-  /github\.com\/zera-language\/zera(?:\.git)?(?=["'\s]|$)/i,
+  /github\.com\/zera-language\/core(?:\.git)?(?=["'\s]|$)/i,
   /(?:^|[\\/])src\/(?:compiler|vm|core|debug)(?:[\\/]|$)/i,
   /include[\\/]zera\.h/i,
   /(?:^|[\\/])tests[\\/](?:embedding|internal)(?:[\\/]|$)/i,

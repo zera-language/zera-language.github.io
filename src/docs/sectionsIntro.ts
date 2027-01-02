@@ -169,7 +169,7 @@ export const introPages: DocPage[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Zera Core is currently distributed as proprietary prebuilt binaries (with open-source release planned once the language reaches full stability) and is available in the browser through the WebAssembly Playground. You do not need to clone or build Zera Core from source.',
+            text: 'Zera Core binaries are closed-source while the core stabilizes (open-source planned when stable), and official releases are published at https://github.com/zera-language/zera/releases and on the website Releases page (/releases). You can also try Zera instantly in the browser WebAssembly Playground without installing anything.',
           },
           {
             type: 'code',

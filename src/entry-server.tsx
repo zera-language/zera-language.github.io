@@ -10,6 +10,7 @@ import { DocsPage } from './pages/DocsPage';
 import { StdlibPage } from './pages/StdlibPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
 import { PackagesPage } from './pages/PackagesPage';
+import { ReleasesPage } from './pages/ReleasesPage';
 import { getRouteSeoMeta, type RouteSeoMeta } from './lib/routeMeta';
 
 export function renderRoute(url: string): { html: string; meta: RouteSeoMeta } {
@@ -31,6 +32,7 @@ export function renderRoute(url: string): { html: string; meta: RouteSeoMeta } {
                 <Route path="/stdlib" element={<StdlibPage />} />
                 <Route path="/stdlib/:modName" element={<StdlibPage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
+                <Route path="/releases" element={<ReleasesPage />} />
                 <Route path="/packages" element={<PackagesPage />} />
                 <Route path="/packages/:pkgName" element={<PackagesPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />

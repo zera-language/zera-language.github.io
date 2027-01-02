@@ -1,5 +1,6 @@
 import generated from '../generated/zera-api.generated.json';
 import generatedPackages from '../generated/zera-packages.generated.json';
+import generatedReleases from '../generated/zera-releases.generated.json';
 import keywordsDoc from '../data/api/keywords.json';
 import builtinsDoc from '../data/api/builtins.json';
 import methodsDoc from '../data/api/methods.json';
@@ -16,6 +17,10 @@ export const extractedMethods = generated.methods;
 export const extractedStdlib = generated.stdlib;
 export const extractedPackages = generatedPackages.packages || [];
 export const packagesRepoUrl = generatedPackages.repoUrl;
+export const extractedReleases = generatedReleases.releases || [];
+export const releasesRepoUrl = generatedReleases.repoUrl;
+export const releasesApiUrl = generatedReleases.apiUrl;
+export const releasesGeneratedAt = generatedReleases.generatedAt;
 
 export const docKeywords = keywordsDoc as Record<string, { category: string; syntax: string; description: string }>;
 export const docBuiltins = builtinsDoc.builtins as Record<string, any>;

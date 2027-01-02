@@ -45,7 +45,13 @@ export function Footer() {
           <div>
             <h4 className="footer-heading">{t.footer.community}</h4>
             <ul className="footer-links">
+              <li><Link to="/releases">{t.nav.releases}</Link></li>
               <li><Link to="/playground">{t.nav.playground}</Link></li>
+              <li>
+                <a href="https://github.com/zera-language/zera/releases" target="_blank" rel="noreferrer">
+                  {isAr ? 'إصدارات GitHub' : 'GitHub Releases'}
+                </a>
+              </li>
               <li>
                 <a href="https://github.com/zera-language/packages" target="_blank" rel="noreferrer">
                   {isAr ? 'مستودع الحزم' : 'Official Packages'}

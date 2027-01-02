@@ -58,6 +58,58 @@ if (packagesRoot) {
   fs.writeFileSync(pkgOutPath, JSON.stringify(pkgData, null, 2) + '\n');
 }
 
+const releasesOutPath = path.join(genDir, 'zera-releases.generated.json');
+const RELEASES_REPO_URL = 'https://github.com/zera-language/zera';
+const RELEASES_API_URL = 'https://api.github.com/repos/zera-language/zera/releases?per_page=20';
+let releasesData = fs.existsSync(releasesOutPath)
+  ? JSON.parse(fs.readFileSync(releasesOutPath, 'utf8'))
+  : { repoUrl: RELEASES_REPO_URL, apiUrl: RELEASES_API_URL, generatedAt: new Date().toISOString(), releases: [] };
+
+try {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  const res = await fetch(RELEASES_API_URL, {
+    signal: controller.signal,
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'zera-website-docs-generator' },
+  });
+  clearTimeout(timer);
+  if (res.ok) {
+    const rawReleases = await res.json();
+    if (Array.isArray(rawReleases)) {
+      releasesData = {
+        repoUrl: RELEASES_REPO_URL,
+        apiUrl: RELEASES_API_URL,
+        generatedAt: new Date().toISOString(),
+        releases: rawReleases
+          .filter((r) => !r.draft)
+          .map((r) => ({
+            tagName: r.tag_name || '',
+            name: r.name || r.tag_name || '',
+            publishedAt: r.published_at || r.created_at || '',
+            prerelease: Boolean(r.prerelease),
+            htmlUrl: r.html_url || `${RELEASES_REPO_URL}/releases`,
+            body: r.body || '',
+            assets: Array.isArray(r.assets)
+              ? r.assets.map((a) => ({
+                  name: a.name || '',
+                  size: Number(a.size || 0),
+                  downloadCount: Number(a.download_count || 0),
+                  downloadUrl: a.browser_download_url || '',
+                  contentType: a.content_type || 'application/octet-stream',
+                }))
+              : [],
+          })),
+      };
+      fs.writeFileSync(releasesOutPath, JSON.stringify(releasesData, null, 2) + '\n');
+    }
+  }
+} catch {
+  console.warn('[docs:generate] GitHub Releases fetch skipped; using cached src/generated/zera-releases.generated.json.');
+}
+if (!fs.existsSync(releasesOutPath)) {
+  fs.writeFileSync(releasesOutPath, JSON.stringify(releasesData, null, 2) + '\n');
+}
+
 // Also generate public/sitemap.xml & robots.txt aligned with site URL
 const rawSiteUrl = (process.env.SITE_URL || 'https://zera-language.github.io').replace(/\/+$/, '');
 const baseUrl = rawSiteUrl;
@@ -121,6 +173,7 @@ const staticRoutes = [
   '/stdlib',
   ...api.stdlib.map((m) => `/stdlib/${m.name}`),
   '/playground',
+  '/releases',
   '/packages',
   '/packages/all',
   ...(pkgData.packages || []).map((p) => `/packages/${p.name}`),
@@ -172,6 +225,7 @@ const llmsIndex = [
   '',
   `- Full Markdown documentation: [llms-full.txt](${baseUrl}/llms-full.txt)`,
   `- Interactive WebAssembly Playground: ${baseUrl}/playground`,
+  `- Official Releases & Downloads: ${baseUrl}/releases (${RELEASES_REPO_URL}/releases)`,
   `- Packages Registry (zpm): ${baseUrl}/packages`,
   '',
   '## Language Documentation',

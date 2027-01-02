@@ -1,0 +1,31 @@
+{
+  "repoUrl": "https://github.com/zera-language/zera",
+  "apiUrl": "https://api.github.com/repos/zera-language/zera/releases?per_page=20",
+  "generatedAt": "2027-01-02T11:35:41.292Z",
+  "releases": [
+    {
+      "tagName": "v1.0.0",
+      "name": "Zera v1.0.0",
+      "publishedAt": "2027-01-02T11:33:53Z",
+      "prerelease": false,
+      "htmlUrl": "https://github.com/zera-language/zera/releases/tag/v1.0.0",
+      "body": "## Zera v1.0.0 - Initial Official Release\n\nOfficial prebuilt distribution of **Zera 1.0.0**.\n\n### Included in this release\n- `Zera-1.0.0-x64-Portable.zip` - Portable Windows x64 package containing `bin/zera.exe`, `bin/zera.dll`, `bin/libzera.dll.a`, `bin/zpm.cmd`, `include/zera.h`, `stdlib/`, `tools/zpm/`, and `LICENSE.txt`.\n- `Zera-1.0.0-x64-Portable.zip.sha256` - SHA-256 verification checksum.\n\n### Licensing Note\n- **Zera Core binaries** are currently proprietary ([LICENSE.txt](https://github.com/zera-language/zera/blob/main/LICENSE.txt)); core source code is planned to be released as open source once stable.\n- `include/zera.h` and `libzera.dll.a` / `zera.dll` are bundled so native packages (`zpm`) and C/C++ embedding work out of the box.\n- **Official Packages** (`zera-language/packages`) and **Editor Extensions** (`zera-language/editors`) are open source.\n",
+      "assets": [
+        {
+          "name": "Zera-1.0.0-x64-Portable.zip",
+          "size": 507032,
+          "downloadCount": 0,
+          "downloadUrl": "https://github.com/zera-language/zera/releases/download/v1.0.0/Zera-1.0.0-x64-Portable.zip",
+          "contentType": "application/zip"
+        },
+        {
+          "name": "Zera-1.0.0-x64-Portable.zip.sha256",
+          "size": 95,
+          "downloadCount": 0,
+          "downloadUrl": "https://github.com/zera-language/zera/releases/download/v1.0.0/Zera-1.0.0-x64-Portable.zip.sha256",
+          "contentType": "application/octet-stream"
+        }
+      ]
+    }
+  ]
+}
